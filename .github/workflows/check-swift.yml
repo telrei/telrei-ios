@@ -1,0 +1,21 @@
+name: Quick code check
+on:
+  push:
+    branches: [ telrei ]
+    paths: [ '**.swift', '**.strings', '**.plist', '.github/workflows/check-swift.yml' ]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          swiftc --version
+          find . -name '*.swift' -print0 | xargs -0 -n 40 swiftc -frontend -parse 2>&1 | grep -E 'error' | head -40 | tee e.txt
+          python3 - <<'P'
+          import plistlib,glob
+          for f in glob.glob('**/*.plist',recursive=True)+glob.glob('**/*.entitlements',recursive=True):
+              plistlib.load(open(f,'rb'))
+          print('plists ok')
+          P
+          test ! -s e.txt
