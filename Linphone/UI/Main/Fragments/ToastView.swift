@@ -242,6 +242,13 @@ struct ToastView: View {
 							.default_text_style(styleSize: 15)
 							.padding(8)
 						
+					case "Failed_telrei_domain_not_found":
+						Text("telrei_domain_not_found")
+							.multilineTextAlignment(.center)
+							.foregroundStyle(Color.redDanger500)
+							.default_text_style(styleSize: 15)
+							.padding(8)
+						
 					case "Unavailable_network":
 						Text("network_not_reachable")
 							.multilineTextAlignment(.center)

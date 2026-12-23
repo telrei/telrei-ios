@@ -629,7 +629,7 @@ struct AccountProfileFragment: View {
 					let textPart = components.dropLast().joined(separator: " ")
 					
 					let contentPopup1 = Text(textPart + " ")
-					let contentPopup2 = Text("[https://sip.linphone.org](https://sip.linphone.org)").underline()
+					let contentPopup2 = Text("[support@telrei.com](mailto:support@telrei.com)").underline()
 					
 					PopupView(
 						isShowPopup: $isShowLogoutPopup,

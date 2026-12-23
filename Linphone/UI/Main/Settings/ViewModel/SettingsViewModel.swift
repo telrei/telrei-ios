@@ -469,28 +469,9 @@ class SettingsViewModel: ObservableObject {
 				core.fecEnabled = self.enableFec
 			}
 			
-			if (core.mediaEncryption == .None && self.mediaEncryption != "None")
-				|| (core.mediaEncryption == .SRTP && self.mediaEncryption != "SRTP")
-				|| (core.mediaEncryption == .ZRTP && self.mediaEncryption != "ZRTP")
-				|| (core.mediaEncryption == .DTLS && self.mediaEncryption != "DTLS") {
-				
-				switch self.mediaEncryption {
-				case "None":
-					try? core.setMediaencryption(newValue: .None)
-				case "SRTP":
-					try? core.setMediaencryption(newValue: .SRTP)
-				case "ZRTP":
-					try? core.setMediaencryption(newValue: .ZRTP)
-				case "DTLS":
-					try? core.setMediaencryption(newValue: .DTLS)
-				default:
-					break
-				}
-			}
-			
-			if core.isMediaEncryptionMandatory != self.mediaEncryptionMandatory {
-				core.mediaEncryptionMandatory = self.mediaEncryptionMandatory
-			}
+			// Telrei is encrypted only: this can't be turned off
+			try? core.setMediaencryption(newValue: .SRTP)
+			core.mediaEncryptionMandatory = true
 			
 			if AppServices.corePreferences.acceptEarlyMedia != self.acceptEarlyMedia {
 				AppServices.corePreferences.acceptEarlyMedia = self.acceptEarlyMedia

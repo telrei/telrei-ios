@@ -71,3 +71,6 @@
 "early_push_missed_call_title" = "Chamada perdida";
 "conversation_info_delete_history_confirm" = "Apagar";
 "conversation_info_delete_chatroom_confirm" = "Apagar";
+"telrei_extension" = "Extension";
+"telrei_domain" = "Domain";
+"telrei_domain_not_found" = "We could not find that domain. Please check the spelling and your internet connection, or contact support@telrei.com.";

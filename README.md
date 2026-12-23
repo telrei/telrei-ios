@@ -1,3 +1,11 @@
+# Telrei for iPhone
+
+Telrei for iPhone is a modified version of [linphone-iphone](https://github.com/BelledonneCommunications/linphone-iphone) 6.2.5 by Belledonne Communications, released under the same GNU GPLv3 license. It is not made or endorsed by Belledonne Communications.
+
+What is different: Telrei name and artwork, a sign in with extension, password and domain, the server found through DNS, calls always encrypted (TLS and SRTP), no crash or log uploads.
+
+The original README follows.
+
 
 Linphone is an open source softphone for voice and video over IP calling and instant messaging. It is fully SIP-based, for all calling, presence and IM features.
 General description is available from [linphone web site](https://www.linphone.org/technical-corner/linphone)

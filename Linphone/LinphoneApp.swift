@@ -268,7 +268,7 @@ struct RootView: View {
 			if coreContext.coreHasStartedOnce {
 				if showWelcome {
 					ZStack {
-						WelcomeView()
+						PermissionsFragment()
 						ToastView().zIndex(3)
 					}
 					.onAppear {
@@ -318,7 +318,7 @@ struct RootView: View {
 			}
 		}
 		.onOpenURL { url in
-			if SharedMainViewModel.shared.displayedConversation != nil && url.absoluteString.contains("linphone-message://") {
+			if SharedMainViewModel.shared.displayedConversation != nil && url.absoluteString.contains("telrei-message://") {
 				SharedMainViewModel.shared.displayedConversation = nil
 			}
 			if coreContext.coreIsStarted {

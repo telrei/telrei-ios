@@ -254,7 +254,7 @@ class TelecomManager: ObservableObject {
 			lcallParams.recordFile = makeRecordFilePath(address: addr.asStringUriOnly())
 			
 			if isSas {
-				lcallParams.mediaEncryption = .ZRTP
+				lcallParams.mediaEncryption = .SRTP // Telrei is encrypted only
 			}
 			
 			if isConference {

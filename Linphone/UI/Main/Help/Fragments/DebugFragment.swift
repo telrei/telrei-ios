@@ -87,19 +87,6 @@ struct DebugFragment: View {
 								
 								Spacer()
 								
-								Button(
-									action: {
-										helpViewModel.shareLogs()
-									}, label: {
-										Text("help_troubleshooting_share_logs")
-											.default_text_style_orange_500(styleSize: 14)
-											.lineLimit(1)
-									}
-								)
-								.padding(.horizontal, 15)
-								.padding(.vertical, 10)
-								.background(Color.orangeMain100)
-								.cornerRadius(60)
 								
 								Spacer()
 							}
@@ -174,29 +161,6 @@ struct DebugFragment: View {
 								}
 							}
 							
-							Button {
-							} label: {
-								HStack {
-									Image("fire")
-										.renderingMode(.template)
-										.resizable()
-										.foregroundStyle(Color.orangeMain500)
-										.frame(width: 30, height: 30)
-									
-									VStack {
-										Text("help_troubleshooting_firebase_project_title")
-											.default_text_style_700(styleSize: 14)
-											.frame(maxWidth: .infinity, alignment: .leading)
-											.multilineTextAlignment(.leading)
-										
-										Text(helpViewModel.firebaseProjectId)
-											.default_text_style(styleSize: 14)
-											.frame(maxWidth: .infinity, alignment: .leading)
-											.multilineTextAlignment(.leading)
-									}
-									.padding(.horizontal, 5)
-								}
-							}
 							
 							HStack {
 								Button(

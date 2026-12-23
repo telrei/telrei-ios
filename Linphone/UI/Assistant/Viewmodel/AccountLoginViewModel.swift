@@ -26,7 +26,7 @@ class AccountLoginViewModel: ObservableObject {
 	
 	@Published var username: String = ""
 	@Published var passwd: String = ""
-	@Published var domain: String = "sip.linphone.org"
+	@Published var domain: String = ""
 	@Published var displayName: String = ""
 	@Published var transportType: String = "TLS"
 	@Published var authId: String = ""
@@ -37,175 +37,117 @@ class AccountLoginViewModel: ObservableObject {
 	
 	init() {}
 	
+	// Telrei: the client only types the domain, DNS says which server it lives on
 	func login() {
-		coreContext.doOnCoreQueue { core in
-			guard self.coreContext.networkStatusIsConnected else {
+		var user = TelreiServerLookup.stripInvisible(username)
+		if user.lowercased().hasPrefix("sips:") {
+			user = String(user.dropFirst(5))
+		} else if user.lowercased().hasPrefix("sip:") {
+			user = String(user.dropFirst(4))
+		}
+		user = user.components(separatedBy: "@").first ?? user
+		// Pasted or typed text can carry spaces or characters nobody can see, even in the middle
+		let password = TelreiServerLookup.stripInvisible(passwd)
+		let typedDomain = TelreiServerLookup.clean(domain)
+		
+		guard coreContext.networkStatusIsConnected else {
+			coreContext.loggingInProgress = false
+			ToastViewModel.shared.show("Unavailable_network")
+			return
+		}
+		
+		DispatchQueue.global(qos: .userInitiated).async {
+			guard let server = TelreiServerLookup.find(typedDomain) else {
 				DispatchQueue.main.async {
 					self.coreContext.loggingInProgress = false
-					ToastViewModel.shared.show("Unavailable_network")
+					ToastViewModel.shared.show("Failed_telrei_domain_not_found", duration: 5.0)
 				}
 				return
 			}
-			do {
-				// Parse synchronously: the username can be entered as a full SIP address
-				// (username@domain) and the parsed values are used right below
-				var username = self.username
-				var domain = self.domain
-				let usernameWithDomain = self.username.split(separator: "@")
-				if usernameWithDomain.count > 1 {
-					username = String(usernameWithDomain.first ?? "")
-					domain = String(usernameWithDomain.last ?? "")
-				}
-
-				if domain != "sip.linphone.org" {
-					if let assistantLinphone = Bundle.main.path(forResource: "assistant_third_party_default_values", ofType: nil) {
-						core.loadConfigFromXml(xmlUri: assistantLinphone)
-					}
-				} else {
-					if let assistantLinphone = Bundle.main.path(forResource: "assistant_linphone_default_values", ofType: nil) {
-						core.loadConfigFromXml(xmlUri: assistantLinphone)
-					}
-				}
-				
-				// Get the transport protocol to use.
-				// TLS is strongly recommended
-				// Only use UDP if you don't have the choice
-				var transport: TransportType
-				if self.transportType == "TLS" {
-					transport = TransportType.Tls
-				} else if self.transportType == "TCP" {
-					transport = TransportType.Tcp
-				} else { transport = TransportType.Udp }
-				
-				// To configure a SIP account, we need an Account object and an AuthInfo object
-				// The first one is how to connect to the proxy server, the second one stores the credentials
-				
-				// Account object replaces deprecated ProxyConfig object
-				// Account object is configured through an AccountParams object that we can obtain from the Core
-				
-				let accountParams = try core.createAccountParams()
-
-				// A SIP account is identified by an identity address that we can construct from the username and domain
-				// The identity and auth info only use the host of the entered domain, the port (if any) is kept for the server address
-				let domainAddress = try Factory.Instance.createAddress(addr: String("sip:user@" + domain))
-				let host = domainAddress.domain ?? domain
-				let identity = try Factory.Instance.createAddress(addr: String("sip:" + username + "@" + host))
-				try accountParams.setIdentityaddress(newValue: identity)
-
-				// The auth info can be created from the Factory as it's only a data class
-				// userID is set to null as it's the same as the username in our case
-				// ha1 is set to null as we are using the clear text password. Upon first register, the hash will be computed automatically.
-				// The realm will be determined automatically from the first register, as well as the algorithm
-				let authInfo = try Factory.Instance.createAuthInfo(
-					username: username,
-					userid: self.authId,
-					passwd: self.passwd,
-					ha1: "",
-					realm: "",
-					domain: host
-				)
-
-				if let existingAccount = core.accountList.first(where: { $0.params?.identityAddress?.weakEqual(address2: identity) == true }) {
-					Log.warn("Account with identity address [" + (existingAccount.params?.identityAddress?.asStringUriOnly() ?? "") + "] already exists, do not add it again")
+			self.coreContext.doOnCoreQueue { core in
+				do {
+					try self.loginOnServer(core: core, user: user, password: password, domain: typedDomain, server: server)
+				} catch {
+					Log.error("Telrei sign in failed: \(error)")
 					DispatchQueue.main.async {
 						self.coreContext.loggingInProgress = false
+						ToastViewModel.shared.show("Registration_failed")
 					}
-					return
 				}
-				
-				// We also need to configure where the proxy server is located
-				var serverAddress: Address
-				if (!self.sipProxyUrl.isEmpty) {
-					let server = self.sipProxyUrl.starts(with: "sip:") ? self.sipProxyUrl : String("sip:" + self.sipProxyUrl)
-					serverAddress = try Factory.Instance.createAddress(addr: server)
-				} else if (!self.outboundProxy.isEmpty) {
-					// Same behaviour as Android: when no SIP proxy is set, the outbound
-					// proxy is used as server address so the REGISTER goes through it
-					let server = self.outboundProxy.starts(with: "sip:") ? self.outboundProxy : String("sip:" + self.outboundProxy)
-					serverAddress = try Factory.Instance.createAddress(addr: server)
-				} else {
-					serverAddress = try Factory.Instance.createAddress(addr: String("sip:" + domain))
-				}
-				
-				// We use the Address object to easily set the transport protocol
-				try serverAddress.setTransport(newValue: transport)
-				try accountParams.setServeraddress(newValue: serverAddress)
-				
-				var routeAddress: Address
-				if (!self.outboundProxy.isEmpty) {
-					let server = self.outboundProxy.starts(with: "sip:") ? self.outboundProxy : String("sip:" + self.outboundProxy)
-					routeAddress = try Factory.Instance.createAddress(addr: server)
-					try routeAddress.setTransport(newValue: transport)
-					try accountParams.setRoutesaddresses(newValue: [routeAddress])
-				} else {
-					try accountParams.setRoutesaddresses(newValue: [])
-				}
-				
-				// And we ensure the account will start the registration process
-				accountParams.registerEnabled = true
-				
-				if accountParams.pushNotificationAllowed {
-					accountParams.pushNotificationAllowed = true
-					accountParams.remotePushNotificationAllowed = true
-				}
-#if DEBUG
-				let pushEnvironment = ".dev"
-#else
-				let pushEnvironment = ""
-#endif
-				accountParams.pushNotificationConfig?.provider = "apns" + pushEnvironment
-				
-				self.mCoreDelegate = CoreDelegateStub(onAccountRegistrationStateChanged: { (core: Core, account: Account, state: RegistrationState, message: String) in
-					guard account.params?.identityAddress?.weakEqual(address2: identity) == true else { return }
-
-					
-					Log.info("New registration state is \(state) for user id " +
-							 "\( String(describing: account.params?.identityAddress?.asString())) = \(message)\n")
-					
-					switch state {
-						case .Ok:
-							core.removeDelegate(delegate: self.mCoreDelegate)
-					case .Failed:  // If registration failed, remove account from core
-						if let authInfo = account.findAuthInfo() {
-							core.removeAuthInfo(info: authInfo)
-						}
-						
-						Log.warn("Registration failed for account \(account.displayName()), deleting it from core")
-							core.removeAccountWithData(account: account)
-
-						if self.coreContext.networkStatusIsConnected {
-							DispatchQueue.main.async {
-								// If network is disconnected, a toast message with key "Unavailable_network" should already be displayed
-								ToastViewModel.shared.show("Registration_failed")
-							}
-						}
-						core.removeDelegate(delegate: self.mCoreDelegate)
-					default:
-						break
-					}
-				})
-				
-				self.coreContext.mCore.addDelegate(delegate: self.mCoreDelegate)
-				
-				// Now that our AccountParams is configured, we can create the Account object
-				let account = try core.createAccount(params: accountParams)
-				
-				// Now let's add our objects to the Core
-				core.addAuthInfo(info: authInfo)
-				try core.addAccount(account: account)
-				
-				// Also set the newly added account as default
-				core.defaultAccount = account
-				
-				DispatchQueue.main.async {
-					self.domain = "sip.linphone.org"
-					self.transportType = "TLS"
-					self.authId = ""
-					self.outboundProxy = ""
-				}
-				
-			} catch { NSLog(error.localizedDescription) }
+			}
 		}
+	}
+	
+	/// Telrei: removes every saved password for this extension. Once a server has answered, the SDK can
+	/// keep an entry with the realm filled in, and it prefers that one over a newer entry.
+	private func forgetSavedPasswords(core: Core, user: String, domain: String) {
+		for info in core.authInfoList where (info.username ?? "") == user {
+			if (info.domain ?? "").lowercased() == domain || (info.realm ?? "").lowercased() == domain {
+				core.removeAuthInfo(info: info)
+			}
+		}
+	}
+	
+	private func loginOnServer(core: Core, user: String, password: String, domain: String, server: TelreiServerLookup.Server) throws {
+		if let defaults = Bundle.main.path(forResource: "assistant_third_party_default_values", ofType: nil) {
+			core.loadConfigFromXml(xmlUri: defaults)
+		}
+		
+		// Telrei is encrypted only: TLS for signaling, SRTP for audio
+		try core.setMediaencryption(newValue: .SRTP)
+		core.mediaEncryptionMandatory = true
+		
+		let identity = try Factory.Instance.createAddress(addr: "sip:" + user + "@" + domain)
+		if core.accountList.contains(where: { $0.params?.identityAddress?.weakEqual(address2: identity) == true }) {
+			Log.warn("This extension is already signed in, do not add it again")
+			DispatchQueue.main.async {
+				self.coreContext.loggingInProgress = false
+			}
+			return
+		}
+		
+		let accountParams = try core.createAccountParams()
+		try accountParams.setIdentityaddress(newValue: identity)
+		let serverAddress = try TelreiServerLookup.serverAddress(server)
+		try accountParams.setServeraddress(newValue: serverAddress)
+		try accountParams.setRoutesaddresses(newValue: [serverAddress])
+		accountParams.registerEnabled = true
+		
+		// Always use the password that was just entered, never one left from an earlier try
+		forgetSavedPasswords(core: core, user: user, domain: domain)
+		let authInfo = try Factory.Instance.createAuthInfo(
+			username: user, userid: "", passwd: password, ha1: "", realm: "", domain: domain
+		)
+		
+		self.mCoreDelegate = CoreDelegateStub(onAccountRegistrationStateChanged: { (core: Core, account: Account, state: RegistrationState, message: String) in
+			guard account.params?.identityAddress?.weakEqual(address2: identity) == true else { return }
+			Log.info("Sign in state is \(state): \(message)")
+			switch state {
+			case .Ok:
+				core.removeDelegate(delegate: self.mCoreDelegate)
+				DispatchQueue.main.async {
+					self.passwd = ""
+				}
+			case .Failed:
+				core.removeDelegate(delegate: self.mCoreDelegate)
+				core.removeAuthInfo(info: authInfo)
+				core.removeAccountWithData(account: account)
+				self.forgetSavedPasswords(core: core, user: user, domain: domain)
+				if self.coreContext.networkStatusIsConnected {
+					DispatchQueue.main.async {
+						ToastViewModel.shared.show("Registration_failed")
+					}
+				}
+			default:
+				break
+			}
+		})
+		core.addDelegate(delegate: self.mCoreDelegate)
+		
+		let account = try core.createAccount(params: accountParams)
+		core.addAuthInfo(info: authInfo)
+		try core.addAccount(account: account)
+		core.defaultAccount = account
 	}
 	
 	func unregister() {

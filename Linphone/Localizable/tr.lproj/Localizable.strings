@@ -181,3 +181,6 @@
 "welcome_page_2_title" = "Güvenli";
 "welcome_page_title" = "Hoş geldiniz";
 "early_push_missed_call_title" = "Cevapsız çağrı";
+"telrei_extension" = "Extension";
+"telrei_domain" = "Domain";
+"telrei_domain_not_found" = "We could not find that domain. Please check the spelling and your internet connection, or contact support@telrei.com.";

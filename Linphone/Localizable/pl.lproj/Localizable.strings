@@ -162,3 +162,6 @@
 "settings_meetings_layout_active_speaker_label" = "Głośnik aktywny";
 "settings_title" = "Ustawienia";
 "SRTP" = "SRTP";
+"telrei_extension" = "Extension";
+"telrei_domain" = "Domain";
+"telrei_domain_not_found" = "We could not find that domain. Please check the spelling and your internet connection, or contact support@telrei.com.";

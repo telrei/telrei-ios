@@ -120,7 +120,7 @@ class ShareViewController: SLComposeServiceViewController {
 		let urlStrings = fileURLs.map { $0.path }
 		let joinedURLs = urlStrings.joined(separator: ",")
 
-		let urlScheme = "linphone-message://\(joinedURLs)"
+		let urlScheme = "telrei-message://\(joinedURLs)"
 		if let url = URL(string: urlScheme) {
 			var responder: UIResponder? = self
 			while responder != nil {
@@ -137,7 +137,7 @@ class ShareViewController: SLComposeServiceViewController {
 	
     func copyFileToSharedContainer(from url: URL) -> URL? {
         guard let sharedContainerURL = FileManager.default.containerURL(
-            forSecurityApplicationGroupIdentifier: "group.org.linphone.phone.linphoneExtension"
+            forSecurityApplicationGroupIdentifier: "group.com.telrei.phone.linphoneExtension"
         ) else { return nil }
 		
         let destinationURL = sharedContainerURL.appendingPathComponent(url.lastPathComponent)

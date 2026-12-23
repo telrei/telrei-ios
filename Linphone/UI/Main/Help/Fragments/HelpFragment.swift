@@ -187,19 +187,6 @@ struct HelpFragment: View {
 									}
 									.padding(.horizontal, 5)
 									
-									Button(
-										action: {
-											helpViewModel.checkForUpdate()
-										}, label: {
-											Text("help_about_check_for_update")
-												.default_text_style_orange_500(styleSize: 14)
-												.lineLimit(1)
-										}
-									)
-									.padding(.horizontal, 15)
-									.padding(.vertical, 10)
-									.background(Color.orangeMain100)
-									.cornerRadius(60)
 								}
 								.background(Color.gray100)
 								.onTapGesture {
@@ -249,32 +236,6 @@ struct HelpFragment: View {
 												.multilineTextAlignment(.leading)
 										}
 										.padding(.horizontal, 5)
-										
-										Image("arrow-square-out")
-											.renderingMode(.template)
-											.resizable()
-											.foregroundStyle(Color.grayMain2c600)
-											.frame(width: 25, height: 25)
-									}
-								}
-								
-								Button {
-									if let url = URL(string: NSLocalizedString("website_translate_weblate_url", comment: "")) {
-										UIApplication.shared.open(url)
-									}
-								} label: {
-									HStack {
-										Image("earth")
-											.renderingMode(.template)
-											.resizable()
-											.foregroundStyle(Color.orangeMain500)
-											.frame(width: 30, height: 30)
-										
-										Text("help_about_contribute_translations_title")
-											.default_text_style_700(styleSize: 14)
-											.frame(maxWidth: .infinity, alignment: .leading)
-											.multilineTextAlignment(.leading)
-											.padding(.horizontal, 5)
 										
 										Image("arrow-square-out")
 											.renderingMode(.template)

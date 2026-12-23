@@ -25,11 +25,11 @@ import SwiftUI
 class URIHandler {
 	
 	// Need to cover all Info.plist URL schemes.
-	private static let callSchemes = ["sip", "sip-linphone", "linphone-sip", "tel", "callto"]
-	private static let secureCallSchemes = ["sips", "sips-linphone", "linphone-sips"]
-	private static let configurationSchemes = ["linphone-config"]
-	private static let sharedExtensionSchemes = ["linphone-message"]
-	private static let mentionSchemes = ["linphone-mention"]
+	private static let callSchemes = ["sip", "sip-telrei", "telrei-sip", "tel", "callto"]
+	private static let secureCallSchemes = ["sips", "sips-telrei", "telrei-sips"]
+	private static let configurationSchemes = ["telrei-config"]
+	private static let sharedExtensionSchemes = ["telrei-message"]
+	private static let mentionSchemes = ["telrei-mention"]
 
 	private static var uriHandlerCoreDelegate: CoreDelegateStub?
 	

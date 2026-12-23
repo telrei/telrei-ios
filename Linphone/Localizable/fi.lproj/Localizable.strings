@@ -30,3 +30,6 @@
 "notification_earpiece_enforcement_message" = "Käytä vain kuuloketta. Muut äänilähdöt on poistettu käytöstä.";
 "ZRTP" = "ZRTP";
 "[https://sip.linphone.org](https://sip.linphone.org)" = "[https://sip.linphone.org](https://sip.linphone.org)";
+"telrei_extension" = "Extension";
+"telrei_domain" = "Domain";
+"telrei_domain_not_found" = "We could not find that domain. Please check the spelling and your internet connection, or contact support@telrei.com.";

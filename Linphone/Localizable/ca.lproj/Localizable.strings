@@ -18,3 +18,6 @@
 "message_delivery_info_error_title" = "Error";
 "settings_contacts_carddav_name_title" = "Nom a mostrar";
 "sip_address_display_name" = "Nom a mostrar";
+"telrei_extension" = "Extension";
+"telrei_domain" = "Domain";
+"telrei_domain_not_found" = "We could not find that domain. Please check the spelling and your internet connection, or contact support@telrei.com.";

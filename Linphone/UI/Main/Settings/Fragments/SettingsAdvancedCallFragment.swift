@@ -76,30 +76,9 @@ struct SettingsAdvancedCallFragment: View {
 										.default_text_style_700(styleSize: 15)
 										.padding(.bottom, -5)
 									
-									Menu {
-										Button("None") {
-											settingsViewModel.mediaEncryption = "None"
-											settingsViewModel.mediaEncryptionMandatory = false
-										}
-										Button("SRTP") {
-											settingsViewModel.mediaEncryption = "SRTP"
-										}
-										Button("ZRTP") {
-											settingsViewModel.mediaEncryption = "ZRTP"
-										}
-										Button("DTLS") {
-											settingsViewModel.mediaEncryption = "DTLS"
-										}
-									} label: {
-										Text(settingsViewModel.mediaEncryption)
-											.default_text_style(styleSize: 15)
-											.frame(maxWidth: .infinity, alignment: .leading)
-										Image("caret-down")
-											.renderingMode(.template)
-											.resizable()
-											.foregroundStyle(Color.grayMain2c500)
-											.frame(width: 20, height: 20)
-									}
+									Text("SRTP")
+										.default_text_style(styleSize: 15)
+										.frame(maxWidth: .infinity, alignment: .leading)
 									.frame(height: 25)
 									.padding(.horizontal, 20)
 									.padding(.vertical, 15)
@@ -111,7 +90,8 @@ struct SettingsAdvancedCallFragment: View {
 									)
 								}
 								
-								Toggle("settings_advanced_media_encryption_mandatory_title", isOn: $settingsViewModel.mediaEncryptionMandatory)
+								Toggle("settings_advanced_media_encryption_mandatory_title", isOn: .constant(true))
+									.disabled(true)
 									.default_text_style_700(styleSize: 15)
 							}
 							.padding(.vertical, 20)

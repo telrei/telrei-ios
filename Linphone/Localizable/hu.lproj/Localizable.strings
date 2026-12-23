@@ -92,3 +92,6 @@
 "conversation_info_delete_chatroom_confirm" = "Törlés";
 "dialog_remove" = "Eltávolít";
 "assistant_forgotten_password_title" = "Elfelejtett jelszó";
+"telrei_extension" = "Extension";
+"telrei_domain" = "Domain";
+"telrei_domain_not_found" = "We could not find that domain. Please check the spelling and your internet connection, or contact support@telrei.com.";
