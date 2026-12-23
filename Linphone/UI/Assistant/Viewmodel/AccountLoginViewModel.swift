@@ -38,6 +38,7 @@ class AccountLoginViewModel: ObservableObject {
 	init() {}
 	
 	// Telrei: the client only types the domain, DNS says which server it lives on
+	@MainActor
 	func login() {
 		var user = TelreiServerLookup.stripInvisible(username)
 		if user.lowercased().hasPrefix("sips:") {
