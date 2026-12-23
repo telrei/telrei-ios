@@ -15,7 +15,7 @@ concurrency:
 
 jobs:
   build:
-    runs-on: macos-26
+    runs-on: macos-26-intel
     timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
@@ -41,7 +41,7 @@ jobs:
           set -o pipefail
           xcodebuild build -project LinphoneApp.xcodeproj -scheme Linphone -configuration Debug \
             -destination 'generic/platform=iOS Simulator' -derivedDataPath DD \
-            -skipMacroValidation -skipPackagePluginValidation ARCHS=arm64 ONLY_ACTIVE_ARCH=NO \
+            -skipMacroValidation -skipPackagePluginValidation ARCHS=x86_64 ONLY_ACTIVE_ARCH=NO \
             CODE_SIGN_IDENTITY="-" CODE_SIGNING_REQUIRED=NO CODE_SIGNING_ALLOWED=YES 2>&1 | tee sim.log | grep -E 'error:|warning: unre|BUILD|Compiling|Linking' | tail -400
 
       - name: Build for a real iPhone (not signed)
@@ -102,6 +102,6 @@ jobs:
         run: |
           gh release delete test-build --cleanup-tag --yes || true
           sleep 5
-          gh release create test-build Telrei-iPhone-simulator.zip Telrei-iPhone-unsigned.ipa --target "$GITHUB_SHA" --prerelease \
+          gh release create test-build Telrei-iPhone-simulator.zip Telrei-iPhone-unsigned.ipa shot*.png --target "$GITHUB_SHA" --prerelease \
             --title "Telrei for iPhone test build" \
             --notes "Test build of Telrei for iPhone 1.0.0 (commit $GITHUB_SHA). It is not signed: it can't be installed on an iPhone until there is an Apple Developer account. Source code is in this repository under the GPLv3 license."
