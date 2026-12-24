@@ -86,7 +86,7 @@ struct ConversationInfoFragment: View {
 							Spacer()
 							
 							Rectangle()
-								.foregroundColor.telreiPanel
+								.foregroundColor(.white)
 								.frame(width: 45, height: 45)
 								.onLongPressGesture(minimumDuration: 0.3) {
 									displayPeerAddress = true

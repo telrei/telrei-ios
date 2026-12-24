@@ -163,7 +163,7 @@ struct MediaGridItemView: View {
 						.renderingMode(.template)
 						.scaledToFit()
 						.frame(width: geo.size.width * 0.3, height: geo.size.height * 0.3)
-						.foregroundColor.telreiPanel
+						.foregroundColor(.white)
 						.shadow(radius: 2)
 						.position(x: geo.size.width / 2, y: geo.size.height / 2)
 				}
@@ -173,7 +173,7 @@ struct MediaGridItemView: View {
 						.font(.caption2)
 						.padding(4)
 						.background(Color.black.opacity(0.6))
-						.foregroundColor.telreiPanel
+						.foregroundColor(.white)
 						.clipShape(RoundedRectangle(cornerRadius: 4))
 						.padding(6)
 				}
