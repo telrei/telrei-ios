@@ -12,6 +12,7 @@ echo "== Do the parts have the Apple chip simulator?"
 find DD/SourcePackages/artifacts -type d -name '*simulator*' -path '*.xcframework/*' -maxdepth 7 | sed 's#.*/\([^/]*\.xcframework\)/#\1 #' | sort | uniq | head -60
 A="arm64 x86_64"
 if find DD/SourcePackages/artifacts -type d -name '*simulator*' -path '*.xcframework/*' | grep -qv 'arm64'; then echo "some parts are Intel only"; A=x86_64; fi
+defaults write com.apple.dt.Xcode IDEBuildingContinueBuildingAfterErrors -bool YES
 echo "== Building for: $A"
 if ! xcodebuild build -project LinphoneApp.xcodeproj -scheme Linphone -configuration Debug -destination 'generic/platform=iOS Simulator' \
    -derivedDataPath DD -skipMacroValidation -skipPackagePluginValidation ARCHS="$A" ONLY_ACTIVE_ARCH=NO \
