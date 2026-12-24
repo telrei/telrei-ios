@@ -22,7 +22,7 @@ fi
 SIM=$(find DD/Build/Products/Debug-iphonesimulator -maxdepth 1 -name '*.app' | head -1); du -sh "$SIM"
 lipo -archs "$SIM"/$(plutil -extract CFBundleExecutable raw "$SIM/Info.plist")* 2>/dev/null || true
 grep -nE 'media_encryption|linphone\.org' "$SIM/linphonerc-default" "$SIM/assistant_third_party_default_values" || true
-(cd "$(dirname "$SIM")" && ditto -c -k --keepParent "$(basename "$SIM")" "$GITHUB_WORKSPACE/Telrei-iPhone-simulator.zip")
+rm -rf out && mkdir out && ditto "$SIM" out/Telrei.app && (cd out && ditto -c -k --keepParent Telrei.app "$GITHUB_WORKSPACE/Telrei-iPhone-simulator.zip")
 set +e
 echo "== Pictures"
 mkdir -p shots
@@ -34,24 +34,24 @@ B=$(plutil -extract CFBundleIdentifier raw "$SIM/Info.plist")
 xcrun simctl privacy "$UDID" grant all "$B"
 go() { xcrun simctl terminate "$UDID" "$B" 2>/dev/null; (xcrun simctl launch --console-pty "$UDID" "$B" "$@" > look.txt 2>&1 &); }
 pic() { xcrun simctl io "$UDID" screenshot "shots/$1.png" >/dev/null 2>&1; }
-go; sleep 20; pic 01-permissions
-go -welcome_view YES -telrei_lookup telrei.telrei.com; sleep 15; pic 02-signin; grep -a TELREI_LOOKUP look.txt | tail -1
+go -telrei_shots YES; sleep 60; pic 01-permissions
+go -welcome_view YES -telrei_shots YES -telrei_lookup telrei.telrei.com; sleep 45; pic 02-signin; grep -a TELREI_LOOKUP look.txt | tail -1
 rm -f f; mkfifo f; (python3 scripts/demo/pretend_server.py < f > server.log 2>&1 &); exec 9> f
 D="-welcome_view YES -telrei_demo YES"
-go $D -telrei_tab 4; sleep 14
+go $D -telrei_tab 4; sleep 45
 echo 'miss|203|David Kim' >&9; sleep 4; echo 'miss|206|Lily Nguyen' >&9; sleep 4
 echo 'msg|202|Amy Brooks|Good morning! Your 9:30 visitors are here at the front desk.' >&9; sleep 1
 echo 'msg|202|Amy Brooks|Can you come get them badges?' >&9; sleep 1
 echo 'msg|204|Sofia Perez|Room 12 needs a phone check today' >&9; sleep 6
 grep -a TELREI_DEMO look.txt
-go $D -telrei_tab 4 -telrei_number 5550100187; sleep 14; pic 03-keypad
-go $D -telrei_tab 4 -telrei_open call; sleep 16; pic 04-call; sleep 1
-go $D -telrei_tab 1; sleep 12; pic 05-recents
-go $D -telrei_tab 0; sleep 12; pic 06-contacts
-go $D -telrei_tab 0 -telrei_open contact; sleep 15; pic 07-contact
-go $D -telrei_tab 2; sleep 12; pic 08-messages
-go $D -telrei_tab 2 -telrei_open chat; sleep 16; pic 09-chat
-go $D -telrei_tab 5; sleep 12; pic 10-settings
+go $D -telrei_tab 4 -telrei_number 5550100187; sleep 36; pic 03-keypad
+go $D -telrei_tab 4 -telrei_open call; sleep 38; pic 04-call; sleep 1
+go $D -telrei_tab 1; sleep 34; pic 05-recents
+go $D -telrei_tab 0; sleep 34; pic 06-contacts
+go $D -telrei_tab 0 -telrei_open contact; sleep 37; pic 07-contact
+go $D -telrei_tab 2; sleep 34; pic 08-messages
+go $D -telrei_tab 2 -telrei_open chat; sleep 38; pic 09-chat
+go $D -telrei_tab 5; sleep 34; pic 10-settings
 xcrun simctl spawn "$UDID" launchctl list | grep "$B" && echo "The app is still running"
 ls ~/Library/Logs/DiagnosticReports 2>/dev/null | grep -i telrei
 cat server.log | sort | uniq -c | sort -rn | head -20

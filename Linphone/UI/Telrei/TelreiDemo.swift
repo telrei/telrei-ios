@@ -18,7 +18,6 @@
  */
 
 #if DEBUG
-import Contacts
 import SwiftUI
 import linphonesw
 
@@ -29,6 +28,8 @@ enum TelreiDemo {
 	private static let domain = "demo.telrei.com"
 	
 	static var isOn: Bool { UserDefaults.standard.bool(forKey: "telrei_demo") }
+	/// Taking pictures: don't ask for the phone's contacts, the question would cover the page
+	static var skipsPhoneContacts: Bool { isOn || UserDefaults.standard.bool(forKey: "telrei_shots") }
 	static var open: String { isOn ? (UserDefaults.standard.string(forKey: "telrei_open") ?? "") : "" }
 	
 	static func start() {
@@ -66,8 +67,6 @@ enum TelreiDemo {
 	}
 	
 	private static func addAccount(_ core: Core) throws {
-		addContacts()
-		
 		let params = try core.createAccountParams()
 		let identity = try Factory.Instance.createAddress(addr: "\"Alex Carter\" <sip:201@\(domain)>")
 		try params.setIdentityaddress(newValue: identity)
@@ -80,27 +79,19 @@ enum TelreiDemo {
 		core.defaultAccount = account
 	}
 	
-	private static func addContacts() {
-		let people = [
+	/// Made up people, shown in place of the phone's own contacts
+	static var people: [Contact] {
+		guard isOn else { return [] }
+		let names: [(first: String, last: String, number: String, job: String)] = [
 			("Amy", "Brooks", "202", "Front office"), ("David", "Kim", "203", "IT"), ("Sofia", "Perez", "204", "Nurse"),
 			("James", "Turner", "205", "Principal"), ("Lily", "Nguyen", "206", "Library"), ("Marcus", "Owens", "207", "Security"),
 			("Grace", "Hall", "208", "Accounting"), ("Noah", "Reed", "209", "Athletics")
 		]
-		let request = CNSaveRequest()
-		for person in people {
-			let contact = CNMutableContact()
-			contact.givenName = person.0
-			contact.familyName = person.1
-			contact.jobTitle = person.3
-			contact.instantMessageAddresses = [
-				CNLabeledValue(label: CNLabelWork, value: CNInstantMessageAddress(username: "\(person.2)@\(domain)", service: "SIP"))
-			]
-			request.add(contact, toContainerWithIdentifier: nil)
-		}
-		do {
-			try CNContactStore().execute(request)
-		} catch {
-			NSLog("TELREI_DEMO contacts: %@", "\(error)")
+		return names.map { person -> Contact in
+			return Contact(
+				identifier: "demo-\(person.number)", firstName: person.first, lastName: person.last, organizationName: "",
+				jobTitle: person.job, displayName: "", sipAddresses: ["\(person.number)@\(domain)"], phoneNumbers: [], imageData: ""
+			)
 		}
 	}
 }

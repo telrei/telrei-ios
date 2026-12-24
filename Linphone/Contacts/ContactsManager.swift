@@ -132,6 +132,29 @@ final class ContactsManager: ObservableObject {
 				self.refreshCardDavContacts()
 			}
 			
+#if DEBUG
+			// Test builds only: pictures of the pages use made up people and never ask for the phone's contacts
+			if TelreiDemo.skipsPhoneContacts {
+				let demoGroup = DispatchGroup()
+				for person in TelreiDemo.people {
+					demoGroup.enter()
+					self.saveImage(
+						image: self.textToImage(firstName: person.firstName, lastName: person.lastName),
+						name: person.firstName + person.lastName,
+						prefix: "-default",
+						contact: person, linphoneFriend: self.nativeAddressBookFriendList, existingFriend: nil) {
+							demoGroup.leave()
+						}
+				}
+				demoGroup.notify(queue: .main) {
+					self.addFriendListDelegate()
+					self.addCoreDelegate(core: core)
+					MagicSearchSingleton.shared.searchForContacts()
+				}
+				return
+			}
+#endif
+			
 			let store = CNContactStore()
 			store.requestAccess(for: .contacts) { (granted, error) in
 				if let error = error {
