@@ -337,6 +337,15 @@ class CoreContext: ObservableObject {
 						self.coreIsStarted = true
 						self.accounts = accountModels
 						TelreiServerLookup.refreshAccounts()
+#if DEBUG
+						// Test builds only: launch with -telrei_lookup <domain> to check the DNS lookup
+						if let domain = UserDefaults.standard.string(forKey: "telrei_lookup") {
+							DispatchQueue.global().async {
+								let server = TelreiServerLookup.find(domain)
+								NSLog("TELREI_LOOKUP %@ -> %@", domain, server.map { "\($0.host):\($0.port)" } ?? "nothing")
+							}
+						}
+#endif
 					}
 				} else {
 					MagicSearchSingleton.shared.destroyMagicSearch()

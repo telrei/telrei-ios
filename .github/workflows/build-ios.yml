@@ -76,11 +76,12 @@ jobs:
           xcrun simctl launch "$UDID" "$B"; sleep 4
           xcrun simctl io "$UDID" screenshot shot1.png; sleep 12
           xcrun simctl io "$UDID" screenshot shot2.png
-          # Skip the permissions page to see the sign in page
-          xcrun simctl terminate "$UDID" "$B" || true
-          KEY=$(grep -oE 'welcomeViewKey = "[^"]+"' Linphone/UI/Main/Viewmodel/SharedMainViewModel.swift | cut -d'"' -f2)
-          xcrun simctl spawn "$UDID" defaults write "$B" "$KEY" -bool YES
-          xcrun simctl launch "$UDID" "$B"; sleep 15
+          # Skip the permissions page to see the sign in page, and try the domain lookup
+          for d in telrei.telrei.com vigilance.telrei.com notaclient.telrei.com google.com; do
+            xcrun simctl terminate "$UDID" "$B" || true
+            (xcrun simctl launch --console-pty "$UDID" "$B" -welcome_view YES -telrei_lookup $d > look.txt 2>&1 &)
+            sleep 25; grep -a TELREI_LOOKUP look.txt | tail -1 || true
+          done
           xcrun simctl io "$UDID" screenshot shot3.png
           xcrun simctl spawn "$UDID" launchctl list | grep "$B" && echo "The app is still running"
 
