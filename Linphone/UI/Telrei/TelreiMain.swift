@@ -581,7 +581,7 @@ struct TelreiAccountCard: View {
 						.font(.telreiTitle(19))
 						.foregroundStyle(Color.telreiText)
 						.lineLimit(1)
-					Text(verbatim: model.address.components(separatedBy: "@").last ?? "")
+					Text(verbatim: model.address.telreiDomain)
 						.font(.telreiBody(13.5))
 						.foregroundStyle(Color.telreiSoft)
 						.lineLimit(1)

@@ -252,8 +252,8 @@ struct ContactInnerFragment: View {
 										.disabled(!hasAnyAddressOrPhoneNumber)
 										.opacity(hasAnyAddressOrPhoneNumber ? 1.0 : 0.35)
 											
+											Spacer()
 										}
-										Spacer()
 									}
 									.padding(.top, 20)
 									.frame(maxWidth: .infinity)

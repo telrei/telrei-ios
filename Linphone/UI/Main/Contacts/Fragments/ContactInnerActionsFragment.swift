@@ -221,6 +221,8 @@ struct ContactInnerActionsFragment: View {
 			.transition(.move(edge: .top))
 		}
 		
+		// Telrei: only worth showing when there are devices to check
+		if !contactsListViewModel.devices.isEmpty {
 		HStack(alignment: .center) {
 			Button {
 				isShowTrustLevelPopup = true
@@ -254,8 +256,9 @@ struct ContactInnerActionsFragment: View {
 				trustIsOpen.toggle()
 			}
 		}
+		}
 		
-		if trustIsOpen {
+		if trustIsOpen && !contactsListViewModel.devices.isEmpty {
 			VStack(spacing: 0) {
 				if !contactsListViewModel.devices.isEmpty {
 					Text("contact_details_trusted_devices_count")

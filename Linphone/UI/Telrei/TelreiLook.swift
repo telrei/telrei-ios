@@ -65,6 +65,12 @@ extension String {
 		return value.components(separatedBy: "@").first ?? value
 	}
 	
+	/// "company.telrei.com" from "<sip:201@company.telrei.com;transport=tls>"
+	var telreiDomain: String {
+		let end = components(separatedBy: "@").last ?? self
+		return String(end.prefix { !">;:?".contains($0) })
+	}
+	
 	/// "5550100187" becomes "(555) 010-0187", anything else stays as it was typed
 	var telreiNumber: String {
 		var digits = self

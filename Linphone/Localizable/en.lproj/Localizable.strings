@@ -188,7 +188,7 @@
 "contact_details_add_to_favourites" = "Add to favourites";
 "contact_details_delete" = "Delete";
 "contact_details_edit" = "Edit";
-"contact_details_numbers_and_addresses_title" = "Phone numbers &amp; SIP addresses";
+"contact_details_numbers_and_addresses_title" = "Phone numbers";
 "contact_details_remove_from_favourites" = "Remove from favourites";
 "contact_details_share" = "Share";
 "contact_details_trust_title" = "Trust";
@@ -200,7 +200,7 @@
 "contact_dialog_devices_trust_help_message" = "Check all of your contact devices to make sure your communications will be secured an unaltered.\nWhen all will be verified, you'll reach maximum trust level.";
 "contact_dialog_delete_title" = "Delete %@?";
 "contact_dialog_delete_message" = "This contact will be definitively removed.";
-"contact_dialog_pick_phone_number_or_sip_address_title" = "Choose a number or a SIP address";
+"contact_dialog_pick_phone_number_or_sip_address_title" = "Choose a number";
 "contact_edit_title" = "Edit contact";
 "contact_editor_company" = "Company";
 "contact_editor_dialog_abort_confirmation_message" = "All changes will be lost";
