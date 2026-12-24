@@ -145,18 +145,18 @@ class HistoryListViewModel: ObservableObject {
 		if Calendar.current.isDateInToday(myNSDate) {
 			let formatter = DateFormatter()
 			formatter.dateFormat = Locale.current.identifier == "fr_FR" ? "HH:mm" : "h:mm a"
-			return "Today | " + formatter.string(from: myNSDate)
+			return "Today, " + formatter.string(from: myNSDate)
 		} else if Calendar.current.isDateInYesterday(myNSDate) {
 			let formatter = DateFormatter()
 			formatter.dateFormat = Locale.current.identifier == "fr_FR" ? "HH:mm" : "h:mm a"
-			return "Yesterday | " + formatter.string(from: myNSDate)
+			return "Yesterday, " + formatter.string(from: myNSDate)
 		} else if Calendar.current.isDate(myNSDate, equalTo: .now, toGranularity: .year) {
 			let formatter = DateFormatter()
-			formatter.dateFormat = Locale.current.identifier == "fr_FR" ? "dd/MM | HH:mm" : "MM/dd | h:mm a"
+			formatter.dateFormat = Locale.current.identifier == "fr_FR" ? "dd/MM, HH:mm" : "MMM d, h:mm a"
 			return formatter.string(from: myNSDate)
 		} else {
 			let formatter = DateFormatter()
-			formatter.dateFormat = Locale.current.identifier == "fr_FR" ? "dd/MM/yy | HH:mm" : "MM/dd/yy | h:mm a"
+			formatter.dateFormat = Locale.current.identifier == "fr_FR" ? "dd/MM/yy, HH:mm" : "MMM d, yyyy"
 			return formatter.string(from: myNSDate)
 		}
 	}

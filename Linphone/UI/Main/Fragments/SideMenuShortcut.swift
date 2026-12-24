@@ -48,7 +48,7 @@ struct SideMenuShortcut: View {
 					.foregroundStyle(Color.grayMain2c600)
 					.frame(width: 20, height: 20)
 			}
-			.background()
+			.background(Color.telreiPanel)
 		}
 	}
 }

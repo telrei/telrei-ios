@@ -35,7 +35,7 @@ class SharedMainViewModel: ObservableObject {
 	@Published var generalTermsAccepted = false
 	@Published var displayProfileMode = false
 	@Published var defaultAvatar: URL?
-	@Published var indexView: Int = 0
+	@Published var indexView: Int = TelreiPage.keypad
 	@Published var increaseTrustLevelPopupAccepted = false
 	@Published var increaseTrustLevelPopupDeviceName = ""
 	@Published var increaseTrustLevelPopupDeviceAddress: Address?

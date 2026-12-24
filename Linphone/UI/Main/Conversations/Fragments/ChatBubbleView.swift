@@ -232,7 +232,7 @@ struct ChatBubbleView: View {
 																}
 																.padding(.all, 10)
 																.frame(width: 70, height: 70)
-																.background(.white)
+																.background(Color.telreiPanel)
 																.cornerRadius(15)
 																.shadow(color: .black.opacity(0.1), radius: 15)
 																
@@ -313,10 +313,10 @@ struct ChatBubbleView: View {
 															: 0
 														)
 														.frame(maxWidth: .infinity)
-														.background(.white)
+														.background(Color.telreiPanel)
 													}
 													.frame(width: geometryProxy.size.width >= 110 ? geometryProxy.size.width - 110 : geometryProxy.size.width)
-													.background(.white)
+													.background(Color.telreiPanel)
 													.cornerRadius(10)
 												}
 												
@@ -353,8 +353,8 @@ struct ChatBubbleView: View {
 													}
 													
 													Text(conversationViewModel.getMessageTime(startDate: eventLogMessage.message.dateReceived))
-														.foregroundStyle(Color.grayMain2c500)
-														.default_text_style_300(styleSize: 12)
+														.font(.telreiBody(12))
+														.foregroundStyle(eventLogMessage.message.isOutgoing ? Color(hex: "#CFE6FF") : Color.telreiSoft)
 														.padding(.top, 1)
 														.padding(.trailing, -4)
 													
@@ -370,7 +370,7 @@ struct ChatBubbleView: View {
 															Image(conversationViewModel.getImageIMDN(status: eventLogMessage.message.status!))
 																.renderingMode(.template)
 																.resizable()
-																.foregroundStyle(Color.orangeMain500)
+																.foregroundStyle(Color(hex: "#CFE6FF"))
 																.frame(width: 15, height: 15)
 																.padding(.top, 1)
 														}
@@ -417,7 +417,7 @@ struct ChatBubbleView: View {
 												.padding(.top, -4)
 											}
 											.padding(.all, 15)
-											.background(eventLogMessage.message.isOutgoing ? Color.orangeMain100 : Color.grayMain2c100)
+											.background(eventLogMessage.message.isOutgoing ? Color.telreiBubble : Color.grayMain2c100)
 											.clipShape(RoundedRectangle(cornerRadius: 3))
 											.roundedCorner(
 												16,
@@ -449,11 +449,11 @@ struct ChatBubbleView: View {
 												.disabled(conversationViewModel.selectedMessage != nil)
 												.padding(.vertical, 6)
 												.padding(.horizontal, 10)
-												.background(eventLogMessage.message.isOutgoing ? Color.orangeMain100 : Color.grayMain2c100)
+												.background(eventLogMessage.message.isOutgoing ? Color.telreiBubble : Color.grayMain2c100)
 												.cornerRadius(20)
 												.overlay(
 													RoundedRectangle(cornerRadius: 20)
-														.stroke(.white, lineWidth: 3)
+														.stroke(Color.telreiSurface, lineWidth: 3)
 												)
 												.padding(.top, -20)
 												.padding(eventLogMessage.message.isOutgoing ? .trailing : .leading, 5)
@@ -564,7 +564,7 @@ struct ChatBubbleView: View {
 				let result = imageDimensions(url: eventLogMessage.message.attachments.first!.thumbnail.absoluteString)
 				ZStack {
 					Rectangle()
-						.fill(Color(.white))
+						.fill(Color.telreiPanel)
 						.aspectRatio(result.0/result.1, contentMode: .fit)
 						.if(result.0 < geometryProxy.size.width - 110) { view in
 							view.frame(maxWidth: result.0)
@@ -738,7 +738,7 @@ struct ChatBubbleView: View {
 					.padding(.horizontal, 10)
 					.frame(maxWidth: .infinity, alignment: .leading)
 				}
-				.background(.white)
+				.background(Color.telreiPanel)
 				.clipShape(RoundedRectangle(cornerRadius: 10))
 				.onTapGesture {
 					if !isPressed && !didLongPress {
@@ -756,7 +756,7 @@ struct ChatBubbleView: View {
 						|| $0.type == .video }), id: \.id) { attachment in
 							ZStack {
 								Rectangle()
-									.fill(Color(.white))
+									.fill(Color.telreiPanel)
 									.frame(width: sizeCard, height: sizeCard)
 								
 								if #available(iOS 16.0, *) {
@@ -877,7 +877,7 @@ struct ChatBubbleView: View {
 						.padding(.horizontal, 10)
 						.frame(maxWidth: .infinity, alignment: .leading)
 					}
-					.background(.white)
+					.background(Color.telreiPanel)
 					.clipShape(RoundedRectangle(cornerRadius: 10))
 					.onTapGesture {
 						if !isPressed && !didLongPress {
@@ -1027,7 +1027,7 @@ struct DynamicLinkText: View {
 		{
 			var mention = AttributedString("@" + participant.name)
 			mention.link = mentionURL
-			mention.foregroundColor = Color.orangeMain500
+			mention.foregroundColor = Color.telreiSky
 			mention.font = .system(size: 14)
 			result.append(mention)
 			return
@@ -1218,7 +1218,7 @@ struct CustomSlider: View {
 						}
 					)
 					.padding(8)
-					.background(.white)
+					.background(Color.telreiPanel)
 					.clipShape(RoundedRectangle(cornerRadius: 25))
 					
 					Spacer()
@@ -1229,7 +1229,7 @@ struct CustomSlider: View {
 							.padding(.horizontal, 5)
 					}
 					.padding(8)
-					.background(.white)
+					.background(Color.telreiPanel)
 					.clipShape(RoundedRectangle(cornerRadius: 25))
 				}
 				.padding(.horizontal, 10)

@@ -8,6 +8,7 @@ on:
 
 permissions:
   contents: write
+  actions: read
 
 concurrency:
   group: ios-${{ github.ref }}
@@ -15,94 +16,40 @@ concurrency:
 
 jobs:
   build:
-    runs-on: macos-26-intel
-    timeout-minutes: 120
+    # Whichever kind of Mac is free first does the work, the other one stops right away
+    strategy:
+      fail-fast: false
+      matrix:
+        machine: [ macos-26, macos-26-intel ]
+    runs-on: ${{ matrix.machine }}
+    timeout-minutes: 170
     steps:
+      - name: Am I the first machine?
+        id: first
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          O=$([ "${{ matrix.machine }}" = macos-26 ] && echo macos-26-intel || echo macos-26)
+          S=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/attempts/$GITHUB_RUN_ATTEMPT/jobs" --jq ".jobs[]|select(.name|endswith(\"($O)\"))|.status+\" \"+(.conclusion//\"\")")
+          echo "$O: $S"
+          case "$S" in in_progress*|"completed success"|"completed failure") echo "go=no" >> $GITHUB_OUTPUT;; *) echo "go=yes" >> $GITHUB_OUTPUT;; esac
+
       - uses: actions/checkout@v4
+        if: steps.first.outputs.go == 'yes'
 
-      - name: Pick the newest Xcode
-        run: |
-          ls -d /Applications/Xcode*.app
-          X=$(ls -d /Applications/Xcode_*.app | grep -v -i beta | sort -V | tail -1)
-          sudo xcode-select -s "$X"
-          xcodebuild -version; xcodebuild -showsdks | grep -i ios
-          xcrun simctl list devices available | head -30
-
-      - name: Get the packages
-        run: |
-          for i in 1 2 3; do
-            xcodebuild -resolvePackageDependencies -project LinphoneApp.xcodeproj -scheme Linphone -derivedDataPath DD && exit 0
-            sleep 20
-          done
-          exit 1
-
-      - name: Build for the iPhone simulator
-        run: |
-          set -o pipefail
-          xcodebuild build -project LinphoneApp.xcodeproj -scheme Linphone -configuration Debug \
-            -destination 'generic/platform=iOS Simulator' -derivedDataPath DD \
-            -skipMacroValidation -skipPackagePluginValidation ARCHS=x86_64 ONLY_ACTIVE_ARCH=NO \
-            CODE_SIGN_IDENTITY="-" CODE_SIGNING_REQUIRED=NO CODE_SIGNING_ALLOWED=YES 2>&1 | tee sim.log | grep -E 'error:|warning: unre|BUILD|Compiling|Linking' | tail -400
-
-      - name: Build for a real iPhone (not signed)
-        if: success()
-        run: |
-          set -o pipefail
-          xcodebuild build -project LinphoneApp.xcodeproj -scheme Linphone -configuration Release \
-            -destination 'generic/platform=iOS' -derivedDataPath DD \
-            -skipMacroValidation -skipPackagePluginValidation \
-            CODE_SIGN_IDENTITY="" CODE_SIGNING_REQUIRED=NO CODE_SIGNING_ALLOWED=NO 2>&1 | tee dev.log | grep -E 'error:|BUILD' | tail -200
-
-      - name: Show errors
-        if: failure()
-        run: grep -hE 'error:' sim.log dev.log 2>/dev/null | sort -u | head -60 || true
-
-      - name: Check the app and take pictures
-        run: |
-          SIM=$(find DD/Build/Products/Debug-iphonesimulator -maxdepth 1 -name '*.app' | head -1)
-          DEV=$(find DD/Build/Products/Release-iphoneos -maxdepth 1 -name '*.app' | head -1)
-          for A in "$SIM" "$DEV"; do
-            echo "== $A"; du -sh "$A"
-            plutil -p "$A/Info.plist" | grep -E 'CFBundle(DisplayName|Identifier|ShortVersion)|APP_GROUP|MinimumOS'
-            grep -nE 'media_encryption|linphone\.org' "$A/linphonerc-default" "$A/assistant_third_party_default_values" || true
-          done
-          (cd "$(dirname "$SIM")" && ditto -c -k --keepParent "$(basename "$SIM")" "$GITHUB_WORKSPACE/Telrei-iPhone-simulator.zip")
-          mkdir -p ipa/Payload && ditto "$DEV" "ipa/Payload/Telrei.app" && (cd ipa && zip -qr ../Telrei-iPhone-unsigned.ipa Payload)
-          UDID=$(xcrun simctl list devices available -j | python3 -c "import json,sys;d=json.load(sys.stdin)['devices'];c=[x for k in sorted(d) if 'iOS' in k for x in d[k] if 'iPhone' in x['name'] and 'Pro' in x['name']];print(c[-1]['udid'])")
-          xcrun simctl boot "$UDID" && xcrun simctl bootstatus "$UDID" -b
-          xcrun simctl install "$UDID" "$SIM"
-          B=$(plutil -extract CFBundleIdentifier raw "$SIM/Info.plist")
-          for p in all; do xcrun simctl privacy "$UDID" grant $p "$B" || true; done
-          xcrun simctl launch "$UDID" "$B"; sleep 4
-          xcrun simctl io "$UDID" screenshot shot1.png; sleep 12
-          xcrun simctl io "$UDID" screenshot shot2.png
-          # Skip the permissions page to see the sign in page, and try the domain lookup
-          for d in telrei.telrei.com vigilance.telrei.com notaclient.telrei.com google.com; do
-            xcrun simctl terminate "$UDID" "$B" || true
-            (xcrun simctl launch --console-pty "$UDID" "$B" -welcome_view YES -telrei_lookup $d > look.txt 2>&1 &)
-            sleep 25; grep -a TELREI_LOOKUP look.txt | tail -1 || true
-          done
-          xcrun simctl io "$UDID" screenshot shot3.png
-          xcrun simctl spawn "$UDID" launchctl list | grep "$B" && echo "The app is still running"
+      - name: Build and take pictures
+        if: steps.first.outputs.go == 'yes'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash scripts/build-telrei.sh
 
       - uses: actions/upload-artifact@v4
-        if: always()
+        if: always() && steps.first.outputs.go == 'yes'
         with:
           name: telrei-iphone
           path: |
             Telrei-iPhone-simulator.zip
             Telrei-iPhone-unsigned.ipa
-            shot*.png
-            sim.log
-            dev.log
+            shots/*.png
+            *.log
           if-no-files-found: ignore
-
-      - name: Publish test build download
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          gh release delete test-build --cleanup-tag --yes || true
-          sleep 5
-          gh release create test-build Telrei-iPhone-simulator.zip Telrei-iPhone-unsigned.ipa shot*.png --target "$GITHUB_SHA" --prerelease \
-            --title "Telrei for iPhone test build" \
-            --notes "Test build of Telrei for iPhone 1.0.0 (commit $GITHUB_SHA). It is not signed: it can't be installed on an iPhone until there is an Apple Developer account. Source code is in this repository under the GPLv3 license."

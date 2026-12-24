@@ -57,7 +57,7 @@ struct ContactInnerFragment: View {
 				ZStack {
 					VStack(spacing: 1) {
 						Rectangle()
-							.foregroundColor(Color.orangeMain500)
+							.foregroundColor(Color.clear)
 							.edgesIgnoringSafeArea(.top)
 							.frame(height: 0)
 						
@@ -67,7 +67,7 @@ struct ContactInnerFragment: View {
 								Image("caret-left")
 									.renderingMode(.template)
 									.resizable()
-									.foregroundStyle(Color.orangeMain500)
+									.foregroundStyle(Color.telreiSky)
 									.frame(width: 25, height: 25, alignment: .leading)
 									.padding(.all, 10)
 									.padding(.top, 2)
@@ -89,7 +89,7 @@ struct ContactInnerFragment: View {
 										Image("pencil-simple")
 											.renderingMode(.template)
 											.resizable()
-											.foregroundStyle(Color.orangeMain500)
+											.foregroundStyle(Color.telreiSky)
 											.frame(width: 25, height: 25, alignment: .leading)
 											.padding(.all, 10)
 											.padding(.top, 2)
@@ -102,7 +102,7 @@ struct ContactInnerFragment: View {
 											Image("pencil-simple")
 												.renderingMode(.template)
 												.resizable()
-												.foregroundStyle(Color.orangeMain500)
+												.foregroundStyle(Color.telreiSky)
 												.frame(width: 25, height: 25, alignment: .leading)
 												.padding(.all, 10)
 												.padding(.top, 2)
@@ -120,19 +120,22 @@ struct ContactInnerFragment: View {
 						.frame(height: 50)
 						.padding(.horizontal)
 						.padding(.bottom, 4)
-						.background(.white)
 						
 						ScrollView {
 							VStack(spacing: 0) {
 								VStack(spacing: 0) {
 									VStack(spacing: 0) {
 										if SharedMainViewModel.shared.displayedFriend != nil {
-											Avatar(contactAvatarModel: contactAvatarModel, avatarSize: 100)
+											ZStack {
+												TelreiRings(size: 104)
+												Avatar(contactAvatarModel: contactAvatarModel, avatarSize: 104)
+											}
+											.padding(.vertical, 20)
 											
 											Text(contactAvatarModel.name)
-												.foregroundStyle(Color.grayMain2c700)
+												.font(.telreiTitle(27))
+												.foregroundStyle(Color.telreiText)
 												.multilineTextAlignment(.center)
-												.default_text_style(styleSize: 14)
 												.frame(maxWidth: .infinity)
 												.padding(.top, 10)
 												.accessibilityIdentifier("contact_details_name")
@@ -142,14 +145,16 @@ struct ContactInnerFragment: View {
 																 ? Color.greenSuccess500
 																 : Color.orangeWarning600)
 												.multilineTextAlignment(.center)
-												.default_text_style_300(styleSize: 12)
+												.default_text_style_300(styleSize: 13)
 												.frame(maxWidth: .infinity)
+											
+											SignalSweep(width: 210)
 										}
 									}
 									.frame(minHeight: 150)
 									.frame(maxWidth: .infinity)
 									.padding(.top, 10)
-									.background(Color.gray100)
+									.background(Color.clear)
 									
 									HStack {
 										Spacer()
@@ -177,22 +182,7 @@ struct ContactInnerFragment: View {
 												}
 											}
 										}, label: {
-											VStack {
-												HStack(alignment: .center) {
-													Image("phone")
-														.renderingMode(.template)
-														.resizable()
-														.foregroundStyle(Color.grayMain2c600)
-														.frame(width: 25, height: 25)
-												}
-												.padding(16)
-												.background(Color.grayMain2c200)
-												.cornerRadius(40)
-												
-												Text("contact_call_action")
-													.default_text_style(styleSize: 14)
-													.frame(minWidth: 80)
-											}
+											TelreiAction(icon: "phone", title: "contact_call_action", bright: true)
 										})
 										.disabled(!hasAnyAddressOrPhoneNumber)
 										.opacity(hasAnyAddressOrPhoneNumber ? 1.0 : 0.35)
@@ -224,22 +214,7 @@ struct ContactInnerFragment: View {
 													}
 												}
 											}, label: {
-												VStack {
-													HStack(alignment: .center) {
-														Image("chat-teardrop-text")
-															.renderingMode(.template)
-															.resizable()
-															.foregroundStyle(Color.grayMain2c600)
-															.frame(width: 25, height: 25)
-													}
-													.padding(16)
-													.background(Color.grayMain2c200)
-													.cornerRadius(40)
-													
-													Text("contact_message_action")
-														.default_text_style(styleSize: 14)
-														.frame(minWidth: 80)
-												}
+												TelreiAction(icon: "chat-teardrop-text", title: "contact_message_action")
 											})
 										.disabled(!hasAnyAddressOrPhoneNumber)
 										.opacity(hasAnyAddressOrPhoneNumber ? 1.0 : 0.35)
@@ -272,22 +247,7 @@ struct ContactInnerFragment: View {
 													}
 												}
 											}, label: {
-												VStack {
-													HStack(alignment: .center) {
-														Image("video-camera")
-															.renderingMode(.template)
-															.resizable()
-															.foregroundStyle(Color.grayMain2c600)
-															.frame(width: 25, height: 25)
-													}
-													.padding(16)
-													.background(Color.grayMain2c200)
-													.cornerRadius(40)
-													
-													Text("contact_video_call_action")
-														.default_text_style(styleSize: 14)
-														.frame(minWidth: 80)
-												}
+												TelreiAction(icon: "video-camera", title: "contact_video_call_action")
 											})
 										.disabled(!hasAnyAddressOrPhoneNumber)
 										.opacity(hasAnyAddressOrPhoneNumber ? 1.0 : 0.35)
@@ -297,7 +257,7 @@ struct ContactInnerFragment: View {
 									}
 									.padding(.top, 20)
 									.frame(maxWidth: .infinity)
-									.background(Color.gray100)
+									.background(Color.clear)
 									
 									ContactInnerActionsFragment(
 										showingSheet: $showingSheet,
@@ -332,9 +292,9 @@ struct ContactInnerFragment: View {
 							}
 							.frame(maxWidth: .infinity)
 						}
-						.background(Color.gray100)
+						.background(Color.clear)
 					}
-					.background(.white)
+					.background(SignalBackground())
 					.navigationBarHidden(true)
 					.onRotate { newOrientation in
 						orientation = newOrientation

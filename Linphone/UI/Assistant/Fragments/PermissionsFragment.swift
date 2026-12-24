@@ -38,6 +38,7 @@ struct PermissionsFragment: View {
 				}
 			}
 		}
+		.background(SignalBackground(image: "telrei-signal"))
 		.navigationViewStyle(StackNavigationViewStyle())
 		.navigationBarHidden(true)
 		.edgesIgnoringSafeArea(.bottom)
@@ -53,32 +54,21 @@ struct PermissionsFragment: View {
 	
 	func innerScrollView(geometry: GeometryProxy) -> some View {
 		VStack {
-			ZStack {
-				HStack {
-					Image("caret-left")
-						.renderingMode(.template)
-						.resizable()
-						.foregroundStyle(Color.grayMain2c500)
-						.frame(width: 25, height: 25)
-						.padding(.all, 10)
-						.onTapGesture {
-							withAnimation {
-								dismiss()
-							}
-						}
-					Spacer()
-				}
-				
-				Text("assistant_permissions_title")
-					.default_text_style_800(styleSize: 20)
-			}
-			.frame(width: geometry.size.width)
-			.padding(.top, 10)
-			.padding(.bottom, 20)
+			TelreiLogo(width: 170)
+				.padding(.top, 24)
+			
+			Text("assistant_permissions_title")
+				.font(.telreiTitle(26))
+				.foregroundStyle(Color.telreiText)
+				.padding(.top, 22)
+			
+			SignalSweep(width: 200)
+				.padding(.bottom, 8)
 			
 			Text(String(format: String(localized: "assistant_permissions_subtitle"), Bundle.main.displayName))
 				.default_text_style(styleSize: 15)
 				.multilineTextAlignment(.center)
+				.padding(.horizontal, 24)
 			
 			Spacer()
 			
@@ -88,11 +78,11 @@ struct PermissionsFragment: View {
 						Image("bell-ringing")
 							.renderingMode(.template)
 							.resizable()
-							.foregroundStyle(Color.grayMain2c500)
+							.foregroundStyle(Color.telreiText)
 							.frame(width: 20, height: 20, alignment: .leading)
 					}
 					.padding(16)
-					.background(Color.grayMain2c200)
+					.background(LinearGradient.telreiKey)
 					.cornerRadius(40)
 					
 					Text("assistant_permissions_post_notifications_title")
@@ -106,11 +96,11 @@ struct PermissionsFragment: View {
 						Image("address-book")
 							.renderingMode(.template)
 							.resizable()
-							.foregroundStyle(Color.grayMain2c500)
+							.foregroundStyle(Color.telreiText)
 							.frame(width: 20, height: 20, alignment: .leading)
 					}
 					.padding(16)
-					.background(Color.grayMain2c200)
+					.background(LinearGradient.telreiKey)
 					.cornerRadius(40)
 					Text(.init(String(format: String(localized: "assistant_permissions_read_contacts_title"), Bundle.main.displayName)))
 						.default_text_style(styleSize: 15)
@@ -123,11 +113,11 @@ struct PermissionsFragment: View {
 						Image("microphone")
 							.renderingMode(.template)
 							.resizable()
-							.foregroundStyle(Color.grayMain2c500)
+							.foregroundStyle(Color.telreiText)
 							.frame(width: 20, height: 20, alignment: .leading)
 					}
 					.padding(16)
-					.background(Color.grayMain2c200)
+					.background(LinearGradient.telreiKey)
 					.cornerRadius(40)
 					
 					Text("assistant_permissions_record_audio_title")
@@ -135,27 +125,12 @@ struct PermissionsFragment: View {
 						.padding(.leading, 10)
 				}
 				.padding(.bottom)
-				
-				HStack {
-					HStack(alignment: .center) {
-						Image("video-camera")
-							.renderingMode(.template)
-							.resizable()
-							.foregroundStyle(Color.grayMain2c500)
-							.frame(width: 20, height: 20, alignment: .leading)
-					}
-					.padding(16)
-					.background(Color.grayMain2c200)
-					.cornerRadius(40)
-					
-					Text("assistant_permissions_access_camera_title")
-						.default_text_style(styleSize: 15)
-						.padding(.leading, 10)
-				}
-				.padding(.bottom)
 			}
 			.frame(maxWidth: SharedMainViewModel.shared.maxWidth)
-			.frame(maxHeight: .infinity)
+			.padding(.horizontal, 20)
+			.padding(.top, 20)
+			.padding(.bottom, 6)
+			.telreiGlass()
 			.padding(.horizontal, 20)
 			
 			Spacer()
@@ -198,11 +173,7 @@ struct PermissionsFragment: View {
 			.padding(.horizontal)
 			.padding(.bottom)
 			
-			Image("mountain2")
-				.resizable()
-				.scaledToFill()
-				.frame(width: geometry.size.width, height: 60)
-				.clipped()
+			Color.clear.frame(height: 14)
 		}
 		.frame(minHeight: geometry.size.height)
 	}

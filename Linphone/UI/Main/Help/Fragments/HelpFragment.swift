@@ -39,7 +39,7 @@ struct HelpFragment: View {
 				VStack(spacing: 1) {
 					if !showAssistant {
 						Rectangle()
-							.foregroundColor(Color.orangeMain500)
+							.foregroundColor(Color.telreiPanel)
 							.edgesIgnoringSafeArea(.top)
 							.frame(height: 0)
 					}
@@ -71,7 +71,7 @@ struct HelpFragment: View {
 					.frame(height: 50)
 					.padding(.horizontal)
 					.padding(.bottom, 4)
-					.background(.white)
+					.background(Color.telreiPanel)
 					
 					ScrollView {
 						VStack(spacing: 0) {

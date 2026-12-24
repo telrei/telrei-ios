@@ -24,15 +24,10 @@ struct SplashScreen: View {
 
 	var body: some View {
 		ZStack {
-			Color.white
+			Color.telreiSurface
 				.ignoresSafeArea()
 
-			Image("linphone")
-				.resizable()
-				.renderingMode(.template)
-				.aspectRatio(contentMode: .fit)
-				.frame(width: 240, height: 128)
-				.foregroundColor(ThemeManager.shared.currentTheme.main500)
+			TelreiLogo(width: 240)
 
 			ProgressView()
 				.controlSize(.small)

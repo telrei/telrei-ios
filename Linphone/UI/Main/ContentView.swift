@@ -83,10 +83,6 @@ struct ContentView: View {
 	
 	@State private var isShowLoginFragment: Bool = false
 	
-	private let avatarSize = 45.0
-	@State private var imagePath: URL?
-	@State private var imageTmp: Image?
-	
 	@State var isShowConversationInfoPopup: Bool = false
 	@State var conversationInfoPopupText: String = ""
 	
@@ -324,179 +320,7 @@ struct ContentView: View {
 							if orientation == .landscapeLeft
 								|| orientation == .landscapeRight
 								|| UIScreen.main.bounds.size.width > UIScreen.main.bounds.size.height {
-								VStack(spacing: 0) {
-									Group {
-										Spacer()
-										
-										Button(action: {
-											resetFilter()
-											
-											sharedMainViewModel.changeIndexView(indexViewInt: 0)
-											sharedMainViewModel.displayedCall = nil
-											sharedMainViewModel.displayedConversation = nil
-											sharedMainViewModel.displayedMeeting = nil
-										}, label: {
-											VStack {
-												Image("address-book")
-													.renderingMode(.template)
-													.resizable()
-													.foregroundStyle(sharedMainViewModel.indexView == 0 ? Color.orangeMain500 : Color.grayMain2c600)
-													.frame(width: 25, height: 25)
-												if sharedMainViewModel.indexView == 0 {
-													Text("bottom_navigation_contacts_label")
-														.default_text_style_700(styleSize: 10)
-												} else {
-													Text("bottom_navigation_contacts_label")
-														.default_text_style(styleSize: 10)
-												}
-											}
-										})
-										.padding(.top)
-										.accessibilityIdentifier("bottom_bar_contacts_button")
-										
-										Spacer()
-										
-										ZStack {
-											if SharedMainViewModel.shared.missedCallsCount > 0 {
-												VStack {
-													HStack {
-														Text(
-                                                            SharedMainViewModel.shared.missedCallsCount < 99
-															? String(SharedMainViewModel.shared.missedCallsCount)
-															: "99+"
-														)
-														.foregroundStyle(.white)
-														.default_text_style(styleSize: 10)
-														.lineLimit(1)
-													}
-													.frame(width: 18, height: 18)
-													.background(Color.redDanger500)
-													.cornerRadius(50)
-												}
-												.padding(.bottom, 30)
-												.padding(.leading, 30)
-											}
-											
-											Button(action: {
-												resetFilter()
-
-												sharedMainViewModel.changeIndexView(indexViewInt: 1)
-												sharedMainViewModel.displayedFriend = nil
-												sharedMainViewModel.displayedConversation = nil
-												sharedMainViewModel.displayedMeeting = nil
-												if SharedMainViewModel.shared.missedCallsCount > 0 {
-                                                    SharedMainViewModel.shared.resetMissedCallsCount()
-												}
-											}, label: {
-												VStack {
-													Image("phone")
-														.renderingMode(.template)
-														.resizable()
-														.foregroundStyle(sharedMainViewModel.indexView == 1 ? Color.orangeMain500 : Color.grayMain2c600)
-														.frame(width: 25, height: 25)
-													if sharedMainViewModel.indexView == 1 {
-														Text("bottom_navigation_calls_label")
-															.default_text_style_700(styleSize: 10)
-													} else {
-														Text("bottom_navigation_calls_label")
-															.default_text_style(styleSize: 10)
-													}
-												}
-											})
-											.padding(.top)
-											.accessibilityIdentifier("bottom_bar_calls_button")
-										}
-										
-										Spacer()
-										
-                                        if !sharedMainViewModel.disableChatFeature {
-                                            ZStack {
-                                                if SharedMainViewModel.shared.unreadMessages > 0 {
-                                                    VStack {
-                                                        HStack {
-                                                            Text(
-                                                                SharedMainViewModel.shared.unreadMessages < 99
-                                                                ? String(SharedMainViewModel.shared.unreadMessages)
-                                                                : "99+"
-                                                            )
-                                                            .foregroundStyle(.white)
-                                                            .default_text_style(styleSize: 10)
-                                                            .lineLimit(1)
-                                                        }
-                                                        .frame(width: 18, height: 18)
-                                                        .background(Color.redDanger500)
-                                                        .cornerRadius(50)
-                                                    }
-                                                    .padding(.bottom, 30)
-                                                    .padding(.leading, 30)
-                                                }
-                                                
-                                                Button(action: {
-													resetFilter()
-													
-                                                    sharedMainViewModel.changeIndexView(indexViewInt: 2)
-                                                    sharedMainViewModel.displayedFriend = nil
-                                                    sharedMainViewModel.displayedCall = nil
-                                                    sharedMainViewModel.displayedMeeting = nil
-                                                }, label: {
-                                                    VStack {
-                                                        Image("chat-teardrop-text")
-                                                            .renderingMode(.template)
-                                                            .resizable()
-                                                            .foregroundStyle(sharedMainViewModel.indexView == 2 ? Color.orangeMain500 : Color.grayMain2c600)
-                                                            .frame(width: 25, height: 25)
-
-                                                        if sharedMainViewModel.indexView == 2 {
-                                                            Text("bottom_navigation_conversations_label")
-                                                                .default_text_style_700(styleSize: 10)
-                                                        } else {
-                                                            Text("bottom_navigation_conversations_label")
-                                                                .default_text_style(styleSize: 10)
-                                                        }
-                                                    }
-                                                })
-                                                .padding(.top)
-                                                .accessibilityIdentifier("bottom_bar_chat_button")
-                                            }
-											
-											Spacer()
-                                        }
-										
-										if !sharedMainViewModel.disableMeetingFeature {
-											Button(action: {
-												resetFilter()
-												
-												sharedMainViewModel.changeIndexView(indexViewInt: 3)
-												sharedMainViewModel.displayedFriend = nil
-												sharedMainViewModel.displayedCall = nil
-												sharedMainViewModel.displayedConversation = nil
-												
-												if let meetingsListVM = meetingsListViewModel, sharedMainViewModel.indexView == 3 {
-													meetingsListVM.currentFilter = ""
-													meetingsListVM.computeMeetingsList()
-												}
-											}, label: {
-												VStack {
-													Image("video-conference")
-														.renderingMode(.template)
-														.resizable()
-														.foregroundStyle(sharedMainViewModel.indexView == 3 ? Color.orangeMain500 : Color.grayMain2c600)
-														.frame(width: 25, height: 25)
-													if sharedMainViewModel.indexView == 0 {
-														Text("bottom_navigation_meetings_label")
-															.default_text_style_700(styleSize: 10)
-													} else {
-														Text("bottom_navigation_meetings_label")
-															.default_text_style(styleSize: 10)
-													}
-												}
-											})
-											.padding(.top)
-											
-											Spacer()
-										}
-									}
-								}
+								TelreiTabBar(vertical: true, select: selectPage)
 								.frame(width: 75, height: geometry.size.height)
 								.padding(.bottom, geometry.safeAreaInsets.bottom)
 								.padding(.leading,
@@ -506,408 +330,8 @@ struct ContentView: View {
 							}
 							
 							VStack(spacing: 0) {
-								Rectangle()
-									.foregroundColor(Color.orangeMain500)
-									.edgesIgnoringSafeArea(.top)
-									.frame(height: 1)
-								
-								ZStack {
-									VStack {
-										Rectangle()
-											.foregroundColor(
-												(orientation == .landscapeLeft
-												 || orientation == .landscapeRight
-												 || UIScreen.main.bounds.size.width > UIScreen.main.bounds.size.height)
-												? Color.white
-												: Color.orangeMain500
-											)
-											.frame(height: 100)
-										
-										Spacer()
-									}
-									
 									VStack(spacing: 0) {
-										if searchIsActive == false {
-											HStack {
-												Button {
-													openMenu()
-												} label: {
-													Image("list")
-														.renderingMode(.template)
-														.resizable()
-														.foregroundStyle(.white)
-														.frame(width: 25, height: 25, alignment: .leading)
-														.padding(.all, 5)
-												}
-												
-                                                if let index = accountProfileViewModel.defaultAccountModelIndex,
-                                                   index < coreContext.accounts.count {
-                                                    
-                                                    let account = coreContext.accounts[index]
-                                                    let imagePath = account.getImagePath()
-                                                    let modDate = (try? FileManager.default.attributesOfItem(atPath: imagePath.path)[.modificationDate] as? Date)?.timeIntervalSince1970 ?? 0
-                                                    let finalUrl = imagePath.appendingQueryItem("v", value: String(modDate))
-
-                                                    AsyncImage(url: finalUrl)
-                                                        { image in
-                                                            switch image {
-                                                            case .empty:
-                                                                ProgressView()
-                                                                    .frame(width: avatarSize, height: avatarSize)
-                                                            case .success(let image):
-                                                                image
-                                                                    .resizable()
-                                                                    .aspectRatio(contentMode: .fill)
-                                                                    .frame(width: avatarSize, height: avatarSize)
-                                                                    .clipShape(Circle())
-                                                                    .onAppear {
-                                                                        imageTmp = image
-                                                                    }
-                                                            case .failure:
-                                                                if let avatar = account.avatarModel {
-                                                                    let tmpImage = contactsManager.textToImage(firstName: avatar.name, lastName: "")
-                                                                    Image(uiImage: tmpImage)
-                                                                        .resizable()
-                                                                        .frame(width: avatarSize, height: avatarSize)
-                                                                        .clipShape(Circle())
-                                                                } else if let cachedImage = imageTmp {
-                                                                    cachedImage
-                                                                        .resizable()
-                                                                        .aspectRatio(contentMode: .fill)
-                                                                        .frame(width: avatarSize, height: avatarSize)
-                                                                        .clipShape(Circle())
-                                                                } else {
-                                                                    ProgressView()
-                                                                        .frame(width: avatarSize, height: avatarSize)
-                                                                }
-                                                            @unknown default:
-                                                                EmptyView()
-                                                            }
-                                                        }
-                                                        .id(imagePath)
-                                                        .onTapGesture {
-                                                            openMenu()
-                                                        }
-                                                        .onReceive(NotificationCenter.default.publisher(for: NSNotification.Name("ImageChanged"))) { _ in
-                                                            imageTmp = nil
-                                                        }
-                                                    
-                                                } else if let cachedImage = imageTmp {
-                                                    cachedImage
-                                                        .resizable()
-                                                        .aspectRatio(contentMode: .fill)
-														.frame(width: avatarSize, height: avatarSize)
-														.clipShape(Circle())
-														.onTapGesture {
-															openMenu()
-														}
-                                                } else {
-                                                    ProgressView()
-                                                        .frame(width: avatarSize, height: avatarSize)
-                                                }
-												
-												Text(String(localized: sharedMainViewModel.indexView == 0 ? "bottom_navigation_contacts_label" : (sharedMainViewModel.indexView == 1 ? "bottom_navigation_calls_label" : (sharedMainViewModel.indexView == 2 ? "bottom_navigation_conversations_label" : "bottom_navigation_meetings_label"))))
-													.default_text_style_white_800(styleSize: 20)
-													.padding(.leading, 2)
-												
-												Spacer()
-												
-												Button {
-													withAnimation {
-														searchIsActive.toggle()
-													}
-												} label: {
-													Image("magnifying-glass")
-														.renderingMode(.template)
-														.resizable()
-														.foregroundStyle(.white)
-														.frame(width: 25, height: 25, alignment: .leading)
-														.padding(.all, 10)
-												}
-												.padding(.trailing, sharedMainViewModel.indexView == 2 ? 10 : 0)
-												
-												if sharedMainViewModel.indexView == 0 {
-													Menu {
-														Button {
-															sharedMainViewModel.displayedFriend = nil
-															isMenuOpen = false
-															magicSearch.changeAllContact(allContactBool: true)
-															magicSearch.searchForContacts()
-														} label: {
-															HStack {
-																Text("contacts_list_filter_popup_see_all")
-																Spacer()
-																if magicSearch.allContact {
-																	Image("green-check")
-																		.resizable()
-																		.frame(width: 25, height: 25, alignment: .leading)
-																		.padding(.all, 10)
-																}
-															}
-														}
-														
-														Button {
-															sharedMainViewModel.displayedFriend = nil
-															isMenuOpen = false
-															magicSearch.changeAllContact(allContactBool: false)
-															magicSearch.searchForContacts()
-														} label: {
-															HStack {
-																Text(!magicSearch.linphoneDomain ? String(localized: "contacts_list_filter_popup_see_sip_only") : String(format: String(localized: "contacts_list_filter_popup_see_linphone_only"), Bundle.main.displayName))
-																Spacer()
-																if !magicSearch.allContact {
-																	Image("green-check")
-																		.resizable()
-																		.frame(width: 25, height: 25, alignment: .leading)
-																		.padding(.all, 10)
-																}
-															}
-														}
-													} label: {
-														Image(sharedMainViewModel.indexView == 0 ? "funnel" : "dots-three-vertical")
-															.renderingMode(.template)
-															.resizable()
-															.foregroundStyle(.white)
-															.frame(width: 25, height: 25, alignment: .leading)
-															.padding(.all, 10)
-													}
-													.padding(.trailing, 10)
-													.onTapGesture {
-														isMenuOpen = true
-													}
-												} else if sharedMainViewModel.indexView == 1 {
-													Button {
-														isShowDeleteAllHistoryPopup.toggle()
-													} label: {
-														Image("trash-simple")
-															.renderingMode(.template)
-															.resizable()
-															.foregroundStyle(.white)
-															.frame(width: 25, height: 25, alignment: .leading)
-															.padding(.all, 10)
-													}
-													.padding(.trailing, 10)
-												} else if sharedMainViewModel.indexView == 3 {
-													Button {
-														NotificationCenter.default.post(name: MeetingsListViewModel.ScrollToTodayNotification, object: nil)
-													} label: {
-														Image("calendar")
-															.renderingMode(.template)
-															.resizable()
-															.foregroundStyle(.white)
-															.frame(width: 25, height: 25, alignment: .leading)
-															.padding(.all, 10)
-													}
-													.padding(.trailing, 10)
-												}
-											}
-											.frame(maxWidth: .infinity)
-											.frame(height: 50)
-											.padding(.leading)
-											.padding(.top, 2.5)
-											.padding(.bottom, 2.5)
-											.background(Color.orangeMain500)
-											.roundedCorner(10, corners: [.bottomRight, .bottomLeft])
-										} else {
-											HStack {
-												Button {
-													withAnimation {
-														self.focusedField = false
-														searchIsActive.toggle()
-													}
-													
-													text = ""
-													
-													if sharedMainViewModel.indexView != 3 {
-														magicSearch.currentFilter = ""
-														magicSearch.searchForContacts()
-													}
-													
-													if let historyListVM = historyListViewModel, sharedMainViewModel.indexView == 1 {
-														historyListVM.resetFilterCallLogs()
-													} else if let conversationsListVM = conversationsListViewModel, sharedMainViewModel.indexView == 2 {
-														conversationsListVM.resetFilterConversations()
-													} else if let meetingsListVM = meetingsListViewModel, sharedMainViewModel.indexView == 3 {
-														meetingsListVM.currentFilter = ""
-														meetingsListVM.computeMeetingsList()
-													}
-												} label: {
-													Image("caret-left")
-														.renderingMode(.template)
-														.resizable()
-														.foregroundStyle(.white)
-														.frame(width: 25, height: 25, alignment: .leading)
-														.padding(.all, 10)
-														.padding(.leading, -10)
-												}
-												
-												if #available(iOS 16.0, *) {
-													TextEditor(text: Binding(
-														get: {
-															return text
-														},
-														set: { value in
-															var newValue = value
-															if value.contains("\n") {
-																newValue = value.replacingOccurrences(of: "\n", with: "")
-															}
-															text = newValue
-														}
-													))
-													.default_text_style_white_700(styleSize: 15)
-													.padding(.all, 6)
-													.disableAutocorrection(true)
-													.autocapitalization(.none)
-													.accentColor(.white)
-													.scrollContentBackground(.hidden)
-													.focused($focusedField)
-													.onAppear {
-														self.focusedField = true
-													}
-													.onChange(of: text) { newValue in
-														if sharedMainViewModel.indexView != 3 {
-															magicSearch.currentFilter = newValue
-															magicSearch.searchForContacts()
-														}
-														
-														if let historyListVM = historyListViewModel, sharedMainViewModel.indexView == 1 {
-															if text.isEmpty {
-																historyListVM.resetFilterCallLogs()
-															} else {
-																historyListVM.filterCallLogs(filter: text)
-															}
-														} else if let conversationsListVM = conversationsListViewModel, sharedMainViewModel.indexView == 2 {
-															if text.isEmpty {
-																conversationsListVM.resetFilterConversations()
-															} else {
-																conversationsListVM.filterConversations(filter: text)
-															}
-														} else if let meetingsListVM = meetingsListViewModel, sharedMainViewModel.indexView == 3 {
-															meetingsListVM.currentFilter = text
-															meetingsListVM.computeMeetingsList()
-														}
-													}
-													.onChange(of: isShowStartCallFragment) { isShowStartCallFragmentNewValue in
-														if isShowStartCallFragmentNewValue == false && !text.isEmpty {
-															if let historyListVM = historyListViewModel, sharedMainViewModel.indexView == 1 {
-																magicSearch.currentFilter = text
-																magicSearch.searchForContacts()
-																
-																if text.isEmpty {
-																	historyListVM.resetFilterCallLogs()
-																} else {
-																	historyListVM.filterCallLogs(filter: text)
-																}
-															}
-														}
-													}
-													.onChange(of: isShowStartConversationFragment) { isShowStartConversationFragmentNewValue in
-														if isShowStartConversationFragmentNewValue == false && !text.isEmpty {
-															if let conversationsListVM = conversationsListViewModel, sharedMainViewModel.indexView == 2 {
-																magicSearch.currentFilter = text
-																magicSearch.searchForContacts()
-																
-																if text.isEmpty {
-																	conversationsListVM.resetFilterConversations()
-																} else {
-																	conversationsListVM.filterConversations(filter: text)
-																}
-															}
-														}
-													}
-												} else {
-													TextEditor(text: Binding(
-														get: {
-															return text
-														},
-														set: { value in
-															var newValue = value
-															if value.contains("\n") {
-																newValue = value.replacingOccurrences(of: "\n", with: "")
-															}
-															text = newValue
-														}
-													))
-													.default_text_style_700(styleSize: 15)
-													.padding(.all, 6)
-													.focused($focusedField)
-													.disableAutocorrection(true)
-													.autocapitalization(.none)
-													.onAppear {
-														self.focusedField = true
-													}
-													.onChange(of: text) { newValue in
-														if sharedMainViewModel.indexView != 3 {
-															magicSearch.currentFilter = newValue
-															magicSearch.searchForContacts()
-														}
-														
-														if let historyListVM = historyListViewModel, sharedMainViewModel.indexView == 1 {
-															if text.isEmpty {
-																historyListVM.resetFilterCallLogs()
-															} else {
-																historyListVM.filterCallLogs(filter: text)
-															}
-														} else if let conversationsListVM = conversationsListViewModel, sharedMainViewModel.indexView == 2 {
-															if text.isEmpty {
-																conversationsListVM.resetFilterConversations()
-															} else {
-																conversationsListVM.filterConversations(filter: text)
-															}
-														} else if let meetingsListVM = meetingsListViewModel, sharedMainViewModel.indexView == 3 {
-															meetingsListVM.currentFilter = text
-															meetingsListVM.computeMeetingsList()
-														}
-													}
-													.onChange(of: isShowStartCallFragment) { isShowStartCallFragmentNewValue in
-														if isShowStartCallFragmentNewValue == false && !text.isEmpty {
-															if let historyListVM = historyListViewModel, sharedMainViewModel.indexView == 1 {
-																magicSearch.currentFilter = text
-																magicSearch.searchForContacts()
-																
-																if text.isEmpty {
-																	historyListVM.resetFilterCallLogs()
-																} else {
-																	historyListVM.filterCallLogs(filter: text)
-																}
-															}
-														}
-													}
-													.onChange(of: isShowStartConversationFragment) { isShowStartConversationFragmentNewValue in
-														if isShowStartConversationFragmentNewValue == false && !text.isEmpty {
-															if let conversationsListVM = conversationsListViewModel, sharedMainViewModel.indexView == 2 {
-																magicSearch.currentFilter = text
-																magicSearch.searchForContacts()
-																
-																if text.isEmpty {
-																	conversationsListVM.resetFilterConversations()
-																} else {
-																	conversationsListVM.filterConversations(filter: text)
-																}
-															}
-														}
-													}
-												}
-												
-												Button {
-													text = ""
-												} label: {
-													Image("x")
-														.renderingMode(.template)
-														.resizable()
-														.foregroundStyle(.white)
-														.frame(width: 25, height: 25, alignment: .leading)
-														.padding(.all, 10)
-												}
-												.padding(.leading)
-											}
-											.frame(maxWidth: .infinity)
-											.frame(height: 50)
-											.padding(.horizontal)
-											.padding(.bottom, 5)
-											.background(Color.orangeMain500)
-											.roundedCorner(10, corners: [.bottomRight, .bottomLeft])
-										}
+										pageHeader
 										
 										if sharedMainViewModel.indexView == 0 {
 											ContactsContainer(
@@ -917,6 +341,7 @@ struct ContentView: View {
 												text: $text,
 												orientation: orientation
 											)
+											.telreiListCard()
 										} else if sharedMainViewModel.indexView == 1 {
 											HistoryContainer(
 												historyListViewModel: $historyListViewModel,
@@ -926,6 +351,7 @@ struct ContentView: View {
 												isShowEditContactFragmentAddress: $isShowEditContactFragmentAddress,
 												orientation: orientation
 											)
+											.telreiListCard()
 										} else if sharedMainViewModel.indexView == 2 {
 											ConversationsContainer(
 												conversationsListViewModel: $conversationsListViewModel,
@@ -937,6 +363,7 @@ struct ContentView: View {
 												text: $text,
 												orientation: orientation
 											)
+											.telreiListCard()
 										} else if sharedMainViewModel.indexView == 3 {
 											MeetingsContainer(
 												meetingsListViewModel: $meetingsListViewModel,
@@ -946,9 +373,20 @@ struct ContentView: View {
 												text: $text,
 												orientation: orientation
 											)
+											.telreiListCard()
+										} else if sharedMainViewModel.indexView == TelreiPage.settings {
+											TelreiSettingsView(
+												accountProfileViewModel: accountProfileViewModel,
+												isShowAccountProfileFragment: $isShowAccountProfileFragment,
+												isShowSettingsFragment: $isShowSettingsFragment,
+												isShowRecordingsListFragment: $isShowRecordingsListFragment,
+												isShowHelpFragment: $isShowHelpFragment,
+												isShowLoginFragment: $isShowLoginFragment
+											)
+										} else {
+											TelreiKeypadView()
 										}
 									}
-								}
 							}
 							.frame(maxWidth:
 									(orientation == .landscapeLeft
@@ -956,11 +394,6 @@ struct ContentView: View {
 									 || UIScreen.main.bounds.size.width > UIScreen.main.bounds.size.height)
 								   ? geometry.size.width/100*40
 								   : .infinity
-							)
-							.background(
-								Color.white
-									.shadow(color: Color.gray200, radius: 4, x: 0, y: 0)
-									.mask(Rectangle().padding(.horizontal, -8))
 							)
 							
 							if orientation == .landscapeLeft
@@ -973,185 +406,9 @@ struct ContentView: View {
 						if !(orientation == .landscapeLeft
 							 || orientation == .landscapeRight
 							 || UIScreen.main.bounds.size.width > UIScreen.main.bounds.size.height) && !searchIsActive {
-							HStack {
-								Group {
-									Spacer()
-									Button(action: {
-										resetFilter()
-										
-										sharedMainViewModel.changeIndexView(indexViewInt: 0)
-										sharedMainViewModel.displayedCall = nil
-										sharedMainViewModel.displayedConversation = nil
-										sharedMainViewModel.displayedMeeting = nil
-									}, label: {
-										VStack {
-											Image("address-book")
-												.renderingMode(.template)
-												.resizable()
-												.foregroundStyle(sharedMainViewModel.indexView == 0 ? Color.orangeMain500 : Color.grayMain2c600)
-												.frame(width: 25, height: 25)
-											if sharedMainViewModel.indexView == 0 {
-												Text("bottom_navigation_contacts_label")
-													.default_text_style_700(styleSize: 10)
-											} else {
-												Text("bottom_navigation_contacts_label")
-													.default_text_style(styleSize: 10)
-											}
-										}
-									})
-									.padding(.top)
-									.frame(width: 66)
-									.accessibilityIdentifier("bottom_bar_contacts_button")
-									
-									Spacer()
-									
-									ZStack {
-										if SharedMainViewModel.shared.missedCallsCount > 0 {
-											VStack {
-												HStack {
-													Text(
-                                                        SharedMainViewModel.shared.missedCallsCount < 99
-														? String(SharedMainViewModel.shared.missedCallsCount)
-														: "99+"
-													)
-													.foregroundStyle(.white)
-													.default_text_style(styleSize: 10)
-													.lineLimit(1)
-												}
-												.frame(width: 18, height: 18)
-												.background(Color.redDanger500)
-												.cornerRadius(50)
-											}
-											.padding(.bottom, 30)
-											.padding(.leading, 30)
-										}
-										
-										Button(action: {
-											resetFilter()
-											
-											sharedMainViewModel.changeIndexView(indexViewInt: 1)
-											sharedMainViewModel.displayedFriend = nil
-											sharedMainViewModel.displayedConversation = nil
-											sharedMainViewModel.displayedMeeting = nil
-											if SharedMainViewModel.shared.missedCallsCount > 0 {
-                                                SharedMainViewModel.shared.resetMissedCallsCount()
-											}
-										}, label: {
-											VStack {
-												Image("phone")
-													.renderingMode(.template)
-													.resizable()
-													.foregroundStyle(sharedMainViewModel.indexView == 1 ? Color.orangeMain500 : Color.grayMain2c600)
-													.frame(width: 25, height: 25)
-												if sharedMainViewModel.indexView == 1 {
-													Text("bottom_navigation_calls_label")
-														.default_text_style_700(styleSize: 9)
-												} else {
-													Text("bottom_navigation_calls_label")
-														.default_text_style(styleSize: 9)
-												}
-											}
-										})
-										.padding(.top)
-										.frame(width: 66)
-									}
-                                    
-                                    if !sharedMainViewModel.disableChatFeature {
-                                        Spacer()
-                                    
-                                        ZStack {
-                                            if SharedMainViewModel.shared.unreadMessages > 0 {
-                                                VStack {
-                                                    HStack {
-                                                        Text(
-                                                            SharedMainViewModel.shared.unreadMessages < 99
-                                                            ? String(SharedMainViewModel.shared.unreadMessages)
-                                                            : "99+"
-                                                        )
-                                                        .foregroundStyle(.white)
-                                                        .default_text_style(styleSize: 10)
-                                                        .lineLimit(1)
-                                                    }
-                                                    .frame(width: 18, height: 18)
-                                                    .background(Color.redDanger500)
-                                                    .cornerRadius(50)
-                                                }
-                                                .padding(.bottom, 30)
-                                                .padding(.leading, 30)
-                                            }
-                                            
-                                            Button(action: {
-												resetFilter()
-												
-                                                sharedMainViewModel.changeIndexView(indexViewInt: 2)
-                                                sharedMainViewModel.displayedFriend = nil
-                                                sharedMainViewModel.displayedCall = nil
-                                                sharedMainViewModel.displayedMeeting = nil
-                                            }, label: {
-                                                VStack {
-                                                    Image("chat-teardrop-text")
-                                                        .renderingMode(.template)
-                                                        .resizable()
-                                                        .foregroundStyle(sharedMainViewModel.indexView == 2 ? Color.orangeMain500 : Color.grayMain2c600)
-                                                        .frame(width: 25, height: 25)
-                                                    
-                                                    if sharedMainViewModel.indexView == 2 {
-                                                        Text("bottom_navigation_conversations_label")
-                                                            .default_text_style_700(styleSize: 9)
-                                                    } else {
-                                                        Text("bottom_navigation_conversations_label")
-                                                            .default_text_style(styleSize: 9)
-                                                    }
-                                                }
-                                            })
-                                            .padding(.top)
-                                            .frame(width: 66)
-                                        }
-                                    }
-									
-									if !sharedMainViewModel.disableMeetingFeature {
-										Spacer()
-										Button(action: {
-											resetFilter()
-											
-											sharedMainViewModel.changeIndexView(indexViewInt: 3)
-											sharedMainViewModel.displayedFriend = nil
-											sharedMainViewModel.displayedCall = nil
-											sharedMainViewModel.displayedConversation = nil
-											
-											if let meetingsListVM = meetingsListViewModel, sharedMainViewModel.indexView == 3 {
-												meetingsListVM.currentFilter = ""
-												meetingsListVM.computeMeetingsList()
-											}
-										}, label: {
-											VStack {
-												Image("video-conference")
-													.renderingMode(.template)
-													.resizable()
-													.foregroundStyle(sharedMainViewModel.indexView == 3 ? Color.orangeMain500 : Color.grayMain2c600)
-													.frame(width: 25, height: 25)
-												if sharedMainViewModel.indexView == 3 {
-													Text("bottom_navigation_meetings_label")
-														.default_text_style_700(styleSize: 9)
-												} else {
-													Text("bottom_navigation_meetings_label")
-														.default_text_style(styleSize: 9)
-												}
-											}
-										})
-										.padding(.top)
-										.frame(width: 66)
-									}
-									
-									Spacer()
-								}
-							}
-							.padding(.bottom, geometry.safeAreaInsets.bottom > 0 ? 0 : 15)
-							.background(
-								Color.white
-									.shadow(color: Color.gray200, radius: 4, x: 0, y: 0)
-									.mask(Rectangle().padding(.top, -8))
-							)
+							TelreiTabBar(select: selectPage)
+								.padding(.top, 10)
+								.padding(.bottom, geometry.safeAreaInsets.bottom > 0 ? 0 : 12)
 						}
 					}
 					
@@ -2010,6 +1267,15 @@ struct ContentView: View {
 						.zIndex(6)
 				}
 			}
+			.background(SignalBackground())
+			.onChange(of: focusedField) { isFocused in
+				withAnimation(.easeOut(duration: 0.2)) {
+					searchIsActive = isFocused
+				}
+			}
+			.onChange(of: text) { newValue in
+				search(newValue)
+			}
 			.onChange(of: navigationManager.selectedCallId) { newCallId in
 				if newCallId != nil {
                     if !sharedMainViewModel.disableChatFeature {
@@ -2106,7 +1372,7 @@ struct ContentView: View {
 		})
 		.overlay {
 			if isMenuOpen {
-				Color.white.opacity(0.001)
+				Color.black.opacity(0.001)
 					.ignoresSafeArea()
 					.frame(maxWidth: .infinity, maxHeight: .infinity)
 					.onTapGesture {
@@ -2131,6 +1397,143 @@ struct ContentView: View {
 			}
 		}
 		.id(coreContext.reloadID)
+	}
+	
+	// MARK: - Telrei pages
+	
+	@ViewBuilder
+	private var pageHeader: some View {
+		switch sharedMainViewModel.indexView {
+		case TelreiPage.contacts:
+			TelreiPageHeader(title: "bottom_navigation_contacts_label") {
+				Menu {
+					Button {
+						showAllContacts(true)
+					} label: {
+						if magicSearch.allContact {
+							Label("contacts_list_filter_popup_see_all", systemImage: "checkmark")
+						} else {
+							Text("contacts_list_filter_popup_see_all")
+						}
+					}
+					Button {
+						showAllContacts(false)
+					} label: {
+						if !magicSearch.allContact {
+							Label("telrei_only_extensions", systemImage: "checkmark")
+						} else {
+							Text("telrei_only_extensions")
+						}
+					}
+				} label: {
+					TelreiRoundIcon(icon: "funnel")
+				}
+				
+				if !AppServices.corePreferences.disableAddContact && !AppServices.corePreferences.hideContactEdition {
+					Button {
+						contactsListViewModel?.selectedEditFriend = nil
+						withAnimation {
+							isShowEditContactFragment = true
+						}
+					} label: {
+						TelreiRoundIcon(icon: "plus", bright: true)
+					}
+					.accessibilityIdentifier("contacts_add_contact_button")
+				}
+			}
+			TelreiSearchField(hint: "telrei_find_contact", text: $text, isFocused: $focusedField, cancel: resetFilter)
+		case TelreiPage.recents:
+			TelreiPageHeader(title: "bottom_navigation_calls_label") {
+				Menu {
+					Button(role: .destructive) {
+						isShowDeleteAllHistoryPopup = true
+					} label: {
+						Label("telrei_clear_recents", systemImage: "trash")
+					}
+				} label: {
+					TelreiRoundIcon(icon: "dots-three-vertical")
+				}
+			}
+			TelreiSearchField(hint: "telrei_find_call", text: $text, isFocused: $focusedField, cancel: resetFilter)
+		case TelreiPage.messages:
+			TelreiPageHeader(title: "bottom_navigation_conversations_label") {
+				Button {
+					withAnimation {
+						isShowStartConversationFragment = true
+					}
+				} label: {
+					TelreiRoundIcon(icon: "plus", bright: true)
+				}
+				.accessibilityLabel(Text("telrei_new_message"))
+			}
+			TelreiSearchField(hint: "telrei_find_message", text: $text, isFocused: $focusedField, cancel: resetFilter)
+		case TelreiPage.meetings:
+			TelreiPageHeader(title: "bottom_navigation_meetings_label") {
+				Button {
+					NotificationCenter.default.post(name: MeetingsListViewModel.ScrollToTodayNotification, object: nil)
+				} label: {
+					TelreiRoundIcon(icon: "calendar")
+				}
+			}
+		default:
+			EmptyView()
+		}
+	}
+	
+	private func showAllContacts(_ all: Bool) {
+		sharedMainViewModel.displayedFriend = nil
+		isMenuOpen = false
+		magicSearch.changeAllContact(allContactBool: all)
+		magicSearch.searchForContacts()
+	}
+	
+	private func selectPage(_ page: Int) {
+		resetFilter()
+		
+		sharedMainViewModel.changeIndexView(indexViewInt: page)
+		if page != TelreiPage.contacts {
+			sharedMainViewModel.displayedFriend = nil
+		}
+		if page != TelreiPage.recents {
+			sharedMainViewModel.displayedCall = nil
+		}
+		if page != TelreiPage.messages {
+			sharedMainViewModel.displayedConversation = nil
+		}
+		if page != TelreiPage.meetings {
+			sharedMainViewModel.displayedMeeting = nil
+		}
+		if page == TelreiPage.recents && sharedMainViewModel.missedCallsCount > 0 {
+			sharedMainViewModel.resetMissedCallsCount()
+		}
+		if page == TelreiPage.meetings, let meetingsListVM = meetingsListViewModel {
+			meetingsListVM.currentFilter = ""
+			meetingsListVM.computeMeetingsList()
+		}
+	}
+	
+	private func search(_ value: String) {
+		if sharedMainViewModel.indexView != TelreiPage.meetings && magicSearch.currentFilter != value {
+			magicSearch.currentFilter = value
+			magicSearch.searchForContacts()
+		}
+		
+		if let historyListVM = historyListViewModel, sharedMainViewModel.indexView == TelreiPage.recents {
+			if value.isEmpty {
+				historyListVM.resetFilterCallLogs()
+			} else {
+				historyListVM.filterCallLogs(filter: value)
+			}
+		} else if let conversationsListVM = conversationsListViewModel, sharedMainViewModel.indexView == TelreiPage.messages {
+			if value.isEmpty {
+				conversationsListVM.resetFilterConversations()
+			} else {
+				conversationsListVM.filterConversations(filter: value)
+			}
+		} else if let meetingsListVM = meetingsListViewModel, sharedMainViewModel.indexView == TelreiPage.meetings {
+			meetingsListVM.currentFilter = value
+			meetingsListVM.computeMeetingsList()
+		}
 	}
 	
 	func openMenu() {
@@ -2167,17 +1570,8 @@ struct ContactsContainer: View {
 					text: $text
 				)
 				.environmentObject(contactsListVM)
-				.roundedCorner(25, corners: [.topRight, .topLeft])
-				.shadow(
-					color: (orientation == .landscapeLeft
-							|| orientation == .landscapeRight
-							|| UIScreen.main.bounds.size.width > UIScreen.main.bounds.size.height)
-					? .white.opacity(0.0)
-					: .black.opacity(0.2),
-					radius: 25
-				)
 			} else {
-				NavigationView {
+				ZStack {
 					VStack {
 						Spacer()
 						
@@ -2215,17 +1609,8 @@ struct HistoryContainer: View {
 					isShowEditContactFragmentAddress: $isShowEditContactFragmentAddress
 				)
 				.environmentObject(historyListVM)
-				.roundedCorner(25, corners: [.topRight, .topLeft])
-				.shadow(
-					color: (orientation == .landscapeLeft
-							|| orientation == .landscapeRight
-							|| UIScreen.main.bounds.size.width > UIScreen.main.bounds.size.height)
-					? .white.opacity(0.0)
-					: .black.opacity(0.2),
-					radius: 25
-				)
 			} else {
-				NavigationView {
+				ZStack {
 					VStack {
 						Spacer()
 						
@@ -2271,17 +1656,8 @@ struct ConversationsContainer: View {
 					isShowRemoveParticipantPopup: $isShowRemoveParticipantPopup
 				)
 				.environmentObject(conversationsListVM)
-				.roundedCorner(25, corners: [.topRight, .topLeft])
-				.shadow(
-					color: (orientation == .landscapeLeft
-							|| orientation == .landscapeRight
-							|| UIScreen.main.bounds.size.width > UIScreen.main.bounds.size.height)
-					? .white.opacity(0.0)
-					: .black.opacity(0.2),
-					radius: 25
-				)
 			} else {
-				NavigationView {
+				ZStack {
 					VStack {
 						Spacer()
 						
@@ -2319,17 +1695,8 @@ struct MeetingsContainer: View {
 					text: $text
 				)
 				.environmentObject(meetingsListVM)
-				.roundedCorner(25, corners: [.topRight, .topLeft])
-				.shadow(
-					color: (orientation == .landscapeLeft
-							|| orientation == .landscapeRight
-							|| UIScreen.main.bounds.size.width > UIScreen.main.bounds.size.height)
-					? .white.opacity(0.0)
-					: .black.opacity(0.2),
-					radius: 25
-				)
 			} else {
-				NavigationView {
+				ZStack {
 					VStack {
 						Spacer()
 						

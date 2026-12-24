@@ -49,6 +49,8 @@ struct HistoryListFragment: View {
 							
 							Spacer()
 						}
+						.listRowSeparator(.hidden)
+						.listRowBackground(Color.clear)
 					}
 					
 					ContactsListFragment(showingSheet: .constant(false), startCallFunc: { addr in
@@ -64,16 +66,15 @@ struct HistoryListFragment: View {
 							
 							Spacer()
 						}
+						.listRowSeparator(.hidden)
+						.listRowBackground(Color.clear)
 						
 						suggestionsList
 					}
 				}
 			}
-			.safeAreaInset(edge: .top, content: {
-				Spacer()
-					.frame(height: 6)
-			})
 			.listStyle(.plain)
+			.telreiClearList()
 			.overlay(
 				VStack {
 					if historyListViewModel.callLogs.isEmpty &&
@@ -84,17 +85,7 @@ struct HistoryListFragment: View {
 							 contactsManager.lastSearch.isEmpty &&
 							 contactsManager.lastSearchSuggestions.isEmpty)
 						) {
-						Spacer()
-						Image("illus-belledonne")
-							.resizable()
-							.scaledToFit()
-							.clipped()
-							.padding(.all)
-						Text(!text.isEmpty ? "list_filter_no_result_found" : (historyListViewModel.missedCallsOnly ? "history_list_empty_missed_history" : "history_list_empty_history"))
-							.default_text_style_800(styleSize: 16)
-							.multilineTextAlignment(.center)
-						Spacer()
-						Spacer()
+						TelreiEmptyState(icon: "phone", title: !text.isEmpty ? "list_filter_no_result_found" : (historyListViewModel.missedCallsOnly ? "history_list_empty_missed_history" : "history_list_empty_history"))
 					}
 				}
 					.padding(.all)
@@ -114,7 +105,7 @@ struct HistoryListFragment: View {
 	}
 	
 	var callLogsFilterTabs: some View {
-		HStack(spacing: 0) {
+		HStack(spacing: 6) {
 			callLogsFilterTab(title: "history_list_filter_all", isSelected: !historyListViewModel.missedCallsOnly) {
 				historyListViewModel.setMissedCallsOnly(false)
 			}
@@ -122,24 +113,26 @@ struct HistoryListFragment: View {
 			callLogsFilterTab(title: "history_list_filter_missed", isSelected: historyListViewModel.missedCallsOnly) {
 				historyListViewModel.setMissedCallsOnly(true)
 			}
+			
+			Spacer(minLength: 0)
 		}
-		.background(Color.grayMain2c100)
-		.clipShape(RoundedRectangle(cornerRadius: 6))
-		.padding(.horizontal, 20)
-		.padding(.top, 12)
+		.padding(.horizontal, 14)
+		.padding(.vertical, 12)
+		.overlay(alignment: .bottom) {
+			Color.telreiEdge.frame(height: 1)
+		}
 	}
 	
 	func callLogsFilterTab(title: LocalizedStringKey, isSelected: Bool, action: @escaping () -> Void) -> some View {
 		Button(action: action) {
 			Text(title)
-				.font(Font.custom("NotoSans-Bold", size: 14))
+				.font(Font.custom("Inter-SemiBold", size: 14))
 				.foregroundStyle(isSelected ? Color.white : Color.grayMain2c600)
 				.lineLimit(1)
 				.minimumScaleFactor(0.8)
-				.frame(maxWidth: .infinity)
+				.padding(.horizontal, 17)
 				.frame(height: 32)
-				.background(isSelected ? Color.orangeMain500 : Color.clear)
-				.clipShape(RoundedRectangle(cornerRadius: 6))
+				.background(Capsule().fill(isSelected ? Color.telreiBlue : Color.clear))
 				.contentShape(Rectangle())
 		}
 		.buttonStyle(.plain)
@@ -206,6 +199,7 @@ struct HistoryListFragment: View {
 			}
 			.buttonStyle(.borderless)
 			.listRowSeparator(.hidden)
+			.listRowBackground(Color.clear)
 		}
 	}
 }
@@ -219,13 +213,17 @@ struct HistoryRow: View {
 	@ObservedObject var historyModel: HistoryModel
 	
 	@Binding var showingSheet: Bool
+	
+	private var isMissed: Bool {
+		!historyModel.isOutgoing && historyModel.status == .Missed
+	}
 
 	var body: some View {
 		HStack {
 			HStack {
 				if !historyModel.isConf {
 					if historyModel.avatarModel != nil {
-						Avatar(contactAvatarModel: historyModel.avatarModel!, avatarSize: 50)
+						Avatar(contactAvatarModel: historyModel.avatarModel!, avatarSize: 44)
 					} else {
 						if !historyModel.addressName.isEmpty {
 							Image(uiImage: contactsManager.textToImage(
@@ -234,7 +232,7 @@ struct HistoryRow: View {
 								? historyModel.addressName.components(separatedBy: " ")[1]
 								: ""))
 							.resizable()
-							.frame(width: 50, height: 50)
+							.frame(width: 44, height: 44)
 							.clipShape(Circle())
 						} else {
 							VStack {
@@ -244,7 +242,7 @@ struct HistoryRow: View {
 									.frame(width: 28, height: 28)
 									.foregroundStyle(Color.grayMain2c600)
 							}
-							.frame(width: 50, height: 50)
+							.frame(width: 44, height: 44)
 							.background(Color.grayMain2c200)
 							.clipShape(Circle())
 						}
@@ -257,7 +255,7 @@ struct HistoryRow: View {
 							.frame(width: 28, height: 28)
 							.foregroundStyle(Color.grayMain2c600)
 					}
-					.frame(width: 50, height: 50)
+					.frame(width: 44, height: 44)
 					.background(Color.grayMain2c200)
 					.clipShape(Circle())
 				}
@@ -265,8 +263,9 @@ struct HistoryRow: View {
 				VStack(spacing: 0) {
 					Spacer()
 					if !historyModel.isConf {
-						Text(historyModel.addressName)
-							.default_text_style(styleSize: 14)
+						Text(verbatim: historyModel.addressName.telreiNumber)
+							.font(.telreiSemi(16))
+							.foregroundStyle(isMissed ? Color.telreiMissed : Color.telreiText)
 							.frame(maxWidth: .infinity, alignment: .leading)
 							.lineLimit(1)
 					} else {
@@ -282,8 +281,9 @@ struct HistoryRow: View {
 							.frame(
 								width: historyListViewModel.getCallIconResId(callStatus: historyModel.status, isOutgoing: historyModel.isOutgoing).contains("rejected") ? 12 : 8,
 								height: historyListViewModel.getCallIconResId(callStatus: historyModel.status, isOutgoing: historyModel.isOutgoing).contains("rejected") ? 6 : 8)
-						Text(historyListViewModel.getCallTime(startDate: historyModel.startDate))
-							.default_text_style_300(styleSize: 12)
+						Text(verbatim: (isMissed ? String(localized: "history_list_filter_missed") + ", " : "") + historyListViewModel.getCallTime(startDate: historyModel.startDate))
+							.font(.telreiBody(13))
+							.foregroundStyle(Color.telreiSoft)
 							.frame(maxWidth: .infinity, alignment: .leading)
 						
 						Spacer()
@@ -296,10 +296,10 @@ struct HistoryRow: View {
 					Image("phone")
 						.renderingMode(.template)
 						.resizable()
-						.frame(width: 25, height: 25)
-						.foregroundStyle(Color.grayMain2c600)
+						.frame(width: 21, height: 21)
+						.foregroundStyle(Color.telreiSky)
 						.padding(.all, 10)
-						.padding(.trailing, 5)
+						.contentShape(Rectangle())
 						.highPriorityGesture(
 							TapGesture()
 								.onEnded { _ in
@@ -314,9 +314,13 @@ struct HistoryRow: View {
 		}
 		.frame(height: 50)
 		.buttonStyle(.borderless)
-		.listRowInsets(EdgeInsets(top: 6, leading: 20, bottom: 6, trailing: 20))
-		.listRowSeparator(.hidden)
-		.background(.white)
+		.padding(.vertical, 9)
+		.padding(.horizontal, 16)
+		.overlay(alignment: .bottom) {
+			Color.telreiLine.frame(height: 1)
+		}
+		.contentShape(Rectangle())
+		.telreiRow()
 		.onTapGesture {
 			withAnimation {
 				SharedMainViewModel.shared.displayedCall = historyModel

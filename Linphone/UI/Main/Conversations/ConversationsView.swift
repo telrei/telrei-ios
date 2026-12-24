@@ -33,7 +33,6 @@ struct ConversationsView: View {
 	@Binding var isShowRemoveParticipantPopup: Bool
 	
 	var body: some View {
-		NavigationView {
 			ZStack(alignment: .bottomTrailing) {
 				ConversationsFragment(
 					text: $text,
@@ -42,24 +41,6 @@ struct ConversationsView: View {
 					showDeleteConversationHistoryPopup: $showDeleteConversationHistoryPopup,
 					isShowRemoveParticipantPopup: $isShowRemoveParticipantPopup
 				)
-				
-				Button {
-					withAnimation {
-						isShowStartConversationFragment = true
-					}
-				} label: {
-					Image("conversation")
-						.renderingMode(.template)
-						.foregroundStyle(.white)
-						.padding()
-						.background(Color.orangeMain500)
-						.clipShape(Circle())
-						.shadow(color: .black.opacity(0.2), radius: 4)
-					
-				}
-				.padding()
 			}
-		}
-		.navigationViewStyle(.stack)
 	}
 }

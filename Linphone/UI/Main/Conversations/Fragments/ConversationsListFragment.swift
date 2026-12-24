@@ -53,6 +53,8 @@ struct ConversationsListFragment: View {
 							
 							Spacer()
 						}
+						.listRowSeparator(.hidden)
+						.listRowBackground(Color.clear)
 					}
 					
 					ContactsListFragment(showingSheet: .constant(false), startCallFunc: { addr in
@@ -68,6 +70,8 @@ struct ConversationsListFragment: View {
 							
 							Spacer()
 						}
+						.listRowSeparator(.hidden)
+						.listRowBackground(Color.clear)
 						
 						suggestionsList
 					}
@@ -78,6 +82,7 @@ struct ConversationsListFragment: View {
 					.frame(height: 12)
 			})
 			.listStyle(.plain)
+			.telreiClearList()
 			.overlay(
 				VStack {
 					if conversationsListViewModel.conversationsList.isEmpty &&
@@ -87,16 +92,7 @@ struct ConversationsListFragment: View {
 							 contactsManager.lastSearch.isEmpty &&
 							 contactsManager.lastSearchSuggestions.isEmpty)
 						) {
-						Spacer()
-						Image("illus-belledonne")
-							.resizable()
-							.scaledToFit()
-							.clipped()
-							.padding(.all)
-						Text(!text.isEmpty ? "list_filter_no_result_found" : "conversations_list_empty")
-							.default_text_style_800(styleSize: 16)
-						Spacer()
-						Spacer()
+						TelreiEmptyState(icon: "chat-teardrop-text", title: !text.isEmpty ? "list_filter_no_result_found" : "conversations_list_empty")
 					}
 				}
 					.padding(.all)
@@ -109,6 +105,16 @@ struct ConversationsListFragment: View {
 		}
 		.navigationTitle("")
 		.navigationBarHidden(true)
+#if DEBUG
+		.task {
+			if TelreiDemo.open == "chat" {
+				try? await Task.sleep(nanoseconds: 5_000_000_000)
+				if let first = conversationsListViewModel.conversationsList.first {
+					conversationsListViewModel.changeDisplayedChatRoom(conversationModel: first)
+				}
+			}
+		}
+#endif
 		.onChange(of: scenePhase) { newPhase in
 			if newPhase == .active {
 				if navigationManager.peerAddr != nil {
@@ -179,6 +185,7 @@ struct ConversationsListFragment: View {
 			}
 			.buttonStyle(.borderless)
 			.listRowSeparator(.hidden)
+			.listRowBackground(Color.clear)
 		}
 	}
 }
@@ -195,17 +202,14 @@ struct ConversationRow: View {
 	
 	var body: some View {
 		HStack {
-			Avatar(contactAvatarModel: conversation.avatarModel, avatarSize: 50)
+			Avatar(contactAvatarModel: conversation.avatarModel, avatarSize: 44)
 			
 			VStack(spacing: 0) {
 				Spacer()
 				
-				Text(conversation.subject)
-					.foregroundStyle(Color.grayMain2c800)
-					.if(conversation.unreadMessagesCount > 0) { view in
-						view.default_text_style_700(styleSize: 14)
-					}
-					.default_text_style(styleSize: 14)
+				Text(verbatim: conversation.subject.telreiNumber)
+					.font(.telreiSemi(16))
+					.foregroundStyle(Color.telreiText)
 					.frame(maxWidth: .infinity, alignment: .leading)
 					.lineLimit(1)
 				
@@ -322,7 +326,7 @@ struct ConversationRow: View {
 							.lineLimit(1)
 						}
 						.frame(width: 18, height: 18)
-						.background(Color.redDanger500)
+						.background(Color.telreiBlue)
 						.cornerRadius(50)
 					}
 				}
@@ -333,9 +337,13 @@ struct ConversationRow: View {
 		}
 		.frame(height: 50)
 		.buttonStyle(.borderless)
-		.listRowInsets(EdgeInsets(top: 6, leading: 20, bottom: 6, trailing: 20))
-		.listRowSeparator(.hidden)
-		.background(.white)
+		.padding(.vertical, 9)
+		.padding(.horizontal, 16)
+		.overlay(alignment: .bottom) {
+			Color.telreiLine.frame(height: 1)
+		}
+		.contentShape(Rectangle())
+		.telreiRow()
 		.onTapGesture {
 			conversationsListViewModel.changeDisplayedChatRoom(conversationModel: conversation)
 		}

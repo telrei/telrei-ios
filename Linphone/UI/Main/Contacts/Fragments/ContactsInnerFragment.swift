@@ -52,7 +52,7 @@ struct ContactsInnerFragment: View {
 					}
 					.padding(.top, 10)
 					.padding(.horizontal, 16)
-					.background(.white)
+					.contentShape(Rectangle())
 					.onTapGesture {
 						withAnimation {
 							isFavoriteOpen.toggle()
@@ -80,9 +80,10 @@ struct ContactsInnerFragment: View {
 						ContactsListFragment(showingSheet: $showingSheet, startCallFunc: {_ in })}
 					.safeAreaInset(edge: .top, content: {
 						Spacer()
-							.frame(height: 12)
+							.frame(height: 4)
 					})
 					.listStyle(.plain)
+					.telreiClearList()
 					.if(sharedMainViewModel.cardDavFriendsListsCount > 0) { view in
 						view.refreshable {
 							contactsManager.refreshCardDavContacts()
@@ -91,16 +92,7 @@ struct ContactsInnerFragment: View {
 					.overlay(
 						VStack {
 							if contactsManager.avatarListModel.isEmpty {
-								Spacer()
-								Image("illus-belledonne")
-									.resizable()
-									.scaledToFit()
-									.clipped()
-									.padding(.all)
-								Text(!text.isEmpty ? "list_filter_no_result_found" : "contacts_list_empty")
-									.default_text_style_800(styleSize: 16)
-								Spacer()
-								Spacer()
+								TelreiEmptyState(icon: "users", title: !text.isEmpty ? "list_filter_no_result_found" : "contacts_list_empty")
 							}
 						}
 							.padding(.all)

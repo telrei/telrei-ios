@@ -53,10 +53,10 @@ struct SipAddressesPopup: View {
 					HStack {
 						HStack {
 							VStack {
-								Text(String(localized: "sip_address") + ":")
+								Text("telrei_extension")
 									.default_text_style_700(styleSize: 14)
 									.frame(maxWidth: .infinity, alignment: .leading)
-								Text(contactAvatarModel.addresses[index].dropFirst(4))
+								Text(verbatim: contactAvatarModel.addresses[index].telreiShort)
 									.default_text_style(styleSize: 14)
 									.frame(maxWidth: .infinity, alignment: .leading)
 									.lineLimit(1)
@@ -67,7 +67,7 @@ struct SipAddressesPopup: View {
 						.padding(.vertical, 15)
 						.padding(.horizontal, 10)
 					}
-					.background(.white)
+					.background(Color.telreiPanel)
 					.onTapGesture {
 						do {
 							let address = try Factory.Instance.createAddress(addr: contactAvatarModel.addresses[index])
@@ -108,7 +108,7 @@ struct SipAddressesPopup: View {
 						.padding(.vertical, 15)
 						.padding(.horizontal, 10)
 					}
-					.background(.white)
+					.background(Color.telreiPanel)
 					.onTapGesture {
 						CoreContext.shared.doOnCoreQueue { core in
 							if let address = core.interpretUrl(url: contactAvatarModel.phoneNumbersWithLabel[index].phoneNumber, applyInternationalPrefix: LinphoneUtils.applyInternationalPrefix(core: core)) {
@@ -136,7 +136,7 @@ struct SipAddressesPopup: View {
 			}
 			.padding(.horizontal, 20)
 			.padding(.vertical, 20)
-			.background(.white)
+			.background(Color.telreiPanel)
 			.cornerRadius(20)
 			.frame(maxHeight: .infinity)
 			.shadow(color: Color.orangeMain500, radius: 0, x: 0, y: 2)

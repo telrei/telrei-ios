@@ -175,11 +175,6 @@ struct ThirdPartySipAccountWarningFragment: View {
 			.padding(.horizontal)
 			.padding(.bottom)
 			
-			Image("mountain2")
-				.resizable()
-				.scaledToFill()
-				.frame(width: geometry.size.width, height: 60)
-				.clipped()
 		}
 		.frame(minHeight: geometry.size.height)
 	}

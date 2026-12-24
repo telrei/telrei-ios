@@ -48,7 +48,7 @@ struct AccountProfileFragment: View {
 			ZStack {
 				VStack(spacing: 1) {
 					Rectangle()
-						.foregroundColor(Color.orangeMain500)
+						.foregroundColor(Color.telreiPanel)
 						.edgesIgnoringSafeArea(.top)
 						.frame(height: 0)
 					
@@ -82,7 +82,7 @@ struct AccountProfileFragment: View {
 					.frame(height: 50)
 					.padding(.horizontal)
 					.padding(.bottom, 4)
-					.background(.white)
+					.background(Color.telreiPanel)
 					
 					ScrollView {
 						VStack(spacing: 0) {
@@ -272,7 +272,7 @@ struct AccountProfileFragment: View {
 												VStack(spacing: 30) {
 													if !AppServices.corePreferences.hideSipAddresses {
 														HStack {
-															Text(String(localized: "sip_address") + ":")
+															Text("telrei_extension")
 																.default_text_style_700(styleSize: 15)
 															
 															Text(accountModel.avatarModel!.address)
@@ -311,7 +311,7 @@ struct AccountProfileFragment: View {
 														.frame(height: 25)
 														.padding(.horizontal, 20)
 														.padding(.vertical, 15)
-														.background(.white)
+														.background(Color.telreiPanel)
 														.cornerRadius(60)
 														.overlay(
 															RoundedRectangle(cornerRadius: 60)
@@ -361,7 +361,7 @@ struct AccountProfileFragment: View {
 															.frame(height: 25)
 															.padding(.horizontal, 20)
 															.padding(.vertical, 15)
-															.background(.white)
+															.background(Color.telreiPanel)
 															.cornerRadius(60)
 															.overlay(
 																RoundedRectangle(cornerRadius: 60)
@@ -374,7 +374,7 @@ struct AccountProfileFragment: View {
 												.padding(.vertical, 30)
 												.padding(.horizontal, 20)
 											}
-											.background(.white)
+											.background(Color.telreiPanel)
 											.cornerRadius(15)
 											.padding(.horizontal)
 											.zIndex(-1)
@@ -408,7 +408,7 @@ struct AccountProfileFragment: View {
 										.padding(.vertical, 30)
 										.padding(.horizontal, 20)
 									}
-									.background(.white)
+									.background(Color.telreiPanel)
 									.cornerRadius(15)
 									.padding(.all)
 									.background(Color.gray100)
@@ -524,7 +524,7 @@ struct AccountProfileFragment: View {
 													.padding(.all)
 											)
 										}
-										.background(.white)
+										.background(Color.telreiPanel)
 										.cornerRadius(15)
 										.padding(.horizontal)
 										.zIndex(-2)
@@ -588,7 +588,7 @@ struct AccountProfileFragment: View {
 										.padding(.vertical, 20)
 										.padding(.horizontal, 20)
 									}
-									.background(.white)
+									.background(Color.telreiPanel)
 									.cornerRadius(15)
 									.padding(.horizontal)
 								}

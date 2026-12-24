@@ -57,7 +57,7 @@ struct MeetingFragment: View {
 				.padding(.trailing, 40)
 			
 			Text("meeting_info_organizer_label")
-				.font(Font.custom("NotoSans-Light", size: 12))
+				.font(Font.custom("Inter-Regular", size: 12))
 				.foregroundStyle(Color.grayMain2c600)
 				.opacity(participant.isOrganizer ? 1 : 0)
 		}.padding(.bottom, 5)
@@ -70,7 +70,7 @@ struct MeetingFragment: View {
 			ZStack(alignment: .bottomTrailing) {
 				VStack(spacing: 0) {
 					Rectangle()
-						.foregroundColor(Color.orangeMain500)
+						.foregroundColor(Color.telreiPanel)
 						.edgesIgnoringSafeArea(.top)
 						.frame(height: 1)
 					
@@ -157,7 +157,7 @@ struct MeetingFragment: View {
 					.frame(height: 50)
 					.padding(.horizontal)
 					.padding(.bottom, 5)
-					.background(.white)
+					.background(Color.telreiPanel)
 					
 					ScrollView(.vertical) {
 						HStack(alignment: .center, spacing: 10) {
@@ -287,7 +287,7 @@ struct MeetingFragment: View {
 							.frame(height: 1)
 							.background(Color.gray200)
 					}
-					.background(.white)
+					.background(Color.telreiPanel)
 				}.frame(maxHeight: .infinity)
 				
 				Spacer()

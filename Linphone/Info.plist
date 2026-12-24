@@ -133,12 +133,11 @@
 	<false/>
 	<key>UIAppFonts</key>
 	<array>
-		<string>NotoSans-Light.ttf</string>
-		<string>NotoSans-Regular.ttf</string>
-		<string>NotoSans-Medium.ttf</string>
-		<string>NotoSans-SemiBold.ttf</string>
-		<string>NotoSans-Bold.ttf</string>
-		<string>NotoSans-ExtraBold.ttf</string>
+		<string>Poppins-Bold.ttf</string>
+		<string>Inter-Regular.otf</string>
+		<string>Inter-Medium.otf</string>
+		<string>Inter-SemiBold.otf</string>
+		<string>Inter-Bold.otf</string>
 	</array>
 	<key>UIBackgroundModes</key>
 	<array>
@@ -146,6 +145,8 @@
 		<string>voip</string>
 		<string>audio</string>
 	</array>
+	<key>UIUserInterfaceStyle</key>
+	<string>Dark</string>
 	<key>UILaunchScreen</key>
 	<false/>
 </dict>

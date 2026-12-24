@@ -45,13 +45,13 @@ struct AddParticipantsFragment: View {
 			VStack(spacing: 16) {
 				if #available(iOS 16.0, *) {
 					Rectangle()
-						.foregroundColor(Color.orangeMain500)
+						.foregroundColor(Color.telreiPanel)
 						.edgesIgnoringSafeArea(.top)
 						.frame(height: 0)
 				} else if idiom != .pad && !(orientation == .landscapeLeft || orientation == .landscapeRight
 											 || UIScreen.main.bounds.size.width > UIScreen.main.bounds.size.height) {
 					Rectangle()
-						.foregroundColor(Color.orangeMain500)
+						.foregroundColor(Color.telreiPanel)
 						.edgesIgnoringSafeArea(.top)
 						.frame(height: 1)
 				}
@@ -88,7 +88,7 @@ struct AddParticipantsFragment: View {
 				.frame(height: 50)
 				.padding(.horizontal)
 				.padding(.bottom, 4)
-				.background(.white)
+				.background(Color.telreiPanel)
 				
 				ScrollView(.horizontal) {
 					HStack {
@@ -105,7 +105,7 @@ struct AddParticipantsFragment: View {
 									.renderingMode(.template)
 									.resizable()
 									.foregroundStyle(Color.grayMain2c500)
-									.background(.white)
+									.background(Color.telreiPanel)
 									.cornerRadius(12.5)
 									.frame(width: 25, height: 25)
 									.onTapGesture {
@@ -226,7 +226,7 @@ struct AddParticipantsFragment: View {
 									}
 								}
 							}
-							.background(.white)
+							.background(Color.telreiPanel)
 							.onTapGesture {
 								CoreContext.shared.doOnCoreQueue { core in
 									self.contactAvatarModel = contactsManager.avatarListModel[index]
@@ -316,10 +316,10 @@ struct AddParticipantsFragment: View {
 						HStack {
 							HStack {
 								VStack {
-									Text(String(localized: "sip_address") + ":")
+									Text("telrei_extension")
 										.default_text_style_700(styleSize: 14)
 										.frame(maxWidth: .infinity, alignment: .leading)
-									Text(contactAvatarModel!.addresses[index].dropFirst(4))
+									Text(verbatim: contactAvatarModel!.addresses[index].telreiShort)
 										.default_text_style(styleSize: 14)
 										.frame(maxWidth: .infinity, alignment: .leading)
 										.lineLimit(1)
@@ -330,7 +330,7 @@ struct AddParticipantsFragment: View {
 							.padding(.vertical, 15)
 							.padding(.horizontal, 10)
 						}
-						.background(.white)
+						.background(Color.telreiPanel)
 						.onTapGesture {
 							do {
 								let addr = try Factory.Instance.createAddress(addr: contactAvatarModel!.addresses[index])
@@ -360,7 +360,7 @@ struct AddParticipantsFragment: View {
 							.padding(.vertical, 15)
 							.padding(.horizontal, 10)
 						}
-						.background(.white)
+						.background(Color.telreiPanel)
 						.onTapGesture {
 							CoreContext.shared.doOnCoreQueue { core in
 								if let phoneAddr = core.interpretUrl(url: contactAvatarModel!.phoneNumbersWithLabel[index].phoneNumber, applyInternationalPrefix: LinphoneUtils.applyInternationalPrefix(core: core)) {
@@ -375,7 +375,7 @@ struct AddParticipantsFragment: View {
 				}
 				.padding(.horizontal, 20)
 				.padding(.vertical, 20)
-				.background(.white)
+				.background(Color.telreiPanel)
 				.cornerRadius(20)
 				.frame(maxHeight: .infinity)
 				.shadow(color: Color.orangeMain500, radius: 0, x: 0, y: 2)

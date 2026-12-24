@@ -7,6 +7,15 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		7E1E00000000000000000100 /* TelreiLook.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7E1E00000000000000000101 /* TelreiLook.swift */; };
+		7E1E00000000000000000102 /* TelreiMain.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7E1E00000000000000000103 /* TelreiMain.swift */; };
+		7E1E00000000000000000104 /* TelreiCall.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7E1E00000000000000000105 /* TelreiCall.swift */; };
+		7E1E00000000000000000106 /* TelreiDemo.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7E1E00000000000000000107 /* TelreiDemo.swift */; };
+		7E1E00000000000000000108 /* Poppins-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 7E1E00000000000000000109 /* Poppins-Bold.ttf */; };
+		7E1E0000000000000000010A /* Inter-Regular.otf in Resources */ = {isa = PBXBuildFile; fileRef = 7E1E0000000000000000010B /* Inter-Regular.otf */; };
+		7E1E0000000000000000010C /* Inter-Medium.otf in Resources */ = {isa = PBXBuildFile; fileRef = 7E1E0000000000000000010D /* Inter-Medium.otf */; };
+		7E1E0000000000000000010E /* Inter-SemiBold.otf in Resources */ = {isa = PBXBuildFile; fileRef = 7E1E0000000000000000010F /* Inter-SemiBold.otf */; };
+		7E1E00000000000000000110 /* Inter-Bold.otf in Resources */ = {isa = PBXBuildFile; fileRef = 7E1E00000000000000000111 /* Inter-Bold.otf */; };
 		660AAF7F2B839272004C0FA6 /* msgNotificationService.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 660AAF7B2B839271004C0FA6 /* msgNotificationService.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		660D8A712B517D260092694D /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 660D8A702B517D260092694D /* GoogleService-Info.plist */; };
 		6613A0AE2BAEB7DF008923A4 /* MeetingFragment.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6613A0AD2BAEB7DF008923A4 /* MeetingFragment.swift */; };
@@ -199,12 +208,6 @@
 		D7D1698C2AE66FA500109A5C /* MagicSearchSingleton.swift in Sources */ = {isa = PBXBuildFile; fileRef = D7D1698B2AE66FA500109A5C /* MagicSearchSingleton.swift */; };
 		D7D1F5262EDD91B30034EEB0 /* RecordingMediaPlayerFragment.swift in Sources */ = {isa = PBXBuildFile; fileRef = D7D1F5252EDD91B10034EEB0 /* RecordingMediaPlayerFragment.swift */; };
 		D7D1F5282EDD939E0034EEB0 /* RecordingMediaPlayerViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = D7D1F5272EDD939D0034EEB0 /* RecordingMediaPlayerViewModel.swift */; };
-		D7D24D132AC1B4E800C6F35B /* NotoSans-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = D7D24D0D2AC1B4E800C6F35B /* NotoSans-Medium.ttf */; };
-		D7D24D142AC1B4E800C6F35B /* NotoSans-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = D7D24D0E2AC1B4E800C6F35B /* NotoSans-Regular.ttf */; };
-		D7D24D152AC1B4E800C6F35B /* NotoSans-Light.ttf in Resources */ = {isa = PBXBuildFile; fileRef = D7D24D0F2AC1B4E800C6F35B /* NotoSans-Light.ttf */; };
-		D7D24D162AC1B4E800C6F35B /* NotoSans-SemiBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = D7D24D102AC1B4E800C6F35B /* NotoSans-SemiBold.ttf */; };
-		D7D24D172AC1B4E800C6F35B /* NotoSans-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = D7D24D112AC1B4E800C6F35B /* NotoSans-Bold.ttf */; };
-		D7D24D182AC1B4E800C6F35B /* NotoSans-ExtraBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = D7D24D122AC1B4E800C6F35B /* NotoSans-ExtraBold.ttf */; };
 		D7D3007A2F684EAF00836032 /* ConversationDeleteMessageBottomSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = D7D300792F684EAE00836032 /* ConversationDeleteMessageBottomSheet.swift */; };
 		D7D5AD7F2DD34F0E00016721 /* AppAuth in Frameworks */ = {isa = PBXBuildFile; productRef = D7D5AD7E2DD34F0E00016721 /* AppAuth */; };
 		D7D5AD812DD34F1A00016721 /* FirebaseAnalytics in Frameworks */ = {isa = PBXBuildFile; productRef = D7D5AD802DD34F1A00016721 /* FirebaseAnalytics */; };
@@ -293,6 +296,15 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		7E1E00000000000000000101 /* TelreiLook.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "TelreiLook.swift"; sourceTree = "<group>"; };
+		7E1E00000000000000000103 /* TelreiMain.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "TelreiMain.swift"; sourceTree = "<group>"; };
+		7E1E00000000000000000105 /* TelreiCall.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "TelreiCall.swift"; sourceTree = "<group>"; };
+		7E1E00000000000000000107 /* TelreiDemo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "TelreiDemo.swift"; sourceTree = "<group>"; };
+		7E1E00000000000000000109 /* Poppins-Bold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Poppins-Bold.ttf"; sourceTree = "<group>"; };
+		7E1E0000000000000000010B /* Inter-Regular.otf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Inter-Regular.otf"; sourceTree = "<group>"; };
+		7E1E0000000000000000010D /* Inter-Medium.otf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Inter-Medium.otf"; sourceTree = "<group>"; };
+		7E1E0000000000000000010F /* Inter-SemiBold.otf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Inter-SemiBold.otf"; sourceTree = "<group>"; };
+		7E1E00000000000000000111 /* Inter-Bold.otf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Inter-Bold.otf"; sourceTree = "<group>"; };
 		660AAF7B2B839271004C0FA6 /* msgNotificationService.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = msgNotificationService.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		660AAF842B8392E0004C0FA6 /* msgNotificationService.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = msgNotificationService.entitlements; sourceTree = "<group>"; };
 		660D8A702B517D260092694D /* GoogleService-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
@@ -496,12 +508,6 @@
 		D7D1698B2AE66FA500109A5C /* MagicSearchSingleton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MagicSearchSingleton.swift; sourceTree = "<group>"; };
 		D7D1F5252EDD91B10034EEB0 /* RecordingMediaPlayerFragment.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecordingMediaPlayerFragment.swift; sourceTree = "<group>"; };
 		D7D1F5272EDD939D0034EEB0 /* RecordingMediaPlayerViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecordingMediaPlayerViewModel.swift; sourceTree = "<group>"; };
-		D7D24D0D2AC1B4E800C6F35B /* NotoSans-Medium.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "NotoSans-Medium.ttf"; sourceTree = "<group>"; };
-		D7D24D0E2AC1B4E800C6F35B /* NotoSans-Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "NotoSans-Regular.ttf"; sourceTree = "<group>"; };
-		D7D24D0F2AC1B4E800C6F35B /* NotoSans-Light.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "NotoSans-Light.ttf"; sourceTree = "<group>"; };
-		D7D24D102AC1B4E800C6F35B /* NotoSans-SemiBold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "NotoSans-SemiBold.ttf"; sourceTree = "<group>"; };
-		D7D24D112AC1B4E800C6F35B /* NotoSans-Bold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "NotoSans-Bold.ttf"; sourceTree = "<group>"; };
-		D7D24D122AC1B4E800C6F35B /* NotoSans-ExtraBold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "NotoSans-ExtraBold.ttf"; sourceTree = "<group>"; };
 		D7D300792F684EAE00836032 /* ConversationDeleteMessageBottomSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConversationDeleteMessageBottomSheet.swift; sourceTree = "<group>"; };
 		D7D67B682F601F6100DD9976 /* Base */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; name = Base; path = Base.lproj/AppIntentVocabulary.plist; sourceTree = "<group>"; };
 		D7D67B6C2F601F6C00DD9976 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; name = en; path = en.lproj/AppIntentVocabulary.plist; sourceTree = "<group>"; };
@@ -628,6 +634,17 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		7E1E000000000000000000FF /* Telrei */ = {
+			isa = PBXGroup;
+			children = (
+				7E1E00000000000000000101 /* TelreiLook.swift */,
+				7E1E00000000000000000103 /* TelreiMain.swift */,
+				7E1E00000000000000000105 /* TelreiCall.swift */,
+				7E1E00000000000000000107 /* TelreiDemo.swift */,
+			);
+			path = Telrei;
+			sourceTree = "<group>";
+		};
 		660AAF7C2B839272004C0FA6 /* msgNotificationService */ = {
 			isa = PBXGroup;
 			children = (
@@ -838,6 +855,7 @@
 				D7B5678C2B28883700DE63EB /* Call */,
 				D719ABC62ABC6F0200B41C10 /* Main */,
 				D7702EF02AC7200600557C00 /* Welcome */,
+				7E1E000000000000000000FF /* Telrei */,
 			);
 			path = UI;
 			sourceTree = "<group>";
@@ -1218,12 +1236,11 @@
 		D7D24D0C2AC1B4C700C6F35B /* Fonts */ = {
 			isa = PBXGroup;
 			children = (
-				D7D24D0F2AC1B4E800C6F35B /* NotoSans-Light.ttf */,
-				D7D24D0E2AC1B4E800C6F35B /* NotoSans-Regular.ttf */,
-				D7D24D0D2AC1B4E800C6F35B /* NotoSans-Medium.ttf */,
-				D7D24D102AC1B4E800C6F35B /* NotoSans-SemiBold.ttf */,
-				D7D24D112AC1B4E800C6F35B /* NotoSans-Bold.ttf */,
-				D7D24D122AC1B4E800C6F35B /* NotoSans-ExtraBold.ttf */,
+				7E1E00000000000000000109 /* Poppins-Bold.ttf */,
+				7E1E0000000000000000010B /* Inter-Regular.otf */,
+				7E1E0000000000000000010D /* Inter-Medium.otf */,
+				7E1E0000000000000000010F /* Inter-SemiBold.otf */,
+				7E1E00000000000000000111 /* Inter-Bold.otf */,
 			);
 			path = Fonts;
 			sourceTree = "<group>";
@@ -1538,19 +1555,18 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				D7D24D142AC1B4E800C6F35B /* NotoSans-Regular.ttf in Resources */,
 				D7BC10D72F4EF25400F09BDA /* incoming_chat.wav in Resources */,
-				D7D24D182AC1B4E800C6F35B /* NotoSans-ExtraBold.ttf in Resources */,
-				D7D24D152AC1B4E800C6F35B /* NotoSans-Light.ttf in Resources */,
 				D7FC8E4A2EBA12F90080C09D /* Launch Screen.storyboard in Resources */,
 				D737AEEF2DA011F2005C1280 /* Localizable.strings in Resources */,
 				D7AEB9472F29128500298546 /* Shared.xcconfig in Resources */,
 				D783C77D2B1089B200622CC2 /* assistant_third_party_default_values in Resources */,
-				D7D24D162AC1B4E800C6F35B /* NotoSans-SemiBold.ttf in Resources */,
-				D7D24D172AC1B4E800C6F35B /* NotoSans-Bold.ttf in Resources */,
+				7E1E00000000000000000108 /* Poppins-Bold.ttf in Resources */,
+				7E1E0000000000000000010A /* Inter-Regular.otf in Resources */,
+				7E1E0000000000000000010C /* Inter-Medium.otf in Resources */,
+				7E1E0000000000000000010E /* Inter-SemiBold.otf in Resources */,
+				7E1E00000000000000000110 /* Inter-Bold.otf in Resources */,
 				D719ABBF2ABC67BF00B41C10 /* Preview Assets.xcassets in Resources */,
 				D719ABBB2ABC67BF00B41C10 /* Assets.xcassets in Resources */,
-				D7D24D132AC1B4E800C6F35B /* NotoSans-Medium.ttf in Resources */,
 				D732A90C2B0376F500DB42BA /* linphonerc-default in Resources */,
 				D7D67B6A2F601F6100DD9976 /* AppIntentVocabulary.plist in Resources */,
 				D732A90D2B0376F500DB42BA /* linphonerc-factory in Resources */,
@@ -1701,6 +1717,10 @@ exit 0
 				D762102C2E97FDFD002E7999 /* CardDavAddressBookConfigurationFragment.swift in Sources */,
 				66E50A492BD12B2300AD61CA /* MeetingsView.swift in Sources */,
 				7E1E00000000000000000001 /* TelreiServerLookup.swift in Sources */,
+				7E1E00000000000000000100 /* TelreiLook.swift in Sources */,
+				7E1E00000000000000000102 /* TelreiMain.swift in Sources */,
+				7E1E00000000000000000104 /* TelreiCall.swift in Sources */,
+				7E1E00000000000000000106 /* TelreiDemo.swift in Sources */,
 				D719ABCF2ABC779A00B41C10 /* AccountLoginViewModel.swift in Sources */,
 				D717630D2BD7BD0E00464097 /* ParticipantsListFragment.swift in Sources */,
 				D71556362C297DB1009A8CEF /* StartGroupCallFragment.swift in Sources */,

@@ -64,7 +64,7 @@ struct ConversationInfoFragment: View {
 				if SharedMainViewModel.shared.displayedConversation != nil {
 					VStack(spacing: 1) {
 						Rectangle()
-							.foregroundColor(Color.orangeMain500)
+							.foregroundColor(Color.telreiPanel)
 							.edgesIgnoringSafeArea(.top)
 							.frame(height: 0)
 						
@@ -86,7 +86,7 @@ struct ConversationInfoFragment: View {
 							Spacer()
 							
 							Rectangle()
-								.foregroundColor(.white)
+								.foregroundColor.telreiPanel
 								.frame(width: 45, height: 45)
 								.onLongPressGesture(minimumDuration: 0.3) {
 									displayPeerAddress = true
@@ -96,7 +96,7 @@ struct ConversationInfoFragment: View {
 						.frame(height: 50)
 						.padding(.horizontal)
 						.padding(.bottom, 4)
-						.background(.white)
+						.background(Color.telreiPanel)
 						
 						ScrollView {
 							VStack(spacing: 0) {
@@ -601,7 +601,7 @@ struct ConversationInfoFragment: View {
 													 */
 												}
 											}
-											.background(.white)
+											.background(Color.telreiPanel)
 											.cornerRadius(15)
 											.padding(.horizontal)
 											.zIndex(-1)
@@ -668,7 +668,7 @@ struct ConversationInfoFragment: View {
 									}
 									.padding(.horizontal, 20)
 									.padding(.vertical, 4)
-									.background(.white)
+									.background(Color.telreiPanel)
 									.cornerRadius(15)
 									.padding(.all)
 									
@@ -829,7 +829,7 @@ struct ConversationInfoFragment: View {
 									}
 									.padding(.horizontal, 20)
 									.padding(.vertical, 4)
-									.background(.white)
+									.background(Color.telreiPanel)
 									.cornerRadius(15)
 									.padding(.all)
 								}
@@ -840,7 +840,7 @@ struct ConversationInfoFragment: View {
 						}
 						.background(Color.gray100)
 					}
-					.background(.white)
+					.background(Color.telreiPanel)
 					.navigationBarHidden(true)
 					.onAppear {
 						conversationViewModel.getParticipants()

@@ -31,7 +31,7 @@ struct ParticipantsListFragment: View {
 	
 	@ObservedObject var addParticipantsViewModel: AddParticipantsViewModel
 	
-	@State private var delayedColor = Color.white
+	@State private var delayedColor = Color.telreiPanel
 	
 	@Binding var isShowParticipantsListFragment: Bool
 	
@@ -114,7 +114,7 @@ struct ParticipantsListFragment: View {
 					.frame(height: 50)
 					.padding(.horizontal)
 					.padding(.bottom, 4)
-					.background(.white)
+					.background(Color.telreiPanel)
 					
 					participantsList
 					
@@ -144,7 +144,7 @@ struct ParticipantsListFragment: View {
 					}
 					.padding(.trailing, 10)
 				}
-				.background(.white)
+				.background(Color.telreiPanel)
 				
 				if self.isShowPopup {
 					let contentPopup = Text(String(format: String(localized: "meeting_call_remove_participant_confirmation_message"), callViewModel.participantList[indexToRemove].name))
@@ -185,7 +185,7 @@ struct ParticipantsListFragment: View {
 	func delayColorDismiss() {
 		Task {
 			try? await Task.sleep(nanoseconds: 80_000_000)
-			delayedColor = .white
+			delayedColor = .telreiPanel
 		}
 	}
 	
@@ -233,7 +233,7 @@ struct ParticipantsListFragment: View {
 				.buttonStyle(.borderless)
 				.listRowInsets(EdgeInsets(top: 10, leading: 20, bottom: 10, trailing: 20))
 				.listRowSeparator(.hidden)
-				.background(.white)
+				.background(Color.telreiPanel)
 				
 				ForEach(0..<callViewModel.participantList.count, id: \.self) { index in
 					HStack {
@@ -284,7 +284,7 @@ struct ParticipantsListFragment: View {
 					.buttonStyle(.borderless)
 					.listRowInsets(EdgeInsets(top: 10, leading: 20, bottom: 10, trailing: 20))
 					.listRowSeparator(.hidden)
-					.background(.white)
+					.background(Color.telreiPanel)
 				}
 			}
 			.listStyle(.plain)
@@ -292,7 +292,7 @@ struct ParticipantsListFragment: View {
 				VStack {
 					if callViewModel.myParticipantModel == nil && callViewModel.calls.isEmpty {
 						Spacer()
-						Image("illus-belledonne")
+						Image("telrei-logo")
 							.resizable()
 							.scaledToFit()
 							.clipped()

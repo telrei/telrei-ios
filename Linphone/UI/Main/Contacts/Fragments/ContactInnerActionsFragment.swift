@@ -65,7 +65,7 @@ struct ContactInnerActionsFragment: View {
 			.padding(.top, 30)
 			.padding(.bottom, 10)
 			.padding(.horizontal, 16)
-			.background(Color.gray100)
+			.background(Color.clear)
 			.onTapGesture {
 				withAnimation {
 					informationIsOpen.toggle()
@@ -80,10 +80,10 @@ struct ContactInnerActionsFragment: View {
 							HStack {
 								HStack {
 									VStack {
-										Text(String(localized: "sip_address") + ":")
+										Text("telrei_extension")
 											.default_text_style_700(styleSize: 14)
 											.frame(maxWidth: .infinity, alignment: .leading)
-										Text(contactAvatarModel.addresses[index].dropFirst(4))
+										Text(verbatim: contactAvatarModel.addresses[index].telreiShort)
 											.default_text_style(styleSize: 14)
 											.frame(maxWidth: .infinity, alignment: .leading)
 											.lineLimit(1)
@@ -102,7 +102,7 @@ struct ContactInnerActionsFragment: View {
 								.padding(.vertical, 15)
 								.padding(.horizontal, 20)
 							}
-							.background(.white)
+							.background(Color.telreiPanel)
 							.onTapGesture {
 								CoreContext.shared.doOnCoreQueue { core in
 									do {
@@ -161,7 +161,7 @@ struct ContactInnerActionsFragment: View {
 							.padding(.vertical, 15)
 							.padding(.horizontal, 20)
 						}
-						.background(.white)
+						.background(Color.telreiPanel)
 						.onTapGesture {
 							CoreContext.shared.doOnCoreQueue { core in
 								let address = core.interpretUrl(url: contactAvatarModel.phoneNumbersWithLabel[index].phoneNumber, applyInternationalPrefix: LinphoneUtils.applyInternationalPrefix(core: core))
@@ -183,12 +183,11 @@ struct ContactInnerActionsFragment: View {
 						}
 					}
 				}
-				.background(.white)
-				.cornerRadius(15)
+				.telreiGlass(20)
 				.padding(.horizontal)
 				.zIndex(-1)
 				.transition(.move(edge: .top))
-				.background(Color.gray100)
+				.background(Color.clear)
 			}
 		} else {
 			HStack {}
@@ -215,8 +214,7 @@ struct ContactInnerActionsFragment: View {
 						.frame(maxWidth: .infinity, alignment: .leading)
 				}
 			}
-			.background(.white)
-			.cornerRadius(15)
+			.telreiGlass(20)
 			.padding(.top)
 			.padding(.horizontal)
 			.zIndex(-1)
@@ -250,7 +248,7 @@ struct ContactInnerActionsFragment: View {
 		}
 		.padding(.vertical, 10)
 		.padding(.horizontal, 16)
-		.background(Color.gray100)
+		.background(Color.clear)
 		.onTapGesture {
 			withAnimation {
 				trustIsOpen.toggle()
@@ -322,12 +320,12 @@ struct ContactInnerActionsFragment: View {
 											Image("warning-circle")
 												.renderingMode(.template)
 												.resizable()
-												.foregroundStyle(Color.orangeMain500)
+												.foregroundStyle(Color.telreiSky)
 												.frame(width: 25, height: 25)
 												.padding(.all, 6)
 											
 											Text("contact_make_call_check_device_trust")
-												.foregroundStyle(Color.orangeMain500)
+												.foregroundStyle(Color.telreiSky)
 												.default_text_style(styleSize: 14)
 												.lineLimit(1)
 												.padding(.leading, -5)
@@ -344,12 +342,12 @@ struct ContactInnerActionsFragment: View {
 												Image("warning-circle")
 													.renderingMode(.template)
 													.resizable()
-													.foregroundStyle(Color.orangeMain500)
+													.foregroundStyle(Color.telreiSky)
 													.frame(width: 25, height: 25)
 													.padding(.all, 6)
 												
 												Text("contact_make_call_check_device_trust")
-													.foregroundStyle(Color.orangeMain500)
+													.foregroundStyle(Color.telreiSky)
 													.default_text_style(styleSize: 14)
 													.lineLimit(1)
 													.padding(.leading, -5)
@@ -368,7 +366,7 @@ struct ContactInnerActionsFragment: View {
 							}
 							.frame(height: 40)
 						}
-						.background(.white)
+						.background(Color.telreiPanel)
 						.padding(.vertical, 10)
 						.padding(.horizontal, 20)
 					}
@@ -382,8 +380,7 @@ struct ContactInnerActionsFragment: View {
 				}
 			}
 			.padding(.bottom, 5)
-			.background(.white)
-			.cornerRadius(15)
+			.telreiGlass(20)
 			.padding(.horizontal)
 			.zIndex(-2)
 			.transition(.move(edge: .top))
@@ -407,7 +404,7 @@ struct ContactInnerActionsFragment: View {
 			.padding(.top, 20)
 			.padding(.bottom, 10)
 			.padding(.horizontal, 16)
-			.background(Color.gray100)
+			.background(Color.clear)
 			
 			VStack(spacing: 0) {
 				Button {
@@ -463,8 +460,7 @@ struct ContactInnerActionsFragment: View {
 					.padding(.horizontal, 20)
 				}
 			}
-			.background(.white)
-			.cornerRadius(15)
+			.telreiGlass(20)
 			.padding(.horizontal)
 			.zIndex(-1)
 			.transition(.move(edge: .top))
@@ -487,7 +483,7 @@ struct ContactInnerActionsFragment: View {
 		.padding(.top, 20)
 		.padding(.bottom, 10)
 		.padding(.horizontal, 16)
-		.background(Color.gray100)
+		.background(Color.clear)
 		
 		VStack(spacing: 0) {
 			if !contactAvatarModel.isReadOnly && !AppServices.corePreferences.hideContactEdition {
@@ -629,8 +625,7 @@ struct ContactInnerActionsFragment: View {
 				}
 			}
 		}
-		.background(.white)
-		.cornerRadius(15)
+		.telreiGlass(20)
 		.padding(.horizontal)
 		.zIndex(-1)
 		.transition(.move(edge: .top))

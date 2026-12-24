@@ -21,6 +21,8 @@ download_bw=0
 upload_bw=0
 
 [video]
+capture=0
+display=0
 size=vga
 automatically_accept=1
 automatically_initiate=0

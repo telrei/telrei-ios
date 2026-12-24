@@ -42,7 +42,7 @@ struct HistoryContactFragment: View {
 		NavigationView {
 			VStack(spacing: 1) {
 				Rectangle()
-					.foregroundColor(Color.orangeMain500)
+					.foregroundColor(Color.clear)
 					.edgesIgnoringSafeArea(.top)
 					.frame(height: 0)
 				
@@ -52,7 +52,7 @@ struct HistoryContactFragment: View {
 						Image("caret-left")
 							.renderingMode(.template)
 							.resizable()
-							.foregroundStyle(Color.orangeMain500)
+							.foregroundStyle(Color.telreiSky)
 							.frame(width: 25, height: 25, alignment: .leading)
 							.padding(.all, 10)
 							.padding(.top, 2)
@@ -64,8 +64,8 @@ struct HistoryContactFragment: View {
 							}
 					}
 					
-					Text("history_title")
-						.default_text_style_orange_800(styleSize: 20)
+					Text("telrei_call_details")
+						.default_text_style_800(styleSize: 20)
 					
 					Spacer()
 					
@@ -111,12 +111,12 @@ struct HistoryContactFragment: View {
 							
 							if historyModel.isOutgoing {
 								UIPasteboard.general.setValue(
-									historyModel.address.dropFirst(4),
+									historyModel.address.telreiShort,
 									forPasteboardType: UTType.plainText.identifier
 								)
 							} else {
 								UIPasteboard.general.setValue(
-									historyModel.address.dropFirst(4),
+									historyModel.address.telreiShort,
 									forPasteboardType: UTType.plainText.identifier
 								)
 							}
@@ -153,7 +153,7 @@ struct HistoryContactFragment: View {
 						Image("dots-three-vertical")
 							.renderingMode(.template)
 							.resizable()
-							.foregroundStyle(Color.orangeMain500)
+							.foregroundStyle(Color.telreiSky)
 							.frame(width: 25, height: 25, alignment: .leading)
 							.padding(.all, 10)
 					}
@@ -166,35 +166,38 @@ struct HistoryContactFragment: View {
 				.frame(height: 50)
 				.padding(.horizontal)
 				.padding(.bottom, 4)
-				.background(.white)
 				
 				ScrollView {
 					VStack(spacing: 0) {
 						VStack(spacing: 0) {
 							if #unavailable(iOS 16.0) {
 								Rectangle()
-									.foregroundColor(Color.gray100)
+									.foregroundColor(Color.clear)
 									.frame(height: 7)
 							}
 							
 							VStack(spacing: 0) {
 								if !historyModel.isConf {
 									if let avatarModel = historyModel.avatarModel {
-										Avatar(contactAvatarModel: avatarModel, avatarSize: 100)
+										ZStack {
+											TelreiRings(size: 104)
+											Avatar(contactAvatarModel: avatarModel, avatarSize: 104)
+										}
+										.padding(.vertical, 20)
 									}
 									
-									Text(historyModel.addressName)
-										.foregroundStyle(Color.grayMain2c700)
+									Text(verbatim: historyModel.addressName.telreiNumber)
+										.font(.telreiTitle(27))
+										.foregroundStyle(Color.telreiText)
 										.multilineTextAlignment(.center)
-										.default_text_style(styleSize: 14)
 										.frame(maxWidth: .infinity)
 										.padding(.top, 10)
 									
 									if !AppServices.corePreferences.hideSipAddresses {
-										Text(historyModel.address)
-											.foregroundStyle(Color.grayMain2c700)
+										Text(verbatim: historyModel.address.telreiShort.telreiNumber)
+											.font(.telreiBody(15))
+											.foregroundStyle(Color.telreiSoft)
 											.multilineTextAlignment(.center)
-											.default_text_style(styleSize: 14)
 											.frame(maxWidth: .infinity)
 											.padding(.top, 5)
 									}
@@ -233,7 +236,7 @@ struct HistoryContactFragment: View {
 							.padding(.top, 10)
 							.padding(.bottom, 2)
 							.padding(.horizontal, 10)
-							.background(Color.gray100)
+							.background(Color.clear)
 							
 							HStack {
 								Spacer()
@@ -242,22 +245,7 @@ struct HistoryContactFragment: View {
 									Button(action: {
 										telecomManager.doCallOrJoinConf(address: historyModel.addressLinphone)
 									}, label: {
-										VStack {
-											HStack(alignment: .center) {
-												Image("phone")
-													.renderingMode(.template)
-													.resizable()
-													.foregroundStyle(Color.grayMain2c600)
-													.frame(width: 25, height: 25)
-											}
-											.padding(16)
-											.background(Color.grayMain2c200)
-											.cornerRadius(40)
-											
-											Text("contact_call_action")
-												.default_text_style(styleSize: 14)
-												.frame(minWidth: 80)
-										}
+										TelreiAction(icon: "phone", title: "contact_call_action", bright: true)
 									})
                                     
                                     if !AppServices.corePreferences.disableChatFeature {
@@ -266,22 +254,7 @@ struct HistoryContactFragment: View {
                                         Button(action: {
                                             historyListViewModel.createOneToOneChatRoomWith(remote: historyModel.addressLinphone)
                                         }, label: {
-                                            VStack {
-                                                HStack(alignment: .center) {
-                                                    Image("chat-teardrop-text")
-                                                        .renderingMode(.template)
-                                                        .resizable()
-                                                        .foregroundStyle(Color.grayMain2c600)
-                                                        .frame(width: 25, height: 25)
-                                                }
-                                                .padding(16)
-                                                .background(Color.grayMain2c200)
-                                                .cornerRadius(40)
-                                                
-                                                Text("contact_message_action")
-                                                    .default_text_style(styleSize: 14)
-                                                    .frame(minWidth: 80)
-                                            }
+                                            TelreiAction(icon: "chat-teardrop-text", title: "contact_message_action")
                                         })
                                     }
 									
@@ -291,22 +264,7 @@ struct HistoryContactFragment: View {
 										Button(action: {
 											telecomManager.doCallOrJoinConf(address: historyModel.addressLinphone, isVideo: true)
 										}, label: {
-											VStack {
-												HStack(alignment: .center) {
-													Image("video-camera")
-														.renderingMode(.template)
-														.resizable()
-														.foregroundStyle(Color.grayMain2c600)
-														.frame(width: 25, height: 25)
-												}
-												.padding(16)
-												.background(Color.grayMain2c200)
-												.cornerRadius(40)
-												
-												Text("contact_video_call_action")
-													.default_text_style(styleSize: 14)
-													.frame(minWidth: 80)
-											}
+											TelreiAction(icon: "video-camera", title: "contact_video_call_action")
 										})
 									}
 								} else {
@@ -324,22 +282,7 @@ struct HistoryContactFragment: View {
 											}
 										}
 									}, label: {
-										VStack {
-											HStack(alignment: .center) {
-												Image("video-conference")
-													.renderingMode(.template)
-													.resizable()
-													.foregroundStyle(Color.grayMain2c600)
-													.frame(width: 25, height: 25)
-											}
-											.padding(16)
-											.background(Color.grayMain2c200)
-											.cornerRadius(40)
-											
-											Text("meeting_waiting_room_join")
-												.default_text_style(styleSize: 14)
-												.frame(minWidth: 80)
-										}
+										TelreiAction(icon: "video-conference", title: "meeting_waiting_room_join")
 									})
 								}
 								
@@ -349,22 +292,7 @@ struct HistoryContactFragment: View {
 									Button(action: {
 										historyListViewModel.displayChatRoomFromCallLog(historyModel: historyModel)
 									}, label: {
-										VStack {
-											HStack(alignment: .center) {
-												Image("chat-teardrop-text")
-													.renderingMode(.template)
-													.resizable()
-													.foregroundStyle(Color.grayMain2c600)
-													.frame(width: 25, height: 25)
-											}
-											.padding(16)
-											.background(Color.grayMain2c200)
-											.cornerRadius(40)
-											
-											Text("contact_message_action")
-												.default_text_style(styleSize: 14)
-												.frame(minWidth: 80)
-										}
+										TelreiAction(icon: "chat-teardrop-text", title: "contact_message_action")
 									})
 								}
 								
@@ -373,7 +301,7 @@ struct HistoryContactFragment: View {
 							.padding(.top, 20)
 							.padding(.bottom, 10)
 							.frame(maxWidth: .infinity)
-							.background(Color.gray100)
+							.background(Color.clear)
 							
 							VStack(spacing: 0) {
 								let callLogsFilter = historyListViewModel.callLogsTmp.filter({ $0.address == historyModel.address })
@@ -427,8 +355,7 @@ struct HistoryContactFragment: View {
 									.frame(maxHeight: 65)
 								}
 							}
-							.background(.white)
-							.cornerRadius(15)
+							.telreiGlass(20)
 							.padding(.all)
 						}
 						.frame(maxWidth: SharedMainViewModel.shared.maxWidth)
@@ -436,9 +363,9 @@ struct HistoryContactFragment: View {
 					.frame(maxWidth: .infinity)
 					.padding(.top, 2)
 				}
-				.background(Color.gray100)
+				.background(Color.clear)
 			}
-			.background(.white)
+			.background(SignalBackground())
 			.navigationBarHidden(true)
 			.onRotate { newOrientation in
 				orientation = newOrientation

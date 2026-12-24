@@ -43,8 +43,7 @@ class PermissionManager: ObservableObject {
 			
 			dispatchGroup.enter()
 			self.microphoneRequestPermission()
-			self.photoLibraryRequestPermission()
-			self.cameraRequestPermission()
+			// Telrei: calls and texts only, so no photo or camera question
 			self.contactsRequestPermission(group: dispatchGroup)
 			
 			dispatchGroup.notify(queue: .main) {

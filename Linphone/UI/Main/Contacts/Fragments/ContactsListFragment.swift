@@ -80,19 +80,25 @@ struct ContactRow: View {
 						.padding(.trailing, 10)
 				}
 				
-				Avatar(contactAvatarModel: contactAvatarModel, avatarSize: 50)
+				Avatar(contactAvatarModel: contactAvatarModel, avatarSize: 44)
 				
 				Text(contactAvatarModel.name)
-					.default_text_style(styleSize: 16)
+					.font(.telreiSemi(16))
+					.foregroundStyle(Color.telreiText)
+					.lineLimit(1)
 					.frame(maxWidth: .infinity, alignment: .leading)
-					.foregroundStyle(Color.orangeMain500)
+					.padding(.leading, 6)
 			}
 		}
 		.frame(height: 50)
 		.buttonStyle(.borderless)
-		.listRowInsets(EdgeInsets(top: 6, leading: 20, bottom: 6, trailing: 20))
-		.listRowSeparator(.hidden)
-		.background(.white)
+		.padding(.vertical, 9)
+		.padding(.horizontal, 16)
+		.overlay(alignment: .bottom) {
+			Color.telreiLine.frame(height: 1)
+		}
+		.contentShape(Rectangle())
+		.telreiRow()
 		.onTapGesture {
             if SharedMainViewModel.shared.indexView == 0 {
                 withAnimation {

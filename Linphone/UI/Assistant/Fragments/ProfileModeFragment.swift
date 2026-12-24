@@ -31,11 +31,6 @@ struct ProfileModeFragment: View {
 			ScrollView(.vertical) {
 				VStack {
 					ZStack {
-						Image("mountain")
-							.resizable()
-							.scaledToFill()
-							.frame(width: geometry.size.width, height: 100)
-							.clipped()
 						Text("Personnalize your profil mode")
 							.default_text_style_white_800(styleSize: 20)
 							.padding(.top, -10)

@@ -284,7 +284,7 @@ struct ThirdPartySipAccountLoginFragment: View {
                 }
                 .padding(.top, 10)
                 .padding(.bottom, 10)
-                .background(.white)
+                .background(Color.telreiPanel)
                 .onTapGesture {
                     withAnimation {
                         advancedSettingsIsOpen.toggle()
@@ -303,7 +303,7 @@ struct ThirdPartySipAccountLoginFragment: View {
                             .frame(height: 25)
                             .padding(.horizontal, 20)
                             .padding(.vertical, 15)
-                            .background(.white)
+                            .background(Color.telreiPanel)
                             .cornerRadius(60)
                             .overlay(
                                 RoundedRectangle(cornerRadius: 60)
@@ -325,7 +325,7 @@ struct ThirdPartySipAccountLoginFragment: View {
                             .frame(height: 25)
                             .padding(.horizontal, 20)
                             .padding(.vertical, 15)
-                            .background(.white)
+                            .background(Color.telreiPanel)
                             .cornerRadius(60)
                             .overlay(
                                 RoundedRectangle(cornerRadius: 60)
@@ -362,7 +362,7 @@ struct ThirdPartySipAccountLoginFragment: View {
 							.frame(height: 25)
 							.padding(.horizontal, 20)
 							.padding(.vertical, 15)
-							.background(.white)
+							.background(Color.telreiPanel)
 							.cornerRadius(60)
 							.overlay(
 								RoundedRectangle(cornerRadius: 60)
@@ -399,11 +399,6 @@ struct ThirdPartySipAccountLoginFragment: View {
 			.padding(.horizontal)
 			.padding(.bottom)
 			
-			Image("mountain2")
-				.resizable()
-				.scaledToFill()
-				.frame(width: geometry.size.width, height: 60)
-				.clipped()
 		}
 		.frame(minHeight: geometry.size.height)
 		.padding(.bottom, keyboard.currentHeight)

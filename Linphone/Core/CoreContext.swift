@@ -345,6 +345,7 @@ class CoreContext: ObservableObject {
 								NSLog("TELREI_LOOKUP %@ -> %@", domain, server.map { "\($0.host):\($0.port)" } ?? "nothing")
 							}
 						}
+						TelreiDemo.start()
 #endif
 					}
 				} else {

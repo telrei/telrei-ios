@@ -73,7 +73,7 @@ struct RecordingsListFragment: View {
 	func innerView() -> some View {
 		VStack(spacing: 1) {
 			Rectangle()
-				.foregroundColor(Color.orangeMain500)
+				.foregroundColor(Color.telreiPanel)
 				.edgesIgnoringSafeArea(.top)
 				.frame(height: 0)
 			
@@ -104,7 +104,7 @@ struct RecordingsListFragment: View {
 			.frame(height: 50)
 			.padding(.horizontal)
 			.padding(.bottom, 4)
-			.background(.white)
+			.background(Color.telreiPanel)
 			
 			ScrollView {
 				VStack(spacing: 0) {
@@ -157,7 +157,7 @@ struct RecordingsListFragment: View {
 								}
 								.frame(height: 60)
 								.padding(20)
-								.background(.white)
+								.background(Color.telreiPanel)
 								.clipShape(RoundedRectangle(cornerRadius: 10))
 								.shadow(color: .gray.opacity(0.4), radius: 4)
 								.onLongPressGesture(minimumDuration: 0.3) {
@@ -176,7 +176,7 @@ struct RecordingsListFragment: View {
 				VStack {
 					if recordingsListViewModel.recordings.count == 0 {
 						Spacer()
-						Image("illus-belledonne")
+						Image("telrei-logo")
 							.resizable()
 							.scaledToFit()
 							.clipped()

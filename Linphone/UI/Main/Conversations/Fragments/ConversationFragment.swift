@@ -121,7 +121,7 @@ struct ConversationFragment: View {
 			GeometryReader { geometry in
 				if #available(iOS 16.0, *), idiom != .pad {
 					innerView(geometry: geometry)
-						.background(.white)
+						.background(SignalBackground())
 						.navigationBarHidden(true)
 						.onRotate { newOrientation in
 							orientation = newOrientation
@@ -210,10 +210,10 @@ struct ConversationFragment: View {
 								.environmentObject(conversationViewModel)
 								.edgesIgnoringSafeArea(.all)
 						}
-						.background(Color.gray100.ignoresSafeArea(.keyboard))
+						.background(Color.gray100.ignoresSafeArea())
 				} else {
 					innerView(geometry: geometry)
-						.background(.white)
+						.background(SignalBackground())
 						.navigationBarHidden(true)
 						.onRotate { newOrientation in
 							orientation = newOrientation
@@ -271,7 +271,7 @@ struct ConversationFragment: View {
 							ImagePicker(selectedMedia: self.$conversationViewModel.mediasToSend)
 								.environmentObject(conversationViewModel)
 						}
-						.background(Color.gray100.ignoresSafeArea(.keyboard))
+						.background(Color.gray100.ignoresSafeArea())
 				}
 			}
 			.onChange(of: scenePhase) { newPhase in
@@ -319,7 +319,7 @@ struct ConversationFragment: View {
 			VStack(spacing: 1) {
 				if SharedMainViewModel.shared.displayedConversation != nil || cachedConversation != nil {
 					Rectangle()
-						.foregroundColor(Color.orangeMain500)
+						.foregroundColor(Color.clear)
 						.edgesIgnoringSafeArea(.top)
 						.frame(height: 0)
 					
@@ -345,12 +345,13 @@ struct ConversationFragment: View {
 									}
 							}
 							
-							Avatar(contactAvatarModel: SharedMainViewModel.shared.displayedConversation?.avatarModel ?? cachedConversation!.avatarModel, avatarSize: 50)
+							Avatar(contactAvatarModel: SharedMainViewModel.shared.displayedConversation?.avatarModel ?? cachedConversation!.avatarModel, avatarSize: 42)
 								.padding(.top, 4)
 							
 							VStack(spacing: 1) {
-								Text(SharedMainViewModel.shared.displayedConversation?.subject ?? cachedConversation!.subject)
-									.default_text_style(styleSize: 16)
+								Text(verbatim: (SharedMainViewModel.shared.displayedConversation?.subject ?? cachedConversation!.subject).telreiNumber)
+									.font(.telreiTitle(17))
+									.foregroundStyle(Color.telreiText)
 									.frame(maxWidth: .infinity, alignment: .leading)
 									.padding(.top, 4)
 									.lineLimit(1)
@@ -400,7 +401,7 @@ struct ConversationFragment: View {
 									}
 								}
 							}
-							.background(.white)
+							.contentShape(Rectangle())
 							.onTapGesture {
 								withAnimation {
 									isShowInfoConversationFragment = true
@@ -563,7 +564,9 @@ struct ConversationFragment: View {
 						.frame(height: 50)
 						.padding(.horizontal)
 						.padding(.bottom, 4)
-						.background(.white)
+						.overlay(alignment: .bottom) {
+							Color.telreiEdge.frame(height: 1)
+						}
 					} else {
 						HStack {
 							Image("caret-left")
@@ -625,7 +628,9 @@ struct ConversationFragment: View {
 						.frame(height: 50)
 						.padding(.horizontal)
 						.padding(.bottom, 4)
-						.background(.white)
+						.overlay(alignment: .bottom) {
+							Color.telreiEdge.frame(height: 1)
+						}
 					}
 					
 					if #available(iOS 16.0, *) {
@@ -877,7 +882,7 @@ struct ConversationFragment: View {
 											ForEach(conversationViewModel.mediasToSend, id: \.id) { attachment in
 												ZStack {
 													Rectangle()
-														.fill(Color(.white))
+														.fill(Color.telreiPanel)
 														.frame(width: 100, height: 100)
 													
 													VStack {
@@ -925,7 +930,7 @@ struct ConversationFragment: View {
 																		.resizable()
 																		.foregroundStyle(Color.orangeMain500)
 																		.padding(4)
-																		.background(.white)
+																		.background(Color.telreiPanel)
 																		.cornerRadius(12.5)
 																		.frame(width: 20, height: 20)
 																		.padding(4)
@@ -1123,23 +1128,6 @@ struct ConversationFragment: View {
 						
 						HStack(spacing: 0) {
 							if !voiceRecordingInProgress {
-								Button {
-									withAnimation {
-										areFilePickersOpen.toggle()
-									}
-								} label: {
-									Image(areFilePickersOpen ? "x" : "paperclip")
-										.renderingMode(.template)
-										.resizable()
-										.foregroundStyle(conversationViewModel.maxMediaCount <= conversationViewModel.mediasToSend.count || mediasIsLoading ? Color.grayMain2c300 : Color.grayMain2c500)
-										.frame(width: 28, height: 28, alignment: .leading)
-										.padding(.all, 6)
-										.padding(.top, 4)
-										.disabled(conversationViewModel.maxMediaCount <= conversationViewModel.mediasToSend.count || mediasIsLoading)
-										.animation(.none, value: areFilePickersOpen)
-								}
-								.padding(.horizontal, isMessageTextFocused ? 0 : 2)
-								
 								HStack {
 									if #available(iOS 16.0, *) {
 										TextField("conversation_text_field_hint", text: $messageText, axis: .vertical)
@@ -1178,17 +1166,7 @@ struct ConversationFragment: View {
 									
 									if conversationViewModel.messageToEdit == nil {
 										if messageText.isEmpty && conversationViewModel.mediasToSend.isEmpty {
-											Button {
-												voiceRecordingInProgress = true
-											} label: {
-												Image("microphone")
-													.renderingMode(.template)
-													.resizable()
-													.foregroundStyle(Color.grayMain2c500)
-													.frame(width: 28, height: 28, alignment: .leading)
-													.padding(.all, 6)
-													.padding(.top, 4)
-											}
+											TelreiSendIcon(on: false)
 										} else {
 											Button {
 												if conversationViewModel.displayedConversationHistorySize > 1 {
@@ -1204,14 +1182,7 @@ struct ConversationFragment: View {
 													conversationViewModel.sendMessage(messageText: messageTextTmp)
 												}
 											} label: {
-												Image("paper-plane-tilt")
-													.renderingMode(.template)
-													.resizable()
-													.foregroundStyle(Color.orangeMain500)
-													.frame(width: 28, height: 28, alignment: .leading)
-													.padding(.all, 6)
-													.padding(.top, 4)
-													.rotationEffect(.degrees(45))
+												TelreiSendIcon(on: true)
 											}
 											.padding(.trailing, 4)
 										}
@@ -1242,12 +1213,12 @@ struct ConversationFragment: View {
 								.padding(.trailing, 5)
 								.padding(.vertical, 6)
 								.frame(maxWidth: .infinity, minHeight: 55)
-								.background(.white)
+								.background(Color(hex: "#EE0B1F47"))
 								.cornerRadius(30)
 								.overlay(
 									RoundedRectangle(cornerRadius: 30)
 										.inset(by: 0.5)
-										.stroke(Color.gray200, lineWidth: 1.5)
+										.stroke(isMessageTextFocused ? Color.telreiBlue : Color.telreiEdge, lineWidth: 1)
 								)
 								.padding(.horizontal, 4)
 							} else {
@@ -1260,7 +1231,6 @@ struct ConversationFragment: View {
 						.padding(.top, 12)
 						.padding(.bottom, geometry.safeAreaInsets.bottom > 0 ? (isMessageTextFocused ? 12 : 0) : 12)
 						.padding(.horizontal, 10)
-						.background(Color.gray100)
 					}
 				}
 			}
@@ -1288,7 +1258,7 @@ struct ConversationFragment: View {
 												.default_text_style(styleSize: iconSize > 50 ? 50 : iconSize)
 										}
 										.padding(.horizontal, 8)
-										.background(conversationViewModel.selectedMessage?.message.ownReaction == "👍" ? Color.gray200 : .white)
+										.background(conversationViewModel.selectedMessage?.message.ownReaction == "👍" ? Color.gray200 : Color.telreiPanel)
 										.cornerRadius(10)
 										
 										Button {
@@ -1298,7 +1268,7 @@ struct ConversationFragment: View {
 												.default_text_style(styleSize: iconSize > 50 ? 50 : iconSize)
 										}
 										.padding(.horizontal, 8)
-										.background(conversationViewModel.selectedMessage?.message.ownReaction == "❤️" ? Color.gray200 : .white)
+										.background(conversationViewModel.selectedMessage?.message.ownReaction == "❤️" ? Color.gray200 : Color.telreiPanel)
 										.cornerRadius(10)
 										
 										Button {
@@ -1308,7 +1278,7 @@ struct ConversationFragment: View {
 												.default_text_style(styleSize: iconSize > 50 ? 50 : iconSize)
 										}
 										.padding(.horizontal, 8)
-										.background(conversationViewModel.selectedMessage?.message.ownReaction == "😂" ? Color.gray200 : .white)
+										.background(conversationViewModel.selectedMessage?.message.ownReaction == "😂" ? Color.gray200 : Color.telreiPanel)
 										.cornerRadius(10)
 										
 										Button {
@@ -1318,7 +1288,7 @@ struct ConversationFragment: View {
 												.default_text_style(styleSize: iconSize > 50 ? 50 : iconSize)
 										}
 										.padding(.horizontal, 8)
-										.background(conversationViewModel.selectedMessage?.message.ownReaction == "😮" ? Color.gray200 : .white)
+										.background(conversationViewModel.selectedMessage?.message.ownReaction == "😮" ? Color.gray200 : Color.telreiPanel)
 										.cornerRadius(10)
 										
 										Button {
@@ -1328,7 +1298,7 @@ struct ConversationFragment: View {
 												.default_text_style(styleSize: iconSize > 50 ? 50 : iconSize)
 										}
 										.padding(.horizontal, 8)
-										.background(conversationViewModel.selectedMessage?.message.ownReaction == "😢" ? Color.gray200 : .white)
+										.background(conversationViewModel.selectedMessage?.message.ownReaction == "😢" ? Color.gray200 : Color.telreiPanel)
 										.cornerRadius(10)
 										
 										Button {
@@ -1348,7 +1318,7 @@ struct ConversationFragment: View {
 									}
 									.padding(.vertical, 5)
 									.padding(.horizontal, 10)
-									.background(.white)
+									.background(Color.telreiPanel)
 									.cornerRadius(20)
 									
 									if !conversationViewModel.selectedMessage!.message.isOutgoing {
@@ -1550,7 +1520,7 @@ struct ConversationFragment: View {
 									}
 									.frame(maxWidth: geometry.size.width / 1.5)
 									.padding(.vertical, 8)
-									.background(.white)
+									.background(Color.telreiPanel)
 									.cornerRadius(20)
 									
 									if !conversationViewModel.selectedMessage!.message.isOutgoing {
@@ -1767,7 +1737,7 @@ struct ImdnOrReactionsSheet: View {
 							.disabled(!participant.isMe)
 							.padding(.horizontal)
 							.buttonStyle(.borderless)
-							.background(.white)
+							.background(Color.telreiPanel)
 						}
 					}
 				}
@@ -1784,7 +1754,7 @@ struct ImdnOrReactionsSheet: View {
 			isImdnOrReactionsSheetVisible = true
 		}
 		.padding(.top)
-		.background(.white)
+		.background(Color.telreiPanel)
 	}
 }
 
@@ -1903,7 +1873,7 @@ struct VoiceRecorderPlayer: View {
 					}
 				)
 				.padding(10)
-				.background(.white)
+				.background(Color.telreiPanel)
 				.clipShape(RoundedRectangle(cornerRadius: 25))
 				
 				ZStack(alignment: .leading) {
@@ -1950,7 +1920,7 @@ struct VoiceRecorderPlayer: View {
 							}
 						)
 						.padding(8)
-						.background(.white)
+						.background(Color.telreiPanel)
 						.clipShape(RoundedRectangle(cornerRadius: 25))
 						
 						Spacer()
@@ -1969,7 +1939,7 @@ struct VoiceRecorderPlayer: View {
 								.padding(.horizontal, 5)
 						}
 						.padding(8)
-						.background(.white)
+						.background(Color.telreiPanel)
 						.clipShape(RoundedRectangle(cornerRadius: 25))
 					}
 					.padding(.horizontal, 10)

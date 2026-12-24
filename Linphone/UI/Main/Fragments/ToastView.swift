@@ -515,7 +515,7 @@ struct ToastView: View {
 					}
 				}
 				.frame(maxWidth: .infinity)
-				.background(.white)
+				.background(Color.telreiPanel)
 				.cornerRadius(50)
 				.overlay(
 					RoundedRectangle(cornerRadius: 50)

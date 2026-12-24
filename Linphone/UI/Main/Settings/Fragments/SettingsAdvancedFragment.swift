@@ -34,7 +34,7 @@ struct SettingsAdvancedFragment: View {
 		ZStack {
 			VStack(spacing: 1) {
 				Rectangle()
-					.foregroundColor(Color.orangeMain500)
+					.foregroundColor(Color.telreiPanel)
 					.edgesIgnoringSafeArea(.top)
 					.frame(height: 0)
 				
@@ -63,7 +63,7 @@ struct SettingsAdvancedFragment: View {
 				.frame(height: 50)
 				.padding(.horizontal)
 				.padding(.bottom, 4)
-				.background(.white)
+				.background(Color.telreiPanel)
 				
 				ScrollView {
 					VStack(spacing: 0) {
@@ -126,7 +126,7 @@ struct SettingsAdvancedFragment: View {
 						}
 						.padding(.vertical, 20)
 						.padding(.horizontal, 20)
-						.background(.white)
+						.background(Color.telreiPanel)
 						.cornerRadius(15)
 						.background(Color.gray100)
 						
@@ -230,7 +230,7 @@ struct SettingsAdvancedFragment: View {
 								.padding(.vertical, 30)
 								.padding(.horizontal, 20)
 							}
-							.background(.white)
+							.background(Color.telreiPanel)
 							.cornerRadius(15)
 						 	.padding(.horizontal, 20)
 							.zIndex(-1)

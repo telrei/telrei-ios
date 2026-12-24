@@ -46,7 +46,7 @@ struct StartCallFragment: View {
 	
 	
 	@FocusState var isSearchFieldFocused: Bool
-	@State private var delayedColor = Color.white
+	@State private var delayedColor = Color.telreiPanel
 	
 	var resetCallView: () -> Void
 	
@@ -146,7 +146,7 @@ struct StartCallFragment: View {
 				.frame(height: 50)
 				.padding(.horizontal)
 				.padding(.bottom, 4)
-				.background(.white)
+				.background(Color.telreiPanel)
 				
 				VStack(spacing: 0) {
 					if callViewModel.isTransferInsteadCall {
@@ -265,7 +265,7 @@ struct StartCallFragment: View {
 								.cornerRadius(40)
 								
 								Text("history_call_start_create_group_call")
-									.foregroundStyle(.black)
+									.foregroundStyle(Color.telreiText)
 									.default_text_style_800(styleSize: 16)
 								
 								Spacer()
@@ -280,7 +280,7 @@ struct StartCallFragment: View {
 						.padding(.vertical, 10)
 						.padding(.horizontal, 20)
 						.background(
-							LinearGradient(gradient: Gradient(colors: [.grayMain2c100, .white]), startPoint: .leading, endPoint: .trailing)
+							LinearGradient(gradient: Gradient(colors: [.grayMain2c100, .telreiPanel]), startPoint: .leading, endPoint: .trailing)
 								.padding(.vertical, 10)
 								.padding(.horizontal, 40)
 						)
@@ -391,7 +391,7 @@ struct StartCallFragment: View {
 				}
 				.frame(maxWidth: .infinity)
 			}
-			.background(.white)
+			.background(Color.telreiPanel)
 			
 			if isShowSipAddressesPopup && contactAvatarModel != nil && (!contactAvatarModel!.addresses.isEmpty || !contactAvatarModel!.phoneNumbersWithLabel.isEmpty) {
 				VStack(alignment: .leading) {
@@ -415,10 +415,10 @@ struct StartCallFragment: View {
 						HStack {
 							HStack {
 								VStack {
-									Text(String(localized: "sip_address") + ":")
+									Text("telrei_extension")
 										.default_text_style_700(styleSize: 14)
 										.frame(maxWidth: .infinity, alignment: .leading)
-									Text(contactAvatarModel!.addresses[index].dropFirst(4))
+									Text(verbatim: contactAvatarModel!.addresses[index].telreiShort)
 										.default_text_style(styleSize: 14)
 										.frame(maxWidth: .infinity, alignment: .leading)
 										.lineLimit(1)
@@ -429,7 +429,7 @@ struct StartCallFragment: View {
 							.padding(.vertical, 15)
 							.padding(.horizontal, 10)
 						}
-						.background(.white)
+						.background(Color.telreiPanel)
 						.onTapGesture {
 							do {
 								let addr = try Factory.Instance.createAddress(addr: contactAvatarModel!.addresses[index])
@@ -484,7 +484,7 @@ struct StartCallFragment: View {
 							.padding(.vertical, 15)
 							.padding(.horizontal, 10)
 						}
-						.background(.white)
+						.background(Color.telreiPanel)
 						.onTapGesture {
 							CoreContext.shared.doOnCoreQueue { core in
 								if let addr = core.interpretUrl(url: contactAvatarModel!.phoneNumbersWithLabel[index].phoneNumber, applyInternationalPrefix: LinphoneUtils.applyInternationalPrefix(core: core)) {
@@ -525,7 +525,7 @@ struct StartCallFragment: View {
 				}
 				.padding(.horizontal, 20)
 				.padding(.vertical, 20)
-				.background(.white)
+				.background(Color.telreiPanel)
 				.cornerRadius(20)
 				.frame(maxHeight: .infinity)
 				.shadow(color: Color.orangeMain500, radius: 0, x: 0, y: 2)
@@ -619,7 +619,7 @@ struct StartCallFragment: View {
 	func delayColorDismiss() {
 		Task {
 			try? await Task.sleep(nanoseconds: 80_000_000)
-			delayedColor = .white
+			delayedColor = .telreiPanel
 		}
 	}
 	

@@ -49,6 +49,8 @@ struct LoginFragment: View {
 	var body: some View {
 		NavigationView {
 			ZStack {
+				SignalBackground(image: "telrei-signal")
+				
 				GeometryReader { geometry in
 					if #available(iOS 16.4, *) {
 						ScrollView(.vertical) {
@@ -127,171 +129,189 @@ struct LoginFragment: View {
 		.navigationViewStyle(StackNavigationViewStyle())
 	}
 	
+	private var canSignIn: Bool {
+		!accountLoginViewModel.username.isEmpty && !accountLoginViewModel.passwd.isEmpty && !accountLoginViewModel.domain.isEmpty
+	}
+	
+	private func signIn() {
+		guard canSignIn else { return }
+		isNameFocused = false
+		isPasswordFocused = false
+		isDomainFocused = false
+		coreContext.loggingInProgress = true
+		accountLoginViewModel.login()
+	}
+	
 	func innerScrollView(geometry: GeometryProxy) -> some View {
-		VStack {
-			ZStack {
-				HStack {
-					if isShowBack {
-						Image("caret-left")
-							.renderingMode(.template)
-							.resizable()
-							.foregroundStyle(Color.grayMain2c500)
-							.frame(width: 25, height: 25)
-							.padding(.all, 10)
-							.onTapGesture {
-								withAnimation {
-									onBackPressed?()
-								}
-							}
-					} else {
-						Color.clear
-							.frame(width: 25, height: 25)
-							.padding(.all, 10)
-					}
-
-					Spacer()
-					
+		let isTyping = keyboard.currentHeight > 0
+		let isShort = geometry.size.height < 700
+		
+		return VStack(spacing: 0) {
+			HStack {
+				if isShowBack {
 					Button {
 						withAnimation {
-							isShowHelpFragment = true
+							onBackPressed?()
 						}
 					} label: {
-						HStack {
-							Image("question")
-								.renderingMode(.template)
-								.resizable()
-								.foregroundStyle(Color.grayMain2c500)
-								.frame(width: 20, height: 20)
-							
-							Text("help_title")
-								.foregroundStyle(Color.grayMain2c500)
-								.default_text_style_orange_600(styleSize: 15)
-								.frame(height: 35)
-						}
-						.padding(.horizontal, 20)
+						TelreiRoundIcon(icon: "caret-left")
 					}
 				}
-
-				Text(verbatim: "Telrei")
-					.default_text_style_800(styleSize: 20)
-			}
-			.frame(width: geometry.size.width)
-			.padding(.top, 10)
-			.padding(.bottom, 20)
-			
-			VStack(alignment: .leading) {
-				Text(String(localized: "telrei_extension")+"*")
-					.default_text_style_700(styleSize: 15)
-					.padding(.bottom, -5)
-				
-				TextField("telrei_extension", text: $accountLoginViewModel.username)
-					.default_text_style(styleSize: 15)
-					.disableAutocorrection(true)
-					.autocapitalization(.none)
-					.frame(height: 25)
-					.padding(.horizontal, 20)
-					.padding(.vertical, 15)
-					.cornerRadius(60)
-					.overlay(
-						RoundedRectangle(cornerRadius: 60)
-							.inset(by: 0.5)
-							.stroke(isNameFocused ? Color.orangeMain500 : Color.gray200, lineWidth: 1)
-					)
-					.padding(.bottom)
-					.focused($isNameFocused)
-				
-				Text(String(localized: "password")+"*")
-					.default_text_style_700(styleSize: 15)
-					.padding(.bottom, -5)
-				
-				ZStack(alignment: .trailing) {
-					Group {
-						if isSecured {
-							SecureField("password", text: $accountLoginViewModel.passwd)
-								.default_text_style(styleSize: 15)
-								.frame(height: 25)
-								.focused($isPasswordFocused)
-						} else {
-							TextField("password", text: $accountLoginViewModel.passwd)
-								.default_text_style(styleSize: 15)
-								.disableAutocorrection(true)
-								.autocapitalization(.none)
-								.frame(height: 25)
-								.focused($isPasswordFocused)
-						}
-					}
-					
-					Button(action: {
-						isSecured.toggle()
-					}, label: {
-						Image(self.isSecured ? "eye-slash" : "eye")
-							.renderingMode(.template)
-							.resizable()
-							.foregroundStyle(Color.grayMain2c500)
-							.frame(width: 20, height: 20)
-					})
-				}
-				.padding(.horizontal, 20)
-				.padding(.vertical, 15)
-				.cornerRadius(60)
-				.overlay(
-					RoundedRectangle(cornerRadius: 60)
-						.inset(by: 0.5)
-						.stroke(isPasswordFocused ? Color.orangeMain500 : Color.gray200, lineWidth: 1)
-				)
-				.padding(.bottom)
-				
-				Text(String(localized: "telrei_domain")+"*")
-					.default_text_style_700(styleSize: 15)
-					.padding(.bottom, -5)
-				
-				TextField("yourcompany.telrei.com", text: $accountLoginViewModel.domain)
-					.default_text_style(styleSize: 15)
-					.disableAutocorrection(true)
-					.autocapitalization(.none)
-					.keyboardType(.URL)
-					.frame(height: 25)
-					.padding(.horizontal, 20)
-					.padding(.vertical, 15)
-					.cornerRadius(60)
-					.overlay(
-						RoundedRectangle(cornerRadius: 60)
-							.inset(by: 0.5)
-							.stroke(isDomainFocused ? Color.orangeMain500 : Color.gray200, lineWidth: 1)
-					)
-					.padding(.bottom)
-					.focused($isDomainFocused)
-				
-				Button(action: {
-					coreContext.loggingInProgress = true
-					self.accountLoginViewModel.login()
-				}, label: {
-					Text("assistant_account_login")
-						.default_text_style_white_600(styleSize: 20)
-						.frame(height: 35)
-						.frame(maxWidth: .infinity)
-				})
-				.padding(.horizontal, 20)
-				.padding(.vertical, 10)
-				.background((accountLoginViewModel.username.isEmpty || accountLoginViewModel.passwd.isEmpty || accountLoginViewModel.domain.isEmpty) ? Color.orangeMain100 : Color.orangeMain500)
-				.cornerRadius(60)
-				.disabled(accountLoginViewModel.username.isEmpty || accountLoginViewModel.passwd.isEmpty || accountLoginViewModel.domain.isEmpty)
-				.padding(.bottom)
 				
 				Spacer()
+				
+				Button {
+					withAnimation {
+						isShowHelpFragment = true
+					}
+				} label: {
+					Text("help_title")
+						.font(.telreiSemi(15))
+						.foregroundStyle(Color(hex: "#C0D1EE"))
+						.padding(.horizontal, 6)
+						.frame(height: 42)
+				}
 			}
-			.frame(maxWidth: SharedMainViewModel.shared.maxWidth)
 			.padding(.horizontal, 20)
-			.padding(.bottom)
+			.padding(.top, 4)
 			
-			Image("mountain2")
-				.resizable()
-				.scaledToFill()
-				.frame(width: geometry.size.width, height: 60)
-				.clipped()
+			if !isTyping {
+				Spacer(minLength: 0)
+			}
+			
+			VStack(spacing: 0) {
+				TelreiLogo(width: isTyping || isShort ? 150 : 232)
+				
+				if !isTyping {
+					Text("telrei_tagline_1")
+						.font(.telreiTitle(isShort ? 17 : 20))
+						.foregroundStyle(Color.telreiText)
+						.padding(.top, isShort ? 8 : 18)
+					Text("telrei_tagline_2")
+						.font(.telreiTitle(isShort ? 25 : 30))
+						.tracking(-0.6)
+						.foregroundStyle(LinearGradient.telreiTagline)
+						.lineLimit(1)
+						.minimumScaleFactor(0.7)
+					SignalSweep(width: 262)
+				}
+			}
+			.padding(.horizontal, 20)
+			
+			VStack(alignment: .leading, spacing: 0) {
+				Text("assistant_account_login")
+					.font(.telreiSemi(24))
+					.foregroundStyle(Color.telreiText)
+				
+				fieldLabel("telrei_extension")
+				TextField("", text: $accountLoginViewModel.username, prompt: Text(verbatim: "201").foregroundColor(Color.gray300))
+					.textContentType(.username)
+					.keyboardType(.asciiCapable)
+					.disableAutocorrection(true)
+					.textInputAutocapitalization(.never)
+					.submitLabel(.next)
+					.focused($isNameFocused)
+					.onSubmit { isPasswordFocused = true }
+					.telreiField(focused: isNameFocused)
+					.accessibilityIdentifier("login_extension")
+				
+				fieldLabel("password")
+				HStack(spacing: 8) {
+					Group {
+						if isSecured {
+							SecureField("", text: $accountLoginViewModel.passwd)
+						} else {
+							TextField("", text: $accountLoginViewModel.passwd)
+								.keyboardType(.asciiCapable)
+						}
+					}
+					.textContentType(.password)
+					.disableAutocorrection(true)
+					.textInputAutocapitalization(.never)
+					.submitLabel(.next)
+					.focused($isPasswordFocused)
+					.onSubmit { isDomainFocused = true }
+					.accessibilityIdentifier("login_password")
+					
+					Button {
+						isSecured.toggle()
+					} label: {
+						Image(isSecured ? "eye-slash" : "eye")
+							.renderingMode(.template)
+							.resizable()
+							.foregroundStyle(Color.telreiSoft)
+							.frame(width: 21, height: 21)
+							.frame(width: 34, height: 44)
+							.contentShape(Rectangle())
+					}
+					.accessibilityLabel(Text("telrei_show_password"))
+				}
+				.telreiField(focused: isPasswordFocused)
+				
+				fieldLabel("telrei_company_domain")
+				TextField("", text: $accountLoginViewModel.domain, prompt: Text(verbatim: "yourcompany.telrei.com").foregroundColor(Color.gray300))
+					.keyboardType(.URL)
+					.disableAutocorrection(true)
+					.textInputAutocapitalization(.never)
+					.submitLabel(.go)
+					.focused($isDomainFocused)
+					.onSubmit { signIn() }
+					.telreiField(focused: isDomainFocused)
+					.accessibilityIdentifier("login_domain")
+				
+				Button {
+					signIn()
+				} label: {
+					Text("assistant_account_login")
+						.font(.telreiSemi(17))
+						.foregroundStyle(Color.telreiText)
+						.frame(maxWidth: .infinity)
+						.frame(height: 52)
+						.background(Capsule().fill(Color.telreiBlue))
+						.shadow(color: Color.telreiBlue.opacity(0.35), radius: 13, y: 8)
+				}
+				.buttonStyle(TelreiPressStyle())
+				.disabled(!canSignIn)
+				.opacity(canSignIn ? 1 : 0.55)
+				.padding(.top, 22)
+				.accessibilityIdentifier("login_button")
+				
+				HStack(spacing: 7) {
+					Image("lock-simple")
+						.renderingMode(.template)
+						.resizable()
+						.frame(width: 15, height: 15)
+					Text("telrei_every_call_encrypted")
+						.font(.telreiBody(13))
+				}
+				.foregroundStyle(Color.telreiSoft)
+				.frame(maxWidth: .infinity)
+				.padding(.top, 15)
+			}
+			.padding(.horizontal, 20)
+			.padding(.top, 22)
+			.padding(.bottom, 18)
+			.telreiGlass()
+			.frame(maxWidth: 440)
+			.padding(.horizontal, 20)
+			.padding(.top, isTyping ? 14 : (isShort ? 14 : 26))
+			
+			Spacer(minLength: 16)
+			if !isTyping {
+				Spacer(minLength: 0)
+			}
 		}
+		.frame(maxWidth: .infinity)
 		.frame(minHeight: geometry.size.height)
 		.padding(.bottom, keyboard.currentHeight)
+	}
+	
+	private func fieldLabel(_ title: LocalizedStringKey) -> some View {
+		Text(title)
+			.font(.telreiBody(13))
+			.foregroundStyle(Color.telreiSoft)
+			.padding(.top, 14)
+			.padding(.bottom, 6)
 	}
 	
 	func acceptGeneralTerms() {

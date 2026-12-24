@@ -35,7 +35,7 @@ struct EditContactFragment: View {
 	@Binding var isShowDismissPopup: Bool
 	let isShowEditContactFragmentAddress: String
 	
-	@State private var delayedColor = Color.white
+	@State private var delayedColor = Color.telreiPanel
 	
 	@FocusState var isFirstNameFocused: Bool
 	@FocusState var isLastNameFocused: Bool
@@ -76,13 +76,13 @@ struct EditContactFragment: View {
 				} else {
 					if #available(iOS 16.0, *) {
 						Rectangle()
-							.foregroundColor(Color.orangeMain500)
+							.foregroundColor(Color.telreiPanel)
 							.edgesIgnoringSafeArea(.top)
 							.frame(height: 0)
 					} else if idiom != .pad && !(orientation == .landscapeLeft || orientation == .landscapeRight
 												 || UIScreen.main.bounds.size.width > UIScreen.main.bounds.size.height) {
 						Rectangle()
-							.foregroundColor(Color.orangeMain500)
+							.foregroundColor(Color.telreiPanel)
 							.edgesIgnoringSafeArea(.top)
 							.frame(height: 1)
 					}
@@ -155,7 +155,7 @@ struct EditContactFragment: View {
 				.frame(height: 50)
 				.padding(.horizontal)
 				.padding(.bottom, 4)
-				.background(.white)
+				.background(Color.telreiPanel)
 				
 				ScrollView {
 					VStack(spacing: 0) {
@@ -287,7 +287,7 @@ struct EditContactFragment: View {
 									.frame(height: 25)
 									.padding(.horizontal, 20)
 									.padding(.vertical, 15)
-									.background(.white)
+									.background(Color.telreiPanel)
 									.cornerRadius(60)
 									.overlay(
 										RoundedRectangle(cornerRadius: 60)
@@ -309,7 +309,7 @@ struct EditContactFragment: View {
 									.frame(height: 25)
 									.padding(.horizontal, 20)
 									.padding(.vertical, 15)
-									.background(.white)
+									.background(Color.telreiPanel)
 									.cornerRadius(60)
 									.overlay(
 										RoundedRectangle(cornerRadius: 60)
@@ -336,7 +336,7 @@ struct EditContactFragment: View {
 											.frame(height: 25)
 											.padding(.horizontal, 20)
 											.padding(.vertical, 15)
-											.background(.white)
+											.background(Color.telreiPanel)
 											.cornerRadius(60)
 											.overlay(
 												RoundedRectangle(cornerRadius: 60)
@@ -388,7 +388,7 @@ struct EditContactFragment: View {
 											.frame(height: 25)
 											.padding(.horizontal, 20)
 											.padding(.vertical, 15)
-											.background(.white)
+											.background(Color.telreiPanel)
 											.cornerRadius(60)
 											.overlay(
 												RoundedRectangle(cornerRadius: 60)
@@ -437,7 +437,7 @@ struct EditContactFragment: View {
 									.frame(height: 25)
 									.padding(.horizontal, 20)
 									.padding(.vertical, 15)
-									.background(.white)
+									.background(Color.telreiPanel)
 									.cornerRadius(60)
 									.overlay(
 										RoundedRectangle(cornerRadius: 60)
@@ -459,7 +459,7 @@ struct EditContactFragment: View {
 									.frame(height: 25)
 									.padding(.horizontal, 20)
 									.padding(.vertical, 15)
-									.background(.white)
+									.background(Color.telreiPanel)
 									.cornerRadius(60)
 									.overlay(
 										RoundedRectangle(cornerRadius: 60)
@@ -477,7 +477,7 @@ struct EditContactFragment: View {
 				}
 				.background(Color.gray100)
 			}
-			.background(.white)
+			.background(Color.telreiPanel)
 			
 			if !isShowEditContactFragment {
 				ZStack {
@@ -509,7 +509,7 @@ struct EditContactFragment: View {
 		if editContactViewModel.selectedEditFriend == nil {
 			Task {
 				try? await Task.sleep(nanoseconds: 80_000_000)
-				delayedColor = .white
+				delayedColor = .telreiPanel
 			}
 		}
 	}

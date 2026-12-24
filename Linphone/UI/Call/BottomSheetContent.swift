@@ -715,7 +715,7 @@ struct BottomSheetContent: View {
 											}
 											.buttonStyle(PressedButtonStyle(buttonSize: buttonSize))
 											.frame(width: buttonSize, height: buttonSize)
-											.background(.white)
+											.background(Color.telreiPanel)
 											.cornerRadius(40)
 											.disabled(true)
 											
@@ -989,7 +989,7 @@ struct BottomSheetContent: View {
 										}
 										.buttonStyle(PressedButtonStyle(buttonSize: buttonSize))
 										.frame(width: buttonSize, height: buttonSize)
-										.background(.white)
+										.background(Color.telreiPanel)
 										.cornerRadius(40)
 										.disabled(true)
 										

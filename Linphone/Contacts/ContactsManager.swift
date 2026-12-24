@@ -240,15 +240,18 @@ final class ContactsManager: ObservableObject {
 		return renderer.image { _ in
 			let rect = CGRect(origin: .zero, size: size)
 			
-			UIColor(Color.grayMain2c200).setFill()
+			let palette = ["#7A4FCF", "#C2562B", "#1F8A70", "#2A6FD6", "#A93E78", "#4E7D2C", "#B0453F", "#35779E"]
+			let isNumber = (firstName ?? "").allSatisfy { !$0.isLetter }
+			let seed = ((firstName ?? "") + (organization ?? "")).unicodeScalars.reduce(0) { ($0 &* 31 &+ Int($1.value)) & 0xFFFFFF }
+			UIColor(Color(hex: isNumber ? "#38558C" : palette[seed % palette.count])).setFill()
 			UIBezierPath(roundedRect: rect, cornerRadius: 10).fill()
 			
 			let paragraph = NSMutableParagraphStyle()
 			paragraph.alignment = .center
 
 			let attributes: [NSAttributedString.Key: Any] = [
-				.font: UIFont(name: "NotoSans-ExtraBold", size: 80) ?? UIFont.boldSystemFont(ofSize: 80),
-				.foregroundColor: UIColor(Color.grayMain2c600),
+				.font: UIFont(name: "Inter-SemiBold", size: 76) ?? UIFont.boldSystemFont(ofSize: 80),
+				.foregroundColor: UIColor.white,
 				.paragraphStyle: paragraph
 			]
 

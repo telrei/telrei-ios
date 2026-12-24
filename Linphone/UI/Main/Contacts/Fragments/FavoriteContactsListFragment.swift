@@ -57,11 +57,12 @@ struct FavoriteContactRow: View {
 					Avatar(contactAvatarModel: contactAvatarModel, avatarSize: 50)
 					
 					Text(contactAvatarModel.name)
-						.default_text_style(styleSize: 16)
+						.default_text_style(styleSize: 13)
+						.lineLimit(1)
 						.frame( maxWidth: .infinity, alignment: .center)
 				}
 			}
-			.background(.white)
+			.contentShape(Rectangle())
 			.onTapGesture {
 				withAnimation {
 					SharedMainViewModel.shared.displayedFriend = contactAvatarModel

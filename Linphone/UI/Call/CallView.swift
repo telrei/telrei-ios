@@ -286,6 +286,31 @@ struct CallView: View {
 	
 	@ViewBuilder
 	func innerView(geometry: GeometryProxy, isLandscape: Bool, minHeight: CGFloat, maxHeight: CGFloat, topBarCallCounter: CGFloat, minBottomSheetHeight: CGFloat, maxBottomSheetHeight: CGFloat) -> some View {
+		if callViewModel.isOneOneCall && !isLandscape && !telecomManager.remoteConfVideo && !callViewModel.videoDisplayed {
+			TelreiCallScreen(
+				geometry: geometry,
+				showingDialer: $showingDialer,
+				audioRouteSheet: $audioRouteSheet,
+				mediaEncryptedSheet: $mediaEncryptedSheet,
+				callStatisticsSheet: $callStatisticsSheet,
+				isShowStartCallFragment: $isShowStartCallFragment,
+				isShowCallsListFragment: $isShowCallsListFragment,
+				optionsAudioRoute: $optionsAudioRoute
+			)
+		} else {
+			fullInnerView(
+				geometry: geometry,
+				isLandscape: isLandscape,
+				minHeight: minHeight,
+				maxHeight: maxHeight,
+				topBarCallCounter: topBarCallCounter,
+				minBottomSheetHeight: minBottomSheetHeight,
+				maxBottomSheetHeight: maxBottomSheetHeight
+			)
+		}
+	}
+	
+	func fullInnerView(geometry: GeometryProxy, isLandscape: Bool, minHeight: CGFloat, maxHeight: CGFloat, topBarCallCounter: CGFloat, minBottomSheetHeight: CGFloat, maxBottomSheetHeight: CGFloat) -> some View {
 		ZStack(alignment: .bottom) {
 			VStack(spacing: 0) {
 				if !fullscreenVideo || (fullscreenVideo && telecomManager.isPausedByRemote) {
@@ -969,7 +994,7 @@ struct CallView: View {
 								.frame(width: 20, height: 20)
 						}
 						.padding(5)
-						.background(.white)
+						.background(Color.telreiPanel)
 						.cornerRadius(40)
 						
 						if isLandscapeMode {
@@ -1113,7 +1138,7 @@ struct CallView: View {
 																		.frame(width: 12, height: 12)
 																}
 																.padding(2)
-																.background(.white)
+																.background(Color.telreiPanel)
 																.cornerRadius(40)
 															}
 															Spacer()
@@ -1274,7 +1299,7 @@ struct CallView: View {
 																	.frame(width: 12, height: 12)
 															}
 															.padding(2)
-															.background(.white)
+															.background(Color.telreiPanel)
 															.cornerRadius(40)
 														}
 														Spacer()
@@ -1416,7 +1441,7 @@ struct CallView: View {
 														.frame(width: 12, height: 12)
 												}
 												.padding(2)
-												.background(.white)
+												.background(Color.telreiPanel)
 												.cornerRadius(40)
 											}
 											Spacer()
@@ -1527,7 +1552,7 @@ struct CallView: View {
 															.frame(width: 12, height: 12)
 													}
 													.padding(2)
-													.background(.white)
+													.background(Color.telreiPanel)
 													.cornerRadius(40)
 												}
 												Spacer()
@@ -1653,7 +1678,7 @@ struct CallView: View {
 														.frame(width: 12, height: 12)
 												}
 												.padding(2)
-												.background(.white)
+												.background(Color.telreiPanel)
 												.cornerRadius(40)
 											}
 											Spacer()
@@ -1764,7 +1789,7 @@ struct CallView: View {
 															.frame(width: 12, height: 12)
 													}
 													.padding(2)
-													.background(.white)
+													.background(Color.telreiPanel)
 													.cornerRadius(40)
 												}
 												Spacer()
@@ -1840,7 +1865,7 @@ struct CallView: View {
 											.frame(width: 20, height: 20)
 									}
 									.padding(2)
-									.background(.white)
+									.background(Color.telreiPanel)
 									.cornerRadius(40)
 								}
 								
@@ -1882,7 +1907,7 @@ struct CallView: View {
 											.frame(width: 20, height: 20)
 									}
 									.padding(2)
-									.background(.white)
+									.background(Color.telreiPanel)
 									.cornerRadius(40)
 								}
 								

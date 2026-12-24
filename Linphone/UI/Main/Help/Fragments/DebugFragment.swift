@@ -34,7 +34,7 @@ struct DebugFragment: View {
 		ZStack {
 			VStack(spacing: 1) {
 				Rectangle()
-					.foregroundColor(Color.orangeMain500)
+					.foregroundColor(Color.telreiPanel)
 					.edgesIgnoringSafeArea(.top)
 					.frame(height: 0)
 				
@@ -63,7 +63,7 @@ struct DebugFragment: View {
 				.frame(height: 50)
 				.padding(.horizontal)
 				.padding(.bottom, 4)
-				.background(.white)
+				.background(Color.telreiPanel)
 				
 				ScrollView {
 					VStack(spacing: 0) {

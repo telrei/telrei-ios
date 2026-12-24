@@ -74,7 +74,7 @@ struct SideMenu: View {
 					List {
 						ForEach(0..<CoreContext.shared.accounts.count, id: \.self) { index in
 							SideMenuAccountRow(model: CoreContext.shared.accounts[index], isOpen: $isOpen, isShowAccountProfileFragment: $isShowAccountProfileFragment)
-							.background()
+							.background(Color.telreiPanel)
 							.listRowInsets(EdgeInsets(top: 0, leading: 0, bottom: 0, trailing: 0))
 							.listRowSeparator(.hidden)
 						}
@@ -110,7 +110,7 @@ struct SideMenu: View {
 					.padding(.leading, 16)
 					.padding(.trailing, 16)
 					.padding(.bottom, 23)
-					.background()
+					.background(Color.telreiPanel)
 					.onTapGesture {
 						self.menuClose()
 						withAnimation {
@@ -168,7 +168,7 @@ struct SideMenu: View {
 					.padding(.trailing, 16)
 				}
 				.frame(width: self.width - safeAreaInsets.leading)
-				.background(.white)
+				.background(Color.telreiPanel)
 				.offset(x: self.isOpen ? 0 : -self.width)
 				
 			}

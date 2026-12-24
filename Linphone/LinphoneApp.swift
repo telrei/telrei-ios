@@ -234,6 +234,7 @@ struct AppView: View {
 			navigationManager: navigationManager,
 			appDelegate: delegate
 		)
+		.preferredColorScheme(.dark)
 		.environmentObject(coreContext)
 		.environmentObject(navigationManager)
 		.environmentObject(telecomManager)

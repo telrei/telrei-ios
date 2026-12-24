@@ -48,6 +48,21 @@ struct DialerBottomSheet: View {
 	let currentCall: Call?
 	
 	var body: some View {
+		if currentCall != nil {
+			TelreiTonePad(typed: $dialerField, send: { tone in
+				if let digit = tone.cString(using: String.Encoding.utf8)?[0] {
+					self.sendDtmf(dtmf: digit)
+				}
+			}, close: {
+				showingDialer = false
+				dismiss()
+			})
+		} else {
+			numberPad
+		}
+	}
+	
+	var numberPad: some View {
 		VStack(alignment: .center, spacing: 0) {
 			VStack(alignment: .center, spacing: 0) {
 				if idiom != .pad && (orientation == .landscapeLeft
@@ -115,7 +130,7 @@ struct DialerBottomSheet: View {
 							.default_text_style(styleSize: 32)
 							.multilineTextAlignment(.center)
 							.frame(width: 100, height: 60)
-							.background(currentCall != nil ? Color.gray500 : .white)
+							.background(currentCall != nil ? Color.gray500 : Color.telreiPanel)
 							.cornerRadius(40)
 							.shadow(color: .black.opacity(0.2), radius: 4)
 					}
@@ -136,7 +151,7 @@ struct DialerBottomSheet: View {
 							.default_text_style(styleSize: 32)
 							.multilineTextAlignment(.center)
 							.frame(width: 100, height: 60)
-							.background(currentCall != nil ? Color.gray500 : .white)
+							.background(currentCall != nil ? Color.gray500 : Color.telreiPanel)
 							.cornerRadius(40)
 							.shadow(color: .black.opacity(0.2), radius: 4)
 					}
@@ -157,7 +172,7 @@ struct DialerBottomSheet: View {
 							.default_text_style(styleSize: 32)
 							.multilineTextAlignment(.center)
 							.frame(width: 100, height: 60)
-							.background(currentCall != nil ? Color.gray500 : .white)
+							.background(currentCall != nil ? Color.gray500 : Color.telreiPanel)
 							.cornerRadius(40)
 							.shadow(color: .black.opacity(0.2), radius: 4)
 					}
@@ -180,7 +195,7 @@ struct DialerBottomSheet: View {
 							.default_text_style(styleSize: 32)
 							.multilineTextAlignment(.center)
 							.frame(width: 100, height: 60)
-							.background(currentCall != nil ? Color.gray500 : .white)
+							.background(currentCall != nil ? Color.gray500 : Color.telreiPanel)
 							.cornerRadius(40)
 							.shadow(color: .black.opacity(0.2), radius: 4)
 					}
@@ -201,7 +216,7 @@ struct DialerBottomSheet: View {
 							.default_text_style(styleSize: 32)
 							.multilineTextAlignment(.center)
 							.frame(width: 100, height: 60)
-							.background(currentCall != nil ? Color.gray500 : .white)
+							.background(currentCall != nil ? Color.gray500 : Color.telreiPanel)
 							.cornerRadius(40)
 							.shadow(color: .black.opacity(0.2), radius: 4)
 					}
@@ -222,7 +237,7 @@ struct DialerBottomSheet: View {
 							.default_text_style(styleSize: 32)
 							.multilineTextAlignment(.center)
 							.frame(width: 100, height: 60)
-							.background(currentCall != nil ? Color.gray500 : .white)
+							.background(currentCall != nil ? Color.gray500 : Color.telreiPanel)
 							.cornerRadius(40)
 							.shadow(color: .black.opacity(0.2), radius: 4)
 					}
@@ -246,7 +261,7 @@ struct DialerBottomSheet: View {
 							.default_text_style(styleSize: 32)
 							.multilineTextAlignment(.center)
 							.frame(width: 100, height: 60)
-							.background(currentCall != nil ? Color.gray500 : .white)
+							.background(currentCall != nil ? Color.gray500 : Color.telreiPanel)
 							.cornerRadius(40)
 							.shadow(color: .black.opacity(0.2), radius: 4)
 					}
@@ -267,7 +282,7 @@ struct DialerBottomSheet: View {
 							.default_text_style(styleSize: 32)
 							.multilineTextAlignment(.center)
 							.frame(width: 100, height: 60)
-							.background(currentCall != nil ? Color.gray500 : .white)
+							.background(currentCall != nil ? Color.gray500 : Color.telreiPanel)
 							.cornerRadius(40)
 							.shadow(color: .black.opacity(0.2), radius: 4)
 					}
@@ -288,7 +303,7 @@ struct DialerBottomSheet: View {
 							.default_text_style(styleSize: 32)
 							.multilineTextAlignment(.center)
 							.frame(width: 100, height: 60)
-							.background(currentCall != nil ? Color.gray500 : .white)
+							.background(currentCall != nil ? Color.gray500 : Color.telreiPanel)
 							.cornerRadius(40)
 							.shadow(color: .black.opacity(0.2), radius: 4)
 					}
@@ -312,7 +327,7 @@ struct DialerBottomSheet: View {
 							.default_text_style(styleSize: 32)
 							.multilineTextAlignment(.center)
 							.frame(width: 100, height: 60)
-							.background(currentCall != nil ? Color.gray500 : .white)
+							.background(currentCall != nil ? Color.gray500 : Color.telreiPanel)
 							.cornerRadius(40)
 							.shadow(color: .black.opacity(0.2), radius: 4)
 					}
@@ -329,7 +344,7 @@ struct DialerBottomSheet: View {
 									.multilineTextAlignment(.center)
 									.frame(width: 100, height: 75)
 									.padding(.top, -15)
-									.background(currentCall != nil ? Color.gray500 : .white)
+									.background(currentCall != nil ? Color.gray500 : Color.telreiPanel)
 									.cornerRadius(40)
 									.shadow(color: .black.opacity(0.2), radius: 4)
 								Text("+")
@@ -365,7 +380,7 @@ struct DialerBottomSheet: View {
 								.default_text_style(styleSize: 32)
 								.multilineTextAlignment(.center)
 								.frame(width: 100, height: 60)
-								.background(currentCall != nil ? Color.gray500 : .white)
+								.background(currentCall != nil ? Color.gray500 : Color.telreiPanel)
 								.cornerRadius(40)
 								.shadow(color: .black.opacity(0.2), radius: 4)
 						}
@@ -387,7 +402,7 @@ struct DialerBottomSheet: View {
 							.default_text_style(styleSize: 32)
 							.multilineTextAlignment(.center)
 							.frame(width: 100, height: 60)
-							.background(currentCall != nil ? Color.gray500 : .white)
+							.background(currentCall != nil ? Color.gray500 : Color.telreiPanel)
 							.cornerRadius(40)
 							.shadow(color: .black.opacity(0.2), radius: 4)
 					}

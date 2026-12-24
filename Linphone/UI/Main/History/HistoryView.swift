@@ -30,32 +30,13 @@ struct HistoryView: View {
 	@Binding var isShowEditContactFragmentAddress: String
 	
 	var body: some View {
-		NavigationView {
 			ZStack(alignment: .bottomTrailing) {
 				HistoryFragment(
 					isShowEditContactFragment: $isShowEditContactFragment,
 					text: $text,
 					isShowEditContactFragmentAddress: $isShowEditContactFragmentAddress
 				)
-				
-				Button {
-					withAnimation {
-						isShowStartCallFragment.toggle()
-					}
-				} label: {
-					Image("phone-plus")
-						.renderingMode(.template)
-						.foregroundStyle(.white)
-						.padding()
-						.background(Color.orangeMain500)
-						.clipShape(Circle())
-						.shadow(color: .black.opacity(0.2), radius: 4)
-					
-				}
-				.padding()
 			}
-		}
-		.navigationViewStyle(.stack)
 	}
 }
 
