@@ -280,6 +280,8 @@ struct LoginFragment: View {
 				
 				Spacer()
 			}
+			.frame(maxWidth: SharedMainViewModel.shared.maxWidth)
+			.padding(.horizontal, 20)
 			.padding(.bottom)
 			
 			Image("mountain2")
