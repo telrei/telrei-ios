@@ -98,6 +98,7 @@ class ContactAvatarModel: ObservableObject, Identifiable {
 			let nativeUriTmp = friend?.nativeUri ?? ""
 			let editableTmp = friend?.friendList?.type == .CardDAV || nativeUriTmp.isEmpty
 			let isReadOnlyTmp = (friend?.isReadOnly == true) || (friend?.inList() == false)
+				|| (friend?.friendList?.displayName == TelreiDirectory.listName) // the server owns these
 			let withPresenceTmp = withPresence
 			let starredTmp = friend?.starred ?? false
 			let vcardTmp = friend?.vcard ?? nil

@@ -530,6 +530,11 @@ final class ContactsManager: ObservableObject {
 			friend = tempRemoteFriendList.friends.first(where: matches)
 		}
 		
+		// Telrei company directory
+		if friend == nil, let directory = core?.getFriendListByName(name: TelreiDirectory.listName) {
+			friend = directory.friends.first(where: matches)
+		}
+		
 		// CardDAV lists
 		if friend == nil, let core {
 			for list in core.friendsLists where list.type == .CardDAV {

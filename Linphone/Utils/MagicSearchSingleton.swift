@@ -73,7 +73,7 @@ final class MagicSearchSingleton: ObservableObject {
 			var lastSearchSuggestions: [SearchResult] = []
 			
 			magicSearch.lastSearch.forEach { searchResult in
-                    if searchResult.friend != nil && (searchResult.friend?.friendList?.displayName == self.nativeAddressBookFriendList || searchResult.friend?.friendList?.displayName == self.linphoneAddressBookFriendList || searchResult.friend?.friendList?.displayName == self.tempRemoteAddressBookFriendList) {
+                    if searchResult.friend != nil && (searchResult.friend?.friendList?.displayName == self.nativeAddressBookFriendList || searchResult.friend?.friendList?.displayName == self.linphoneAddressBookFriendList || searchResult.friend?.friendList?.displayName == self.tempRemoteAddressBookFriendList || searchResult.friend?.friendList?.displayName == TelreiDirectory.listName) {
 					// Deduplicate per friend, not per address: distinct friends
 					// may share the same SIP address and must all be visible.
 					if let address = searchResult.address,
@@ -118,7 +118,7 @@ final class MagicSearchSingleton: ObservableObject {
 			var addedAvatarListModel: [ContactAvatarModel] = []
 			sortedLastSearch.forEach { searchResult in
 				if searchResult.friend != nil {
-                        if (searchResult.friend?.friendList?.displayName == self.nativeAddressBookFriendList || searchResult.friend?.friendList?.displayName == self.linphoneAddressBookFriendList || searchResult.friend?.friendList?.displayName == self.tempRemoteAddressBookFriendList) {
+                        if (searchResult.friend?.friendList?.displayName == self.nativeAddressBookFriendList || searchResult.friend?.friendList?.displayName == self.linphoneAddressBookFriendList || searchResult.friend?.friendList?.displayName == self.tempRemoteAddressBookFriendList || searchResult.friend?.friendList?.displayName == TelreiDirectory.listName) {
                             addedAvatarListModel.append(
                                 ContactAvatarModel(
                                     friend: searchResult.friend!,

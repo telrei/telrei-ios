@@ -440,6 +440,7 @@ class CoreContext: ObservableObject {
 						NotificationCenter.default.post(name: NSNotification.Name("CoreStarted"), object: nil)
 					}
 					ContactsManager.shared.fetchContacts()
+					TelreiDirectory.onRegistered(core: core, account: account)
 					
 					if let defaultAccountParams = self.mCore.defaultAccount?.params, defaultAccountParams.publishEnabled == false {
 						let params = defaultAccountParams
@@ -500,6 +501,7 @@ class CoreContext: ObservableObject {
 					self.accounts = accountModels
 				}
 			}, onAccountRemoved: { (_: Core, acc: Account) in
+				TelreiDirectory.onAccountRemoved(core: self.mCore)
 				var accountModels: [AccountModel] = []
 				for account in self.mCore.accountList {
 					accountModels.append(AccountModel(account: account, core: self.mCore))

@@ -8,6 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		7E1E00000000000000000100 /* TelreiLook.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7E1E00000000000000000101 /* TelreiLook.swift */; };
+		7E1E00000000000000000D01 /* TelreiDirectory.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7E1E00000000000000000D02 /* TelreiDirectory.swift */; };
 		7E1E00000000000000000102 /* TelreiMain.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7E1E00000000000000000103 /* TelreiMain.swift */; };
 		7E1E00000000000000000104 /* TelreiCall.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7E1E00000000000000000105 /* TelreiCall.swift */; };
 		7E1E00000000000000000106 /* TelreiDemo.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7E1E00000000000000000107 /* TelreiDemo.swift */; };
@@ -297,6 +298,7 @@
 
 /* Begin PBXFileReference section */
 		7E1E00000000000000000101 /* TelreiLook.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "TelreiLook.swift"; sourceTree = "<group>"; };
+		7E1E00000000000000000D02 /* TelreiDirectory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "TelreiDirectory.swift"; sourceTree = "<group>"; };
 		7E1E00000000000000000103 /* TelreiMain.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "TelreiMain.swift"; sourceTree = "<group>"; };
 		7E1E00000000000000000105 /* TelreiCall.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "TelreiCall.swift"; sourceTree = "<group>"; };
 		7E1E00000000000000000107 /* TelreiDemo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "TelreiDemo.swift"; sourceTree = "<group>"; };
@@ -638,6 +640,7 @@
 			isa = PBXGroup;
 			children = (
 				7E1E00000000000000000101 /* TelreiLook.swift */,
+				7E1E00000000000000000D02 /* TelreiDirectory.swift */,
 				7E1E00000000000000000103 /* TelreiMain.swift */,
 				7E1E00000000000000000105 /* TelreiCall.swift */,
 				7E1E00000000000000000107 /* TelreiDemo.swift */,
@@ -1718,6 +1721,7 @@ exit 0
 				66E50A492BD12B2300AD61CA /* MeetingsView.swift in Sources */,
 				7E1E00000000000000000001 /* TelreiServerLookup.swift in Sources */,
 				7E1E00000000000000000100 /* TelreiLook.swift in Sources */,
+				7E1E00000000000000000D01 /* TelreiDirectory.swift in Sources */,
 				7E1E00000000000000000102 /* TelreiMain.swift in Sources */,
 				7E1E00000000000000000104 /* TelreiCall.swift in Sources */,
 				7E1E00000000000000000106 /* TelreiDemo.swift in Sources */,
