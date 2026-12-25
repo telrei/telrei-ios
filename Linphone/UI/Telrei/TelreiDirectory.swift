@@ -86,7 +86,7 @@ enum TelreiDirectory {
 	private static func applyStatuses(domain: String, received: [String: Status]) {
 		statusTimes[domain] = Date()
 		let before = statuses.filter { $0.key.hasSuffix("@\(domain)") }
-		let after = Dictionary(uniqueKeysWithValues: received.map { ("\($0.key)@\(domain)", $0.value) })
+		let after = Swift.Dictionary(uniqueKeysWithValues: received.map { ("\($0.key)@\(domain)", $0.value) })
 		guard before != after else { return }
 		before.keys.forEach { statuses[$0] = nil }
 		statuses.merge(after) { _, new in new }
