@@ -380,7 +380,7 @@ struct AvatarPresenceView: View {
 
 	var body: some View {
 		Text(avatarModel.lastPresenceInfo)
-			.foregroundStyle(avatarModel.lastPresenceInfo == "Online" ? Color.greenSuccess500 : Color.orangeWarning600)
+			.foregroundStyle(avatarModel.presenceColor)
 			.multilineTextAlignment(.center)
 			.default_text_style_300(styleSize: 12)
 			.frame(maxWidth: .infinity)

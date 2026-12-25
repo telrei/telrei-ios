@@ -66,6 +66,17 @@ enum TelreiDemo {
 		}
 	}
 	
+	/// Pretend lights for the made up people
+	static func status(of friend: Friend) -> TelreiDirectory.Status? {
+		guard isOn, let address = friend.address, address.domain == domain else { return nil }
+		switch address.username {
+		case "202", "204", "206": return .online
+		case "203", "208": return .onCall
+		case "207": return .ringing
+		default: return .offline
+		}
+	}
+	
 	private static func addAccount(_ core: Core) throws {
 		let params = try core.createAccountParams()
 		let identity = try Factory.Instance.createAddress(addr: "\"Alex Carter\" <sip:201@\(domain)>")

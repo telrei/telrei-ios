@@ -20,6 +20,7 @@
 import Foundation
 import linphonesw
 import Combine
+import SwiftUI
 
 class ContactAvatarModel: ObservableObject, Identifiable {
 	let id = UUID()
@@ -117,7 +118,15 @@ class ContactAvatarModel: ObservableObject, Identifiable {
 			let unsafeFriendTmp = (friend?.securityLevel ?? .None) == .Unsafe
 			let trustedFriendTmp = (friend?.securityLevel ?? .None) == .EndToEndEncryptedAndVerified
 			
-			if let friend = friend, withPresence == true {
+			if let friend = friend, TelreiDirectory.isCompanyContact(friend) {
+				// Telrei: the light of a company contact comes with the company directory
+				(presenceStatusTmp, lastPresenceInfoTmp) = ContactAvatarModel.companyStatus(friend)
+				if let delegate = self.friendDelegate {
+					friend.removeDelegate(delegate: delegate)
+					self.friendDelegate = nil
+				}
+				TelreiDirectory.follow(self)
+			} else if let friend = friend, withPresence == true {
                 
 				lastPresenceInfoTmp = ""
 				
@@ -160,6 +169,31 @@ class ContactAvatarModel: ObservableObject, Identifiable {
 				self.trustedFriend = trustedFriendTmp
 			}
 		}
+	}
+	
+	private static func companyStatus(_ friend: Friend) -> (ConsolidatedPresence, String) {
+		switch TelreiDirectory.status(of: friend) {
+		case .online: return (.Online, "Online")
+		case .onCall: return (.DoNotDisturb, "On a call")
+		case .ringing: return (.DoNotDisturb, "Ringing")
+		default: return (.Offline, "")
+		}
+	}
+	
+	/// Telrei: called on the core queue when the lights of the company contacts changed.
+	func updateCompanyStatus() {
+		guard let friend = friend, TelreiDirectory.isCompanyContact(friend) else { return }
+		let (status, info) = ContactAvatarModel.companyStatus(friend)
+		DispatchQueue.main.async {
+			if self.presenceStatus != status { self.presenceStatus = status }
+			if self.lastPresenceInfo != info { self.lastPresenceInfo = info }
+		}
+	}
+	
+	/// Green when online, red when on a call, orange for the rest.
+	var presenceColor: Color {
+		if lastPresenceInfo == "Online" { return Color.greenSuccess500 }
+		return presenceStatus == .DoNotDisturb ? Color.redDanger500 : Color.orangeWarning600
 	}
 	
 	func addFriendDelegate() {

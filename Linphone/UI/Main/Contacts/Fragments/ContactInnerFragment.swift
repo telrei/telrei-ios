@@ -141,9 +141,7 @@ struct ContactInnerFragment: View {
 												.accessibilityIdentifier("contact_details_name")
 											
 											Text(contactAvatarModel.lastPresenceInfo)
-												.foregroundStyle(contactAvatarModel.lastPresenceInfo == "Online"
-																 ? Color.greenSuccess500
-																 : Color.orangeWarning600)
+												.foregroundStyle(contactAvatarModel.presenceColor)
 												.multilineTextAlignment(.center)
 												.default_text_style_300(styleSize: 13)
 												.frame(maxWidth: .infinity)

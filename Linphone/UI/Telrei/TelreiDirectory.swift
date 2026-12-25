@@ -20,31 +20,128 @@
 import CryptoKit
 import Foundation
 import linphonesw
+import UIKit
 
-/// The company directory: every extension of the client's own domain, shown in Contacts.
-/// The app asks the Telrei server the account is connected to, right after it registers.
+/// The company directory: every extension of the client's own domain, shown in Contacts,
+/// with a light that says who is connected and who is on a call.
+/// The app asks the Telrei server the account is connected to, right after it registers,
+/// and then about once a minute, only while the app is open on the screen.
 /// The password is never sent, only a one time SHA-256 made from it (same as the Windows app).
 /// Everything here except the download runs on the core queue.
 enum TelreiDirectory {
 	static let listName = "Telrei directory"
 	
 	private static let path = "/app/telrei_directory/directory.php"
-	private static let secondsBetweenLoads: TimeInterval = 600
+	private static let refKeyPrefix = "telrei-"
+	private static let secondsBetweenLoads: TimeInterval = 20
+	private static let statusTooOld: TimeInterval = 180
 	private static var lastTries: [String: Date] = [:]
 	private static var failures: [String: Int] = [:]
 	private static let firstRetry: TimeInterval = 30
 	private static let maxRetries = 6
+	
+	/// What the light next to a contact shows.
+	enum Status { case offline, online, ringing, onCall }
+	
+	private static var statuses: [String: Status] = [:]
+	private static var statusTimes: [String: Date] = [:]
+	private static var turns: [String: Int] = [:]
+	private static let models = NSHashTable<ContactAvatarModel>.weakObjects()
+	private static var watching = false
 	
 	private struct Answer: Decodable {
 		struct Item: Decodable {
 			let name: String?
 			let number: String?
 		}
+		struct Light: Decodable {
+			let number: String?
+			let status: String?
+		}
 		let items: [Item]
+		let presence: [Light]? // missing when the phone system couldn't be asked: the lights then stay as they were
+		let refresh: Int?
+	}
+	
+	static func isCompanyContact(_ friend: Friend) -> Bool {
+#if DEBUG
+		if TelreiDemo.status(of: friend) != nil { return true }
+#endif
+		return (friend.refKey ?? "").hasPrefix(refKeyPrefix)
+	}
+	
+	/// The status of a company contact, nil when nothing is known.
+	static func status(of friend: Friend) -> Status? {
+#if DEBUG
+		if let status = TelreiDemo.status(of: friend) { return status }
+#endif
+		return statuses[String((friend.refKey ?? "").dropFirst(refKeyPrefix.count))]
+	}
+	
+	/// The contact is told when its light changes. It is only held weakly, there is nothing to unregister.
+	static func follow(_ model: ContactAvatarModel) {
+		models.add(model)
+	}
+	
+	private static func applyStatuses(domain: String, received: [String: Status]) {
+		statusTimes[domain] = Date()
+		let before = statuses.filter { $0.key.hasSuffix("@\(domain)") }
+		let after = Dictionary(uniqueKeysWithValues: received.map { ("\($0.key)@\(domain)", $0.value) })
+		guard before != after else { return }
+		before.keys.forEach { statuses[$0] = nil }
+		statuses.merge(after) { _, new in new }
+		models.allObjects.forEach { $0.updateCompanyStatus() }
+	}
+	
+	/// Never show who was connected a long time ago.
+	private static func forgetOldStatuses(domain: String) {
+		guard let time = statusTimes[domain], abs(time.timeIntervalSinceNow) > statusTooOld else { return }
+		applyStatuses(domain: domain, received: [:])
+		statusTimes[domain] = nil
+	}
+	
+	/// Ask again when the app comes back on the screen.
+	private static func watchForeground() {
+		guard !watching else { return }
+		watching = true
+		NotificationCenter.default.addObserver(forName: UIApplication.didBecomeActiveNotification, object: nil, queue: .main) { _ in
+			CoreContext.shared.doOnCoreQueue { core in
+				for account in core.accountList where lastTries[keyOf(account)] != nil {
+					forgetOldStatuses(domain: domainOf(account))
+					if account.state == .Ok { onRegistered(core: core, account: account) }
+				}
+			}
+		}
+	}
+	
+	/// Asks again after the time the server wants, as long as the app is open on the screen.
+	private static func scheduleRefresh(_ key: String, seconds: Int) {
+		let turn = (turns[key] ?? 0) + 1
+		turns[key] = turn
+		DispatchQueue.main.asyncAfter(deadline: .now() + .seconds(min(max(seconds, 30), 3600))) {
+			guard UIApplication.shared.applicationState != .background else { return }
+			CoreContext.shared.doOnCoreQueue { core in
+				guard turns[key] == turn, let account = core.accountList.first(where: { keyOf($0) == key }) else { return }
+				forgetOldStatuses(domain: domainOf(account))
+				if account.state == .Ok {
+					load(core: core, account: account)
+				} else {
+					scheduleRefresh(key, seconds: seconds)
+				}
+			}
+		}
 	}
 	
 	/// Call when an account is registered.
 	static func onRegistered(core: Core, account: Account) {
+		watchForeground()
+		// The list itself goes away when the phone part of the app stops in the background
+		if let last = lastTries[keyOf(account)], abs(last.timeIntervalSinceNow) < secondsBetweenLoads,
+		   core.getFriendListByName(name: listName) != nil { return }
+		load(core: core, account: account)
+	}
+	
+	private static func load(core: Core, account: Account) {
 		let domain = domainOf(account)
 		let username = account.params?.identityAddress?.username ?? ""
 		let ext = username.lowercased()
@@ -52,8 +149,6 @@ enum TelreiDirectory {
 		guard !ext.isEmpty, !domain.isEmpty, TelreiServerLookup.allowed(host) else { return }
 		
 		let key = "\(ext)@\(domain)"
-		if let last = lastTries[key], abs(last.timeIntervalSinceNow) < secondsBetweenLoads { return }
-		
 		let authInfo = core.authInfoList.first {
 			($0.username ?? "").lowercased() == ext
 				&& (($0.domain ?? "").lowercased() == domain || ($0.realm ?? "").lowercased() == domain)
@@ -63,6 +158,7 @@ enum TelreiDirectory {
 			return
 		}
 		lastTries[key] = Date()
+		turns[key] = (turns[key] ?? 0) + 1 // any refresh that was waiting is replaced by this one
 		
 		let ts = String(Int(Date().timeIntervalSince1970))
 		let token = SHA256.hash(data: Data("\(ext):\(domain):\(ts):\(secret)".utf8))
@@ -95,10 +191,29 @@ enum TelreiDirectory {
 				let name = (item.name ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
 				if !number.isEmpty { people[number] = name.isEmpty ? number : name }
 			}
-			Log.info("[Telrei Directory] Loaded [\(people.count)] contacts for [\(key)]")
+			var lights: [String: Status]?
+			if let presence = answer.presence {
+				var received: [String: Status] = [:]
+				for light in presence {
+					let number = (light.number ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
+					guard !number.isEmpty else { continue }
+					switch light.status {
+					case "online": received[number] = .online
+					case "phone": received[number] = .onCall
+					case "ring": received[number] = .ringing
+					default: received[number] = .offline
+					}
+				}
+				lights = received
+			}
+			Log.info("[Telrei Directory] Loaded [\(people.count)] contacts and [\(lights?.count ?? 0)] lights for [\(key)]")
 			CoreContext.shared.doOnCoreQueue { core in
 				failures[key] = nil
+				guard core.accountList.contains(where: { keyOf($0) == key }) else { return }
+				// First the lights, so new contacts start with the right one
+				if let lights { applyStatuses(domain: domain, received: lights) }
 				apply(core: core, domain: domain, people: people)
+				scheduleRefresh(key, seconds: answer.refresh ?? 60)
 			}
 		}.resume()
 	}
@@ -114,12 +229,9 @@ enum TelreiDirectory {
 			failures[key] = count + 1
 			DispatchQueue.global().asyncAfter(deadline: .now() + firstRetry * pow(2, Double(count))) {
 				CoreContext.shared.doOnCoreQueue { core in
-					let account = core.accountList.first {
-						$0.state == .Ok && "\(($0.params?.identityAddress?.username ?? "").lowercased())@\(domainOf($0))" == key
-					}
-					guard let account else { return }
-					lastTries[key] = nil
-					onRegistered(core: core, account: account)
+					guard let account = core.accountList.first(where: { $0.state == .Ok && keyOf($0) == key }) else { return }
+					forgetOldStatuses(domain: domainOf(account))
+					load(core: core, account: account)
 				}
 			}
 		}
@@ -129,11 +241,16 @@ enum TelreiDirectory {
 	static func onAccountRemoved(core: Core) {
 		let domains = Set(core.accountList.map { domainOf($0) })
 		lastTries = lastTries.filter { domains.contains($0.key.components(separatedBy: "@").last ?? "") }
+		statuses = statuses.filter { domains.contains($0.key.components(separatedBy: "@").last ?? "") }
 		guard let list = core.getFriendListByName(name: listName) else { return }
 		let old = list.friends.filter { !domains.contains(($0.address?.domain ?? "").lowercased()) }
 		guard !old.isEmpty else { return }
 		old.forEach { _ = list.removeFriend(linphoneFriend: $0) }
 		refresh()
+	}
+	
+	private static func keyOf(_ account: Account) -> String {
+		return "\((account.params?.identityAddress?.username ?? "").lowercased())@\(domainOf(account))"
 	}
 	
 	private static func domainOf(_ account: Account) -> String {
@@ -183,7 +300,7 @@ enum TelreiDirectory {
 			for (number, name) in missing {
 				guard let address = core.interpretUrl(url: "sip:\(number)@\(domain)", applyInternationalPrefix: false) else { continue }
 				let friend = try core.createFriend()
-				friend.refKey = "telrei-\(number)@\(domain)"
+				friend.refKey = "\(refKeyPrefix)\(number)@\(domain)"
 				try friend.setName(newValue: name)
 				try friend.setSubscribesenabled(newValue: false)
 				try friend.setIncsubscribepolicy(newValue: .SPDeny)

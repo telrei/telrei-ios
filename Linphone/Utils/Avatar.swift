@@ -105,8 +105,8 @@ struct Avatar: View {
 					Spacer()
 					VStack {
 						Spacer()
-						if !hidePresence && (contactAvatarModel.presenceStatus == .Online || contactAvatarModel.presenceStatus == .Busy) {
-							Image(contactAvatarModel.presenceStatus == .Online ? "presence-online" : "presence-busy")
+						if !hidePresence && (contactAvatarModel.presenceStatus == .Online || contactAvatarModel.presenceStatus == .Busy || contactAvatarModel.presenceStatus == .DoNotDisturb) {
+							Image(contactAvatarModel.presenceStatus == .Online ? "presence-online" : contactAvatarModel.presenceStatus == .DoNotDisturb ? "presence-on-call" : "presence-busy")
 								.resizable()
 								.frame(width: avatarSize/4, height: avatarSize/4)
 								.padding(.trailing, avatarSize == 50 || avatarSize == 35 ? 1 : 3)
