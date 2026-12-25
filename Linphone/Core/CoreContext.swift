@@ -183,6 +183,8 @@ class CoreContext: ObservableObject {
 
 			self.mCore = try? Factory.Instance.createSharedCoreWithConfig(config: AppServices.config, systemContext: Unmanaged.passUnretained(coreQueue).toOpaque(), appGroupId: SharedMainViewModel.appGroupName, mainCore: true)
 
+			self.keepOutOfBackups()
+
 			MDMManager.shared.applyMdmConfigToCore(core: self.mCore)
 			self.startObservingMDMConfigurationUpdates()
 
@@ -621,6 +623,25 @@ class CoreContext: ObservableObject {
 			let newParams = params.clone()
 			newParams?.remotePushNotificationAllowed = params.pushNotificationAllowed
 			account.params = newParams
+		}
+	}
+	
+	/// Telrei: the saved sign in, messages, call history and logs stay on this iPhone, they are not copied to iCloud or computer backups.
+	func keepOutOfBackups() {
+		var places: [URL] = []
+		if let shared = FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: SharedMainViewModel.appGroupName) {
+			places = (try? FileManager.default.contentsOfDirectory(at: shared, includingPropertiesForKeys: nil)) ?? []
+		}
+		places += FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)
+		places += FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)
+		for var place in places where FileManager.default.fileExists(atPath: place.path) {
+			do {
+				var values = URLResourceValues()
+				values.isExcludedFromBackup = true
+				try place.setResourceValues(values)
+			} catch {
+				Log.warn("[CoreContext] can't keep [\(place.lastPathComponent)] out of backups: \(error)")
+			}
 		}
 	}
 	

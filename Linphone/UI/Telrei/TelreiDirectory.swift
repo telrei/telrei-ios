@@ -31,6 +31,9 @@ enum TelreiDirectory {
 	private static let path = "/app/telrei_directory/directory.php"
 	private static let secondsBetweenLoads: TimeInterval = 600
 	private static var lastTries: [String: Date] = [:]
+	private static var failures: [String: Int] = [:]
+	private static let firstRetry: TimeInterval = 30
+	private static let maxRetries = 6
 	
 	private struct Answer: Decodable {
 		struct Item: Decodable {
@@ -83,6 +86,7 @@ enum TelreiDirectory {
 			let code = (response as? HTTPURLResponse)?.statusCode ?? 0
 			guard code == 200, let data, let answer = try? JSONDecoder().decode(Answer.self, from: data) else {
 				Log.warn("[Telrei Directory] No contacts for [\(key)], server answered [\(code)]")
+				retry(key)
 				return
 			}
 			var people: [String: String] = [:]
@@ -93,9 +97,32 @@ enum TelreiDirectory {
 			}
 			Log.info("[Telrei Directory] Loaded [\(people.count)] contacts for [\(key)]")
 			CoreContext.shared.doOnCoreQueue { core in
+				failures[key] = nil
 				apply(core: core, domain: domain, people: people)
 			}
 		}.resume()
+	}
+	
+	/// The list did not load: try again soon, not after the usual ten minutes.
+	private static func retry(_ key: String) {
+		CoreContext.shared.doOnCoreQueue { _ in
+			let count = failures[key] ?? 0
+			guard count < maxRetries else {
+				failures[key] = nil
+				return
+			}
+			failures[key] = count + 1
+			DispatchQueue.global().asyncAfter(deadline: .now() + firstRetry * pow(2, Double(count))) {
+				CoreContext.shared.doOnCoreQueue { core in
+					let account = core.accountList.first {
+						$0.state == .Ok && "\(($0.params?.identityAddress?.username ?? "").lowercased())@\(domainOf($0))" == key
+					}
+					guard let account else { return }
+					lastTries[key] = nil
+					onRegistered(core: core, account: account)
+				}
+			}
+		}
 	}
 	
 	/// Call when an account is removed: the contacts of a company nobody is signed in to go away.

@@ -108,7 +108,7 @@ class SingleSignOnManager {
 						return
 					}
 					if let tokenResponse = tokenResponse, tokenResponse.accessToken != nil {
-						Log.info("\(self.TAG) Refreshed token \(String(describing: tokenResponse.accessToken))")
+						Log.info("\(self.TAG) Refreshed token")
 						self.authState?.update(tokenResponse: tokenResponse)
 						self.storeTokensInAuthInfo()
 					} else {
@@ -143,8 +143,7 @@ class SingleSignOnManager {
 						if let authState = authState {
 							self.authState = AuthState(oidAuthState: authState)
 							self.persistAuthState()
-							Log.info("\(self.TAG) Got authorization tokens. Access token: " +
-									 "\(authState.lastTokenResponse?.accessToken ?? "nil")")
+							Log.info("\(self.TAG) Got authorization tokens")
 							self.storeTokensInAuthInfo()
 						} else {
 							Log.info("\(self.TAG) Authorization error: \(error?.localizedDescription ?? "Unknown error")")
@@ -197,7 +196,7 @@ class SingleSignOnManager {
 				authInfo.tokenEndpointUri = self.authState?.tokenEndpointUri
 				authInfo.clientId = self.clientId
 				core.addAuthInfo(info: authInfo)
-				Log.info("\(self.TAG) Auth info added username=\(self.username) access token=\(accessToken) refresh token=\(refreshToken) expire=\(expire)")
+				Log.info("\(self.TAG) Auth info added username=\(self.username) expire=\(expire)")
 				core.refreshRegisters()
 			} else {
 				Log.warn("\(self.TAG) Unable to store SSO details in auth info")
