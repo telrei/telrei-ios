@@ -429,13 +429,6 @@ struct ToastView: View {
 							.multilineTextAlignment(.center)
 							.foregroundStyle(Color.redDanger500)
 						
-					case "Meeting_added_to_calendar":
-						Text("meeting_exported_as_calendar_event")
-							.multilineTextAlignment(.center)
-							.foregroundStyle(Color.greenSuccess500)
-							.default_text_style(styleSize: 15)
-							.padding(8)
-						
 					case "meeting_failed_to_edit_toast":
 						Text("meeting_failed_to_edit_toast")
 							.multilineTextAlignment(.center)

@@ -20,12 +20,10 @@
 import Foundation
 import linphonesw
 import Combine
-import EventKit
 
 // swiftlint:disable type_body_length
 class MeetingViewModel: ObservableObject {
 	static let TAG = "[MeetingViewModel]"
-	let eventStore: EKEventStore = EKEventStore()
 	
 	@Published var isBroadcastSelected: Bool = false
 	@Published var showBroadcastHelp: Bool = false
@@ -384,37 +382,6 @@ class MeetingViewModel: ObservableObject {
 			
 			scheduler.cancelConference(conferenceInfo: meeting.confInfo)
 		}
-	}
-	
-	func createMeetingEKEvent() -> EKEvent {
-		let event: EKEvent = EKEvent(eventStore: eventStore)
-		event.title = subject
-		event.startDate = fromDate
-		event.endDate = toDate
-		event.notes = description
-		event.calendar = eventStore.defaultCalendarForNewEvents
-		event.location = "Telrei video meeting"
-		return event
-	}
-	// For iOS 16 and below
-	func addMeetingToCalendar() {
-		eventStore.requestAccess(to: .event, completion: { (granted: Bool, error: (any Error)?) in
-			if !granted {
-				Log.error("\(MeetingViewModel.TAG) Failed to add meeting to calendar: access not granted")
-			} else if error == nil {
-				let event = self.createMeetingEKEvent()
-				do {
-					try self.eventStore.save(event, span: .thisEvent)
-					Log.info("\(MeetingViewModel.TAG) Meeting '\(self.subject)' added to calendar")
-					ToastViewModel.shared.show("Meeting_added_to_calendar")
-				} catch let error as NSError {
-					Log.error("\(MeetingViewModel.TAG) Failed to add meeting to calendar: \(error)")
-					ToastViewModel.shared.show("Error: \(error)")
-				}
-			} else {
-				Log.error("\(MeetingViewModel.TAG) Failed to add meeting to calendar: \(error?.localizedDescription ?? "")")
-			}
-		})
 	}
 	
 	func joinMeeting(addressUri: String) {
